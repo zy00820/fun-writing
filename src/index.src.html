@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>趣作文社区 · 互发作文与追更</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+SC:wght@400;500;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f3ee; --surface:#ffffff; --surface-2:#fbf8f4;
+    --line:#e9e2d8; --line-soft:#f0ebe3;
+    --ink:#22201c; --ink-2:#5c564d; --ink-3:#8e887d;
+    --accent:#e0566f; --accent-soft:#fdeef1; --accent-deep:#c33c56; --amber:#d98b2b; --ok:#3f9d7a;
+    --radius:16px; --shadow:0 2px 8px rgba(60,45,35,.05);
+    --shadow-lg:0 10px 30px -12px rgba(60,45,35,.28);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--ink);font-family:'Noto Sans SC','Outfit',sans-serif;
+    font-size:14.5px;line-height:1.6;min-height:100dvh;padding-bottom:40px}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:radial-gradient(520px 320px at 12% -6%, rgba(224,86,111,.10), transparent 70%),
+               radial-gradient(460px 300px at 92% 4%, rgba(217,139,43,.09), transparent 70%)}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+  .wrap{position:relative;z-index:1;max-width:1360px;margin:0 auto;padding:0 24px}
+
+  header.top{position:sticky;top:0;z-index:40;background:rgba(246,243,238,.86);
+    backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .top-in{max-width:1360px;margin:0 auto;padding:0 24px;height:62px;display:flex;align-items:center;gap:20px}
+  .logo{display:flex;align-items:center;gap:9px;font-family:'LXGW WenKai TC',serif;font-size:20px;
+    font-weight:700;letter-spacing:.5px;flex:none}
+  .logo-mark{width:32px;height:32px;border-radius:10px;background:linear-gradient(145deg,var(--accent),#f2915a);
+    display:grid;place-items:center;color:#fff;box-shadow:0 4px 12px -4px rgba(224,86,111,.8)}
+  .nav{display:flex;gap:2px;margin-left:6px}
+  .nav a{padding:7px 12px;border-radius:9px;font-size:14px;color:var(--ink-2);transition:.18s;font-weight:500}
+  .nav a:hover{background:rgba(0,0,0,.04);color:var(--ink)}
+  .nav a.on{background:var(--accent-soft);color:var(--accent-deep);font-weight:600}
+  .search{flex:1;max-width:300px;margin-left:auto;position:relative}
+  .search input{width:100%;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surface);
+    padding:0 12px 0 34px;font-family:inherit;font-size:13.5px;color:var(--ink);outline:none;transition:.18s}
+  .search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .search svg{position:absolute;left:10px;top:9px;color:var(--ink-3)}
+  .icon-btn{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--ink-2);
+    transition:.18s;position:relative}
+  .icon-btn:hover{background:rgba(0,0,0,.05);color:var(--ink)}
+  .dot{position:absolute;top:7px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
+  .btn-login{height:34px;padding:0 15px;border-radius:10px;background:var(--accent);color:#fff;font-size:13.5px;font-weight:600;transition:.18s}
+  .btn-login:hover{background:var(--accent-deep)}
+  .me{display:flex;align-items:center;gap:8px;padding:4px 10px 4px 4px;border-radius:999px;
+    border:1px solid var(--line);background:var(--surface);transition:.18s}
+  .me:hover{border-color:var(--accent)}
+  .me span{font-size:13px;font-weight:600}
+  .hq-badge{font-size:10.5px;font-weight:700;color:#8a5a1f;background:#fdf1dc;border:1px solid #f0dcb6;
+    padding:1px 7px;border-radius:999px;font-family:'Outfit',sans-serif}
+
+  .grid{display:grid;grid-template-columns:236px minmax(0,1fr) 296px;gap:24px;padding-top:22px;align-items:start}
+  .rail{position:sticky;top:80px;display:flex;flex-direction:column;gap:14px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .pad{padding:16px}
+
+  .prof{text-align:center;padding:20px 16px 16px}
+  .avatar{width:60px;height:60px;border-radius:20px;display:grid;place-items:center;color:#fff;
+    font-family:'LXGW WenKai TC',serif;font-size:24px;font-weight:700;margin:0 auto 10px;
+    box-shadow:0 6px 16px -8px rgba(0,0,0,.5)}
+  .prof h3{font-size:16px;font-weight:700}
+  .prof p{font-size:12.5px;color:var(--ink-3);margin-top:2px}
+  .prof-stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;border-top:1px solid var(--line-soft);padding-top:12px}
+  .prof-stats b{display:block;font-family:'Outfit',sans-serif;font-size:17px;font-weight:700}
+  .prof-stats small{font-size:11.5px;color:var(--ink-3)}
+  .btn-follow{width:100%;margin-top:13px;height:34px;border-radius:10px;background:var(--accent);color:#fff;
+    font-size:13.5px;font-weight:600;transition:.18s}
+  .btn-follow:hover{background:var(--accent-deep)}
+
+  .snav a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;font-size:13.5px;
+    color:var(--ink-2);transition:.18s}
+  .snav a:hover{background:var(--surface-2);color:var(--ink)}
+  .snav a.on{background:var(--accent-soft);color:var(--accent-deep);font-weight:600}
+  .snav a .cnt{margin-left:auto;font-size:11.5px;font-family:'Outfit',sans-serif;color:var(--ink-3);
+    background:var(--surface-2);padding:1px 7px;border-radius:999px;border:1px solid var(--line-soft)}
+  .snav a.on .cnt{background:#fff;color:var(--accent-deep);border-color:rgba(224,86,111,.25)}
+
+  .side-title{font-size:12px;font-weight:700;color:var(--ink-3);letter-spacing:.12em;margin-bottom:10px}
+  .tagcloud{display:flex;flex-wrap:wrap;gap:7px}
+  .tag{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--surface-2);
+    border:1px solid var(--line-soft);color:var(--ink-2);transition:.18s}
+  .tag:hover{border-color:var(--accent);color:var(--accent-deep)}
+
+  .status-card{display:flex;align-items:center;gap:9px;padding:11px 13px;font-size:12.5px}
+  .led{width:8px;height:8px;border-radius:50%;background:var(--amber);flex:none;box-shadow:0 0 0 3px rgba(217,139,43,.15)}
+  .led.live{background:var(--ok);box-shadow:0 0 0 3px rgba(63,157,122,.15)}
+  .led.demo{background:var(--ink-3);box-shadow:0 0 0 3px rgba(142,136,125,.15)}
+  .status-card b{font-weight:600}
+  .status-card small{display:block;color:var(--ink-3);font-size:11px;font-family:'Outfit',sans-serif;
+    word-break:break-all;margin-top:1px}
+
+  .composer{padding:18px;display:flex;gap:14px;align-items:flex-start}
+  .composer textarea{width:100%;border:none;outline:none;resize:none;font-family:inherit;font-size:14px;
+    line-height:1.7;color:var(--ink);min-height:64px}
+  .composer textarea::placeholder{color:var(--ink-3)}
+  .composer-foot{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:12px;border-top:1px dashed var(--line)}
+  .chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:5px 11px;border-radius:999px;
+    background:var(--surface-2);border:1px solid var(--line-soft);color:var(--ink-2);transition:.18s}
+  .chip:hover{border-color:var(--accent);color:var(--accent-deep)}
+  .chip.hot{background:var(--accent-soft);border-color:rgba(224,86,111,.22);color:var(--accent-deep);font-weight:600}
+  .btn-primary{height:34px;padding:0 16px;border-radius:10px;background:var(--accent);color:#fff;font-size:13.5px;
+    font-weight:600;transition:.18s;display:inline-flex;align-items:center;gap:6px}
+  .btn-primary:hover{background:var(--accent-deep);transform:translateY(-1px);box-shadow:0 6px 14px -8px rgba(224,86,111,.9)}
+  .btn-ghost{height:34px;padding:0 15px;border-radius:10px;border:1px solid var(--line);background:var(--surface);
+    font-size:13.5px;color:var(--ink-2);transition:.18s}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent-deep)}
+
+  .topic{display:flex;gap:14px;align-items:center;padding:15px 18px;margin-top:14px;
+    background:linear-gradient(100deg,rgba(224,86,111,.09),rgba(217,139,43,.07));border:1px solid rgba(224,86,111,.18)}
+  .topic-badge{width:40px;height:40px;border-radius:12px;background:#fff;border:1px solid rgba(224,86,111,.25);
+    display:grid;place-items:center;color:var(--accent);flex:none}
+  .topic h4{font-size:14.5px;font-weight:700;margin-bottom:2px}
+  .topic p{font-size:12.5px;color:var(--ink-2)}
+  .topic .meta{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none}
+
+  .tabs{display:flex;align-items:center;gap:4px;margin:22px 0 14px;flex-wrap:wrap}
+  .tab{padding:7px 14px;border-radius:999px;font-size:13.5px;color:var(--ink-2);font-weight:500;transition:.18s}
+  .tab:hover{background:rgba(0,0,0,.04)}
+  .tab.on{background:var(--ink);color:#fff;font-weight:600}
+  .tabs .filter{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-3)}
+
+  .story{padding:18px;margin-bottom:14px;transition:.2s}
+  .story:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);border-color:#ded5c8}
+  .s-head{display:flex;align-items:center;gap:10px;margin-bottom:11px}
+  .ava{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff;
+    font-family:'LXGW WenKai TC',serif;font-size:17px;font-weight:700;flex:none}
+  .s-who b{font-size:13.5px;font-weight:600}
+  .s-who span{font-size:12px;color:var(--ink-3);margin-left:6px}
+  .badge-live{font-size:11px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--accent),#f0865a);
+    padding:2px 8px;border-radius:999px;letter-spacing:.04em;margin-left:8px}
+  .badge-done{font-size:11px;font-weight:700;color:#3f7d5c;background:#e6f3ea;padding:2px 8px;border-radius:999px;margin-left:8px}
+  .s-title{font-family:'LXGW WenKai TC',serif;font-size:20px;font-weight:700;line-height:1.35;letter-spacing:.01em;display:inline-block}
+  .s-title:hover{color:var(--accent-deep)}
+  .s-excerpt{font-size:13.5px;color:var(--ink-2);margin-top:6px;line-height:1.7}
+  .s-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .s-tags .tag{font-size:11.5px}
+
+  .prog{margin-top:12px;padding:11px 13px;background:var(--surface-2);border:1px solid var(--line-soft);border-radius:12px}
+  .prog-top{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-2);margin-bottom:7px;gap:10px}
+  .prog-top b{font-family:'Outfit',sans-serif;color:var(--ink)}
+  .bar{height:7px;border-radius:99px;background:#ece5da;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),#f2915a)}
+  .next-up{margin-top:9px;font-size:12.5px;color:var(--ink-2);display:flex;align-items:center;gap:6px}
+  .next-up b{color:var(--ink);font-weight:600}
+
+  .s-foot{display:flex;align-items:center;gap:6px;margin-top:13px;padding-top:11px;border-top:1px solid var(--line-soft)}
+  .act{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-3);padding:6px 10px;
+    border-radius:9px;transition:.18s;font-family:'Outfit','Noto Sans SC',sans-serif}
+  .act:hover{background:var(--surface-2);color:var(--ink)}
+  .act.on{color:var(--accent-deep);font-weight:600}
+  .act.on svg{fill:currentColor}
+  .act.follow.on{background:var(--accent-soft)}
+  .s-foot .right{margin-left:auto;display:flex;gap:2px}
+  .words{font-size:12px;color:var(--ink-3);font-family:'Outfit',sans-serif}
+
+  .rank-item{display:flex;gap:10px;align-items:center;padding:9px 0}
+  .rank-item + .rank-item{border-top:1px dashed var(--line-soft)}
+  .rk{font-family:'Outfit',sans-serif;font-weight:700;font-size:15px;width:18px;flex:none;color:var(--ink-3)}
+  .rank-item:nth-child(1) .rk,.rank-item:nth-child(2) .rk,.rank-item:nth-child(3) .rk{color:var(--accent)}
+  .rk-info{min-width:0;flex:1}
+  .rk-info b{font-size:13px;font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rk-info .mini{height:5px;border-radius:99px;background:#ece5da;margin-top:5px;overflow:hidden}
+  .rk-info .mini i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#f2915a);border-radius:99px}
+  .rk-num{font-family:'Outfit',sans-serif;font-size:12.5px;color:var(--ink-3);flex:none}
+
+  .quote{padding:11px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line-soft);margin-bottom:9px}
+  .quote p{font-size:13px;color:var(--ink-2);line-height:1.65}
+  .quote .who{font-size:11.5px;color:var(--ink-3);margin-top:6px}
+
+  .coven{display:flex;align-items:center;gap:11px}
+  .coven .txt{flex:1}
+  .coven h5{font-size:13.5px;font-weight:700}
+  .coven p{font-size:12px;color:var(--ink-3)}
+  .coven .price{font-family:'Outfit',sans-serif;font-weight:700;color:var(--amber);font-size:14px}
+
+  .mask{position:fixed;inset:0;background:rgba(34,32,28,.42);backdrop-filter:blur(3px);opacity:0;
+    pointer-events:none;transition:.25s;z-index:60}
+  .mask.show{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;right:0;height:100dvh;width:min(520px,94vw);background:var(--bg);z-index:61;
+    transform:translateX(102%);transition:transform .3s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;
+    border-left:1px solid var(--line);box-shadow:-20px 0 50px -30px rgba(0,0,0,.6)}
+  .drawer.show{transform:none}
+  .d-head{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;background:var(--surface)}
+  .d-head h3{font-family:'LXGW WenKai TC',serif;font-size:19px;font-weight:700;flex:1}
+  .d-body{padding:20px 22px;overflow-y:auto;flex:1}
+  .chap{display:flex;gap:11px;align-items:center;padding:11px 12px;border-radius:12px;border:1px solid var(--line-soft);
+    background:var(--surface);margin-bottom:8px;transition:.18s}
+  .chap:hover{border-color:var(--accent);transform:translateX(2px)}
+  .chap .no{font-family:'Outfit',sans-serif;font-size:12px;font-weight:700;color:#fff;background:var(--ink-2);
+    width:26px;height:26px;border-radius:8px;display:grid;place-items:center;flex:none}
+  .chap.latest .no{background:var(--accent)}
+  .chap .ti{font-size:13.5px;font-weight:600;flex:1}
+  .chap .mt{font-size:11.5px;color:var(--ink-3);font-family:'Outfit',sans-serif}
+  .cmt{display:flex;gap:10px;padding:12px 0;border-bottom:1px dashed var(--line-soft)}
+  .cmt .ava{width:32px;height:32px;border-radius:10px;font-size:14px}
+  .cmt .c-name{font-size:12.5px;font-weight:600}
+  .cmt .c-name span{font-weight:400;color:var(--ink-3);margin-left:6px;font-size:11.5px}
+  .cmt p{font-size:13px;color:var(--ink-2);margin-top:2px}
+  .cmt .like{margin-left:auto;font-size:11.5px;color:var(--ink-3);display:flex;align-items:center;gap:4px;flex:none}
+  .cmt .like.on{color:var(--accent)}
+  .reply{display:flex;gap:10px;margin-top:16px}
+  .reply input{flex:1;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--surface);padding:0 12px;
+    font-family:inherit;font-size:13px;outline:none}
+  .reply input:focus{border-color:var(--accent)}
+  .d-foot{padding:14px 22px;border-top:1px solid var(--line);background:var(--surface);display:flex;gap:10px;align-items:center}
+
+  /* login modal */
+  .modal{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;padding:20px}
+  .modal.show{display:flex}
+  .modal-box{width:min(420px,100%);background:var(--surface);border-radius:20px;border:1px solid var(--line);
+    box-shadow:0 30px 70px -30px rgba(40,30,25,.6);padding:26px;position:relative;animation:pop .22s ease-out}
+  @keyframes pop{from{transform:translateY(10px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+  .modal-box h3{font-family:'LXGW WenKai TC',serif;font-size:21px;font-weight:700}
+  .modal-box .sub{font-size:12.5px;color:var(--ink-3);margin-top:4px;line-height:1.6}
+  .hq-logo{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+  .hq-mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(140deg,#3b6fd4,#5aa9e6);
+    display:grid;place-items:center;color:#fff;font-family:'LXGW WenKai TC',serif;font-size:18px;font-weight:700}
+  .field{margin-top:14px}
+  .field label{display:block;font-size:12.5px;color:var(--ink-2);margin-bottom:6px;font-weight:500}
+  .field input{width:100%;height:40px;border-radius:11px;border:1px solid var(--line);background:var(--surface-2);
+    padding:0 12px;font-family:inherit;font-size:13.5px;outline:none;transition:.18s}
+  .field input:focus{border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px var(--accent-soft)}
+  .modal-err{margin-top:12px;font-size:12.5px;color:var(--accent-deep);background:var(--accent-soft);
+    border:1px solid rgba(224,86,111,.2);padding:8px 11px;border-radius:10px;display:none}
+  .modal-err.show{display:block}
+  .modal-links{margin-top:16px;display:flex;justify-content:space-between;gap:10px;font-size:12px;flex-wrap:wrap}
+  .modal-links a{color:var(--ink-3);text-decoration:underline;text-underline-offset:3px}
+  .modal-links a:hover{color:var(--accent-deep)}
+  .divider{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:center}
+  .divider span{font-size:12px;color:var(--ink-3)}
+  .idcard{margin-top:16px;padding:13px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line-soft);display:none}
+  .idcard.show{display:flex;align-items:center;gap:12px}
+  .idcard .rows{font-size:12.5px;color:var(--ink-2);line-height:1.8}
+  .idcard .rows b{color:var(--ink)}
+
+  .cfg{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11.5px;background:#22201c;color:#e8e2d8;
+    border-radius:12px;padding:14px 16px;overflow-x:auto;line-height:1.7;white-space:pre}
+  .cfg .k{color:#f2a0b0}.cfg .s{color:#9fd0a8}.cfg .c{color:#8e887d}
+
+  .toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);background:var(--ink);color:#fff;
+    padding:10px 18px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:80;
+    box-shadow:0 10px 26px -12px rgba(0,0,0,.7)}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;
+    align-items:center;flex-wrap:wrap;gap:10px;font-size:12.5px;color:var(--ink-3)}
+  footer a{text-decoration:underline;text-underline-offset:3px}
+  footer a:hover{color:var(--accent-deep)}
+
+  @media (max-width:1100px){ .grid{grid-template-columns:minmax(0,1fr) 288px} .rail-left{display:none} }
+  @media (max-width:840px){ .grid{grid-template-columns:minmax(0,1fr)} .rail-right{display:none}
+    .nav a:not(.on){display:none} .search{display:none} .wrap{padding:0 16px} }
+</style>
+</head>
+<body>
+
+<script id="qzw-config">
+/* ============================================================
+   后端配置区：改这里，然后刷新页面即可生效
+   - supabase.url / key ：沿用恒擎云同一个 Supabase 项目
+   - hengqing.promoUrl   ：恒擎云官方介绍页（登录弹窗里会跳转）
+   - demo: true          ：强制演示数据，不连后端
+   ============================================================ */
+window.QZW_CONFIG = {
+  supabase: {
+    url: 'https://dtqvmhknipzqbuflutob.supabase.co',
+    key: 'sb_publishable_csJKpjMoN2IN4Vezf6wfTw_jtQiEUF9'
+  },
+  hengqing: {
+    name: '恒擎云',
+    promoUrl: 'https://zy00820.github.io/zhanxu-gongfang/promo.html',
+    loginUrl: 'https://zy00820.github.io/zhanxu-gongfang/admin.html'
+  },
+  demo: false
+};
+</script>
+
+
+<header class="top">
+  <div class="top-in">
+    <div class="logo">
+      <span class="logo-mark">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      </span>
+      趣作文
+    </div>
+    <nav class="nav">
+      <a href="#" class="on">首页</a>
+      <a href="#">追更中</a>
+      <a href="#">榜单</a>
+      <a href="#">同好圈</a>
+      <a href="#">挑战赛</a>
+    </nav>
+    <div class="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input placeholder="搜作文、搜作者、搜题目" />
+    </div>
+    <button class="icon-btn" title="消息">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+      <span class="dot"></span>
+    </button>
+    <div id="auth-slot">
+      <button class="btn-login" onclick="openLogin()">登录 / 授权</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="grid">
+
+    <aside class="rail rail-left">
+      <div class="card prof" id="prof-card">
+        <div class="avatar" style="background:linear-gradient(140deg,#5b8def,#7d6bf0)">禾</div>
+        <h3>禾小禾</h3>
+        <p>初三 · 写作社社长 · 已追更 12 篇</p>
+        <div class="prof-stats">
+          <div><b>36</b><small>作品</small></div>
+          <div><b>1.2k</b><small>追更</small></div>
+          <div><b>8</b><small>圈友</small></div>
+        </div>
+        <button class="btn-follow" onclick="toast('已提交入驻申请，作者通过后就能开连载啦～')">投稿入驻</button>
+      </div>
+
+      <div class="card status-card">
+        <span class="led" id="led"></span>
+        <div style="min-width:0">
+          <b id="status-title">正在连接后端…</b>
+          <small id="status-sub">Supabase</small>
+        </div>
+      </div>
+
+      <div class="card pad snav">
+        <div class="side-title">我的</div>
+        <a href="#" class="on">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          推荐 <span class="cnt" id="cnt-rec">12</span>
+        </a>
+        <a href="#" onclick="filterTab('追更中')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+          我的追更 <span class="cnt" id="cnt-fol">0</span>
+        </a>
+        <a href="#">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
+          我的书架 <span class="cnt">21</span>
+        </a>
+        <a href="#">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          找同好
+        </a>
+      </div>
+
+      <div class="card pad">
+        <div class="side-title">兴趣标签</div>
+        <div class="tagcloud">
+          <a class="tag" href="#">校园</a><a class="tag" href="#">科幻</a><a class="tag" href="#">散文</a>
+          <a class="tag" href="#">悬疑推理</a><a class="tag" href="#">亲情</a><a class="tag" href="#">写景</a>
+          <a class="tag" href="#">成长</a><a class="tag" href="#">动物</a>
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <div class="card composer">
+        <div class="ava" id="c-ava" style="width:40px;height:40px;background:linear-gradient(140deg,#5b8def,#7d6bf0)">禾</div>
+        <div style="flex:1">
+          <textarea id="box" placeholder="今天想写点什么？一句话开个头，读者会帮你追更…"></textarea>
+          <div class="composer-foot">
+            <button class="chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>配图</button>
+            <button class="chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>写连载</button>
+            <button class="chip hot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>今日题目</button>
+            <button class="btn-primary" style="margin-left:auto" onclick="publish()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+              发布
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card topic">
+        <span class="topic-badge">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+        </span>
+        <div>
+          <h4>今日命题 · 《那个从没赢过的对手》</h4>
+          <p>3.2 万人已参赛 · 写完记得回来追更区蹲守</p>
+        </div>
+        <div class="meta">
+          <span class="chip">还剩 6 小时</span>
+          <button class="btn-primary" onclick="toast('已开始写作，30 分钟后提醒你回来续写～')">去写</button>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab on" data-tab="推荐">推荐</button>
+        <button class="tab" data-tab="最新">最新</button>
+        <button class="tab" data-tab="追更中">追更中</button>
+        <button class="tab" data-tab="完结">已完结</button>
+        <span class="filter">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+          按热度排序
+        </span>
+      </div>
+
+      <div id="feed"></div>
+    </main>
+
+    <aside class="rail rail-right">
+      <div class="card pad">
+        <div class="side-title">本周追更榜</div>
+        <div id="rank"></div>
+        <button class="chip" style="margin-top:10px;width:100%;justify-content:center" onclick="toast('已切换到完整榜单')">查看完整榜单</button>
+      </div>
+
+      <div class="card pad">
+        <div class="side-title">今日热评</div>
+        <div class="quote">
+          <p>“奶奶把最后一块腌萝卜夹到我碗里那刻，我突然明白，有些话她一辈子也说不出口。”</p>
+          <div class="who">— 来自《奶奶的腌菜坛子》第 6 章</div>
+        </div>
+        <div class="quote">
+          <p>“三更半夜的煎饼摊，摊主把最后一张饼留给了下夜班的护士。”</p>
+          <div class="who">— 来自《凌晨四点的煎饼摊》</div>
+        </div>
+      </div>
+
+      <div class="card pad">
+        <div class="side-title">同人计划</div>
+        <div class="coven">
+          <span class="topic-badge" style="background:var(--surface-2)">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.3a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          </span>
+          <div class="txt">
+            <h5>写给《我的同桌是外星人》的第 8 章</h5>
+            <p>截稿还剩 2 天 · 已有 46 人参加</p>
+          </div>
+          <span class="price">奖</span>
+        </div>
+        <button class="chip" style="margin-top:12px;width:100%;justify-content:center" onclick="toast('报名成功，接稿大厅见')">报名接稿</button>
+      </div>
+
+      <div class="card pad">
+        <div class="side-title">后端配置 CONFIG</div>
+        <div class="cfg" id="cfg-box"></div>
+        <button class="chip" style="margin-top:10px;width:100%;justify-content:center" onclick="openCfg()">查看 / 修改配置</button>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <span>趣作文社区 · 恒擎云授权登录 + Supabase 后端</span>
+    <span><a href="https://zy00820.github.io/zhanxu-gongfang/promo.html" target="_blank" rel="noopener">恒擎云官方介绍</a> · 让每一篇都有人等下一章</span>
+  </footer>
+</div>
+
+<div class="mask" id="mask" onclick="closeDrawer()"></div>
+<aside class="drawer" id="drawer">
+  <div class="d-head">
+    <span class="ava" id="d-ava" style="background:linear-gradient(140deg,#e0566f,#f2915a)">星</span>
+    <div style="flex:1;min-width:0">
+      <h3 id="d-title">我的同桌是外星人</h3>
+      <div style="font-size:12px;color:var(--ink-3)" id="d-meta">林小星 · 连载中 · 每周三更</div>
+    </div>
+    <button class="icon-btn" onclick="closeDrawer()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+  </div>
+  <div class="d-body">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px">
+      <button class="btn-primary" id="d-follow" onclick="toggleFollowDrawer()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        追更
+      </button>
+      <span id="d-follow-count" style="font-size:13px;color:var(--ink-2)">已有 862 人追更</span>
+    </div>
+
+    <div class="side-title">章节目录</div>
+    <div id="chaps"></div>
+
+    <div class="side-title" style="margin-top:26px">读者留言</div>
+    <div id="cmts"></div>
+
+    <div class="reply">
+      <input id="reply-input" placeholder="催更、吐槽、给作者写留言…" onkeydown="if(event.key==='Enter')sendReply()" />
+      <button class="btn-primary" onclick="sendReply()">发送</button>
+    </div>
+  </div>
+  <div class="d-foot">
+    <button class="chip" style="flex:1;justify-content:center" onclick="toast('已加入书架')">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+      加入书架
+    </button>
+    <button class="chip" style="flex:1;justify-content:center" onclick="toast('分享链接已复制')">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
+      分享给同学
+    </button>
+  </div>
+</aside>
+
+<!-- 登录 / 授权弹窗 -->
+<div class="mask" id="login-mask" onclick="closeLogin()"></div>
+<div class="modal" id="login-modal">
+  <div class="modal-box">
+    <button class="icon-btn" style="position:absolute;right:12px;top:12px" onclick="closeLogin()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+    <div class="hq-logo">
+      <span class="hq-mark">恒</span>
+      <div>
+        <h3>恒擎云授权登录</h3>
+        <div class="sub">用你的恒擎云账号登录趣作文，昵称、UID、等级自动同步</div>
+      </div>
+    </div>
+    <div class="field">
+      <label>恒擎云账号（注册邮箱）</label>
+      <input id="li-email" type="email" autocomplete="username" placeholder="you@example.com" />
+    </div>
+    <div class="field">
+      <label>密码</label>
+      <input id="li-pass" type="password" autocomplete="current-password" placeholder="恒擎云登录密码" onkeydown="if(event.key==='Enter')doLogin()" />
+    </div>
+    <div class="modal-err" id="li-err"></div>
+    <div style="display:flex;gap:10px;margin-top:16px">
+      <button class="btn-primary" style="flex:1;justify-content:center" onclick="doLogin()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 7h3a5 5 0 0 1 0 10h-3m-6-6h12"/><path d="m10 15-3-3 3-3"/></svg>
+        授权登录
+      </button>
+      <button class="btn-ghost" onclick="doRegister()">注册趣作文账号</button>
+    </div>
+    <div class="modal-links">
+      <a href="https://zy00820.github.io/zhanxu-gongfang/promo.html" target="_blank" rel="noopener">了解恒擎云</a>
+      <a href="https://zy00820.github.io/zhanxu-gongfang/admin.html" target="_blank" rel="noopener">去恒擎云登录页</a>
+    </div>
+    <div class="idcard" id="idcard">
+      <span class="ava" id="id-ava" style="width:42px;height:42px;background:linear-gradient(140deg,#3b6fd4,#5aa9e6)">恒</span>
+      <div class="rows" id="id-rows"></div>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIG 弹窗 -->
+<div class="mask" id="cfg-mask" onclick="closeCfg()"></div>
+<div class="modal" id="cfg-modal">
+  <div class="modal-box" style="width:min(560px,100%)">
+    <button class="icon-btn" style="position:absolute;right:12px;top:12px" onclick="closeCfg()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+    <h3>后端配置</h3>
+    <div class="sub">改完保存后刷新页面即可生效。Supabase publishable key 可直接写在前端；service_role 切勿写在这里。</div>
+    <div class="field">
+      <label>Supabase URL</label>
+      <input id="cfg-url" />
+    </div>
+    <div class="field">
+      <label>Supabase publishable key</label>
+      <input id="cfg-key" />
+    </div>
+    <div class="field" style="display:flex;align-items:center;gap:9px">
+      <input id="cfg-demo" type="checkbox" style="width:16px;height:16px;flex:none" />
+      <label style="margin:0">强制演示模式（不连后端）</label>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:18px">
+      <button class="btn-primary" style="flex:1;justify-content:center" onclick="saveCfg()">保存</button>
+      <button class="btn-ghost" onclick="closeCfg()">取消</button>
+    </div>
+    <div class="divider"><span>建表脚本</span><span style="font-family:Outfit,sans-serif">supabase/schema.sql</span></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>/*__SUPABASE_SDK__*/</script>
+<script src="app.js"></script>
+</body>
+</html>
