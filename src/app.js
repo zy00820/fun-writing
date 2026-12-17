@@ -10,6 +10,7 @@
     user: null, hq: null, profile: null,
     stories: [], follows: {}, likes: {}, comments: {}, chapters: {},
     tab: '推荐', view: 'home',
+    peers: {},
     dm: { loading: false, msgs: [], convs: [], active: null, source: '', error: '', visited: false }
   };
   var sbClient = null;
@@ -335,6 +336,7 @@
         }
       } catch (e2) {}
     }
+    await loadPeerNames();
     state.dm.msgs = msgs;
     state.dm.source = source;
     state.dm.loading = false;
@@ -344,14 +346,23 @@
     el('cnt-dm').textContent = state.dm.convs.length;
   }
 
+  async function loadPeerNames() {
+    try {
+      var res = await sb().from('profiles').select('uid,username').limit(300);
+      if (res.error || !res.data) return;
+      state.peers = {};
+      res.data.forEach(function (p) { if (p.uid) state.peers[String(p.uid)] = p.username || ''; });
+    } catch (e) {}
+  }
+
   function buildConvs() {
     var uid = String(state.hq && state.hq.uid || '');
     var map = {};
     state.dm.msgs.forEach(function (m) {
       var from = String(m.from_uid), to = String(m.to_uid);
       var peer = from === uid ? to : from;
-      var peerName = m.from_name || m.to_name || '';
-      if (!map[peer]) map[peer] = { peer: peer, name: peerName, last: '', time: '', count: 0 };
+      var peerName = m.from_name || m.to_name || state.peers[peer] || '';
+      if (!map[peer]) map[peer] = { peer: peer, name: peerName || state.peers[peer] || '', last: '', time: '', count: 0 };
       if (!peerName && from === uid) peerName = m.to_name;
       if (m.text) map[peer].last = m.text;
       map[peer].time = m.created_at;
@@ -369,7 +380,7 @@
   function peerName(uid) {
     var hit = state.dm.convs.filter(function (c) { return c.peer === String(uid); })[0];
     if (hit && hit.name) return hit.name;
-    return 'UID ' + uid;
+    return state.peers[String(uid)] || ('UID ' + uid);
   }
 
   function renderDm() {
