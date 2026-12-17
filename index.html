@@ -2,271 +2,343 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>趣作文社区 · 互发作文与追更</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#f7f8fa" />
+<meta name="description" content="轻阅社区 · 恒擎云授权登录，写作、互评、追更，让每一篇都有人等下一章" />
+<title>轻阅社区 · 写作与追更</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+SC:wght@400;500;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#f6f3ee; --surface:#ffffff; --surface-2:#fbf8f4;
-    --line:#e9e2d8; --line-soft:#f0ebe3;
-    --ink:#22201c; --ink-2:#5c564d; --ink-3:#8e887d;
-    --accent:#e0566f; --accent-soft:#fdeef1; --accent-deep:#c33c56; --amber:#d98b2b; --ok:#3f9d7a;
-    --radius:16px; --shadow:0 2px 8px rgba(60,45,35,.05);
-    --shadow-lg:0 10px 30px -12px rgba(60,45,35,.28);
+    --primary:#2563eb; --primary-soft:#eff6ff; --primary-deep:#1d4ed8;
+    --bg:#f7f8fa; --surface:#ffffff; --surface-2:#f3f4f6;
+    --line:#e5e7eb; --line-soft:#eef1f5;
+    --ink:#111827; --ink-2:#1f2937; --ink-3:#6b7280; --ink-4:#9ca3af;
+    --green:#34d399; --amber:#fbbf24; --red:#f87171; --violet:#a78bfa;
+    --radius:14px; --shadow:0 1px 2px rgba(16,24,40,.04);
+    --shadow-lg:0 12px 32px -16px rgba(16,24,40,.28);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{-webkit-text-size-adjust:100%}
-  body{background:var(--bg);color:var(--ink);font-family:'Noto Sans SC','Outfit',sans-serif;
-    font-size:14.5px;line-height:1.6;min-height:100dvh;padding-bottom:40px}
+  body{background:var(--bg);color:var(--ink);font-family:'Noto Sans SC','Outfit',system-ui,-apple-system,sans-serif;
+    font-size:14.5px;line-height:1.62;min-height:100dvh;padding-bottom:84px}
   body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-    background:radial-gradient(520px 320px at 12% -6%, rgba(224,86,111,.10), transparent 70%),
-               radial-gradient(460px 300px at 92% 4%, rgba(217,139,43,.09), transparent 70%)}
+    background:radial-gradient(520px 300px at 10% -8%, rgba(37,99,235,.08), transparent 70%),
+               radial-gradient(420px 280px at 96% 0%, rgba(167,139,250,.07), transparent 70%)}
   a{color:inherit;text-decoration:none}
   button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
-  .wrap{position:relative;z-index:1;max-width:1360px;margin:0 auto;padding:0 24px}
+  input,textarea{font-family:inherit}
+  .wrap{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:0 16px}
 
-  header.top{position:sticky;top:0;z-index:40;background:rgba(246,243,238,.86);
-    backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-  .top-in{max-width:1360px;margin:0 auto;padding:0 24px;height:62px;display:flex;align-items:center;gap:20px}
-  .logo{display:flex;align-items:center;gap:9px;font-family:'LXGW WenKai TC',serif;font-size:20px;
-    font-weight:700;letter-spacing:.5px;flex:none}
-  .logo-mark{width:32px;height:32px;border-radius:10px;background:linear-gradient(145deg,var(--accent),#f2915a);
-    display:grid;place-items:center;color:#fff;box-shadow:0 4px 12px -4px rgba(224,86,111,.8)}
-  .nav{display:flex;gap:2px;margin-left:6px}
-  .nav a{padding:7px 12px;border-radius:9px;font-size:14px;color:var(--ink-2);transition:.18s;font-weight:500}
-  .nav a:hover{background:rgba(0,0,0,.04);color:var(--ink)}
-  .nav a.on{background:var(--accent-soft);color:var(--accent-deep);font-weight:600}
-  .search{flex:1;max-width:300px;margin-left:auto;position:relative}
-  .search input{width:100%;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surface);
-    padding:0 12px 0 34px;font-family:inherit;font-size:13.5px;color:var(--ink);outline:none;transition:.18s}
-  .search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-  .search svg{position:absolute;left:10px;top:9px;color:var(--ink-3)}
-  .icon-btn{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--ink-2);
-    transition:.18s;position:relative}
-  .icon-btn:hover{background:rgba(0,0,0,.05);color:var(--ink)}
-  .dot{position:absolute;top:7px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
-  .btn-login{height:34px;padding:0 15px;border-radius:10px;background:var(--accent);color:#fff;font-size:13.5px;font-weight:600;transition:.18s}
-  .btn-login:hover{background:var(--accent-deep)}
-  .me{display:flex;align-items:center;gap:8px;padding:4px 10px 4px 4px;border-radius:999px;
-    border:1px solid var(--line);background:var(--surface);transition:.18s}
-  .me:hover{border-color:var(--accent)}
-  .me span{font-size:13px;font-weight:600}
-  .hq-badge{font-size:10.5px;font-weight:700;color:#8a5a1f;background:#fdf1dc;border:1px solid #f0dcb6;
-    padding:1px 7px;border-radius:999px;font-family:'Outfit',sans-serif}
+  /* ---------- 顶栏 ---------- */
+  header.top{position:sticky;top:0;z-index:40;background:rgba(247,248,250,.88);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line)}
+  .top-in{max-width:1240px;margin:0 auto;padding:0 16px;height:56px;display:flex;align-items:center;gap:14px}
+  .logo{display:flex;align-items:center;gap:8px;font-family:'LXGW WenKai TC',serif;font-size:19px;font-weight:700;letter-spacing:.5px;flex:none}
+  .logo-mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(140deg,#2563eb,#a78bfa);
+    display:grid;place-items:center;color:#fff;box-shadow:0 4px 12px -5px rgba(37,99,235,.9)}
+  .nav{display:none;gap:2px}
+  .nav a{padding:6px 11px;border-radius:8px;font-size:13.5px;color:var(--ink-2);transition:.18s;font-weight:500}
+  .nav a:hover{background:var(--surface-2);color:var(--ink)}
+  .nav a.on{background:var(--primary-soft);color:var(--primary-deep);font-weight:600}
+  .search{position:relative;flex:1;max-width:260px;margin-left:auto;display:none}
+  .search input{width:100%;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--surface);
+    padding:0 11px 0 32px;font-size:13px;color:var(--ink);outline:none;transition:.18s}
+  .search input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+  .search svg{position:absolute;left:9px;top:9px;color:var(--ink-4)}
+  .icon-btn{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:var(--ink-3);transition:.18s;position:relative}
+  .icon-btn:hover{background:var(--surface-2);color:var(--ink)}
+  .dot{position:absolute;top:6px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--red);border:2px solid var(--bg)}
+  .btn-login{height:32px;padding:0 13px;border-radius:9px;background:var(--primary);color:#fff;font-size:13px;font-weight:600;transition:.18s;flex:none}
+  .btn-login:hover{background:var(--primary-deep)}
+  .me{display:none;align-items:center;gap:7px;padding:3px 9px 3px 3px;border-radius:999px;border:1px solid var(--line);
+    background:var(--surface);transition:.18s}
+  .me:hover{border-color:var(--primary)}
+  .me span{font-size:12.5px;font-weight:600}
+  .hq-badge{font-size:10px;font-weight:700;color:#1e40af;background:var(--primary-soft);border:1px solid #dbeafe;
+    padding:1px 6px;border-radius:999px;font-family:'Outfit',sans-serif}
 
-  .grid{display:grid;grid-template-columns:236px minmax(0,1fr) 296px;gap:24px;padding-top:22px;align-items:start}
-  .rail{position:sticky;top:80px;display:flex;flex-direction:column;gap:14px}
+  /* ---------- 布局 ---------- */
+  .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding-top:14px;align-items:start}
+  .rail{display:none;flex-direction:column;gap:14px}
   .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
-  .pad{padding:16px}
+  .pad{padding:14px}
+  .side-title{font-size:11.5px;font-weight:700;color:var(--ink-4);letter-spacing:.12em;margin-bottom:9px}
 
-  .prof{text-align:center;padding:20px 16px 16px}
-  .avatar{width:60px;height:60px;border-radius:20px;display:grid;place-items:center;color:#fff;
-    font-family:'LXGW WenKai TC',serif;font-size:24px;font-weight:700;margin:0 auto 10px;
-    box-shadow:0 6px 16px -8px rgba(0,0,0,.5)}
-  .prof h3{font-size:16px;font-weight:700}
-  .prof p{font-size:12.5px;color:var(--ink-3);margin-top:2px}
-  .prof-stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;border-top:1px solid var(--line-soft);padding-top:12px}
-  .prof-stats b{display:block;font-family:'Outfit',sans-serif;font-size:17px;font-weight:700}
-  .prof-stats small{font-size:11.5px;color:var(--ink-3)}
-  .btn-follow{width:100%;margin-top:13px;height:34px;border-radius:10px;background:var(--accent);color:#fff;
-    font-size:13.5px;font-weight:600;transition:.18s}
-  .btn-follow:hover{background:var(--accent-deep)}
+  /* ---------- 视图切换 ---------- */
+  .view{display:none}
+  .view.on{display:block;animation:fade .22s ease-out}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
-  .snav a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;font-size:13.5px;
-    color:var(--ink-2);transition:.18s}
+  /* ---------- 个人卡 ---------- */
+  .prof{text-align:center;padding:18px 14px 14px}
+  .avatar{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;color:#fff;
+    font-family:'LXGW WenKai TC',serif;font-size:22px;font-weight:700;margin:0 auto 9px}
+  .prof h3{font-size:15.5px;font-weight:700}
+  .prof p{font-size:12px;color:var(--ink-3);margin-top:2px}
+  .prof-stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:12px;border-top:1px solid var(--line-soft);padding-top:11px}
+  .prof-stats b{display:block;font-family:'Outfit',sans-serif;font-size:16px;font-weight:700}
+  .prof-stats small{font-size:11px;color:var(--ink-4)}
+
+  .snav a{display:flex;align-items:center;gap:9px;padding:8px 9px;border-radius:9px;font-size:13.5px;color:var(--ink-2);transition:.18s}
   .snav a:hover{background:var(--surface-2);color:var(--ink)}
-  .snav a.on{background:var(--accent-soft);color:var(--accent-deep);font-weight:600}
-  .snav a .cnt{margin-left:auto;font-size:11.5px;font-family:'Outfit',sans-serif;color:var(--ink-3);
+  .snav a.on{background:var(--primary-soft);color:var(--primary-deep);font-weight:600}
+  .snav a .cnt{margin-left:auto;font-size:11px;font-family:'Outfit',sans-serif;color:var(--ink-4);
     background:var(--surface-2);padding:1px 7px;border-radius:999px;border:1px solid var(--line-soft)}
-  .snav a.on .cnt{background:#fff;color:var(--accent-deep);border-color:rgba(224,86,111,.25)}
 
-  .side-title{font-size:12px;font-weight:700;color:var(--ink-3);letter-spacing:.12em;margin-bottom:10px}
-  .tagcloud{display:flex;flex-wrap:wrap;gap:7px}
-  .tag{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--surface-2);
+  .tagcloud{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font-size:11.5px;padding:3px 9px;border-radius:999px;background:var(--surface-2);
     border:1px solid var(--line-soft);color:var(--ink-2);transition:.18s}
-  .tag:hover{border-color:var(--accent);color:var(--accent-deep)}
+  .tag:hover{border-color:var(--primary);color:var(--primary-deep)}
 
-  .status-card{display:flex;align-items:center;gap:9px;padding:11px 13px;font-size:12.5px}
-  .led{width:8px;height:8px;border-radius:50%;background:var(--amber);flex:none;box-shadow:0 0 0 3px rgba(217,139,43,.15)}
-  .led.live{background:var(--ok);box-shadow:0 0 0 3px rgba(63,157,122,.15)}
-  .led.demo{background:var(--ink-3);box-shadow:0 0 0 3px rgba(142,136,125,.15)}
+  .status-card{display:flex;align-items:center;gap:9px;padding:10px 12px;font-size:12.5px}
+  .led{width:8px;height:8px;border-radius:50%;background:var(--amber);flex:none;box-shadow:0 0 0 3px rgba(251,191,36,.16)}
+  .led.live{background:var(--green);box-shadow:0 0 0 3px rgba(52,211,153,.16)}
+  .led.demo{background:var(--ink-4);box-shadow:0 0 0 3px rgba(156,163,175,.16)}
   .status-card b{font-weight:600}
-  .status-card small{display:block;color:var(--ink-3);font-size:11px;font-family:'Outfit',sans-serif;
-    word-break:break-all;margin-top:1px}
+  .status-card small{display:block;color:var(--ink-4);font-size:10.5px;font-family:'Outfit',sans-serif;word-break:break-all;margin-top:1px}
 
-  .composer{padding:18px;display:flex;gap:14px;align-items:flex-start}
-  .composer textarea{width:100%;border:none;outline:none;resize:none;font-family:inherit;font-size:14px;
-    line-height:1.7;color:var(--ink);min-height:64px}
-  .composer textarea::placeholder{color:var(--ink-3)}
-  .composer-foot{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:12px;border-top:1px dashed var(--line)}
-  .chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:5px 11px;border-radius:999px;
+  /* ---------- 发布 ---------- */
+  .composer{padding:14px;display:flex;gap:11px;align-items:flex-start}
+  .composer textarea{width:100%;border:none;outline:none;resize:none;font-size:14px;line-height:1.7;color:var(--ink);min-height:56px}
+  .composer textarea::placeholder{color:var(--ink-4)}
+  .composer-foot{display:flex;align-items:center;gap:6px;margin-top:8px;padding-top:10px;border-top:1px dashed var(--line);flex-wrap:wrap}
+  .chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:5px 10px;border-radius:999px;
     background:var(--surface-2);border:1px solid var(--line-soft);color:var(--ink-2);transition:.18s}
-  .chip:hover{border-color:var(--accent);color:var(--accent-deep)}
-  .chip.hot{background:var(--accent-soft);border-color:rgba(224,86,111,.22);color:var(--accent-deep);font-weight:600}
-  .btn-primary{height:34px;padding:0 16px;border-radius:10px;background:var(--accent);color:#fff;font-size:13.5px;
-    font-weight:600;transition:.18s;display:inline-flex;align-items:center;gap:6px}
-  .btn-primary:hover{background:var(--accent-deep);transform:translateY(-1px);box-shadow:0 6px 14px -8px rgba(224,86,111,.9)}
-  .btn-ghost{height:34px;padding:0 15px;border-radius:10px;border:1px solid var(--line);background:var(--surface);
-    font-size:13.5px;color:var(--ink-2);transition:.18s}
-  .btn-ghost:hover{border-color:var(--accent);color:var(--accent-deep)}
+  .chip:hover{border-color:var(--primary);color:var(--primary-deep)}
+  .chip.hot{background:var(--primary-soft);border-color:#dbeafe;color:var(--primary-deep);font-weight:600}
+  .btn-primary{height:32px;padding:0 14px;border-radius:9px;background:var(--primary);color:#fff;font-size:13px;font-weight:600;
+    transition:.18s;display:inline-flex;align-items:center;gap:5px}
+  .btn-primary:hover{background:var(--primary-deep)}
+  .btn-ghost{height:32px;padding:0 13px;border-radius:9px;border:1px solid var(--line);background:var(--surface);
+    font-size:13px;color:var(--ink-2);transition:.18s}
+  .btn-ghost:hover{border-color:var(--primary);color:var(--primary-deep)}
 
-  .topic{display:flex;gap:14px;align-items:center;padding:15px 18px;margin-top:14px;
-    background:linear-gradient(100deg,rgba(224,86,111,.09),rgba(217,139,43,.07));border:1px solid rgba(224,86,111,.18)}
-  .topic-badge{width:40px;height:40px;border-radius:12px;background:#fff;border:1px solid rgba(224,86,111,.25);
-    display:grid;place-items:center;color:var(--accent);flex:none}
-  .topic h4{font-size:14.5px;font-weight:700;margin-bottom:2px}
-  .topic p{font-size:12.5px;color:var(--ink-2)}
+  .topic{display:flex;gap:11px;align-items:center;padding:12px 14px;margin-top:12px;
+    background:linear-gradient(100deg,rgba(37,99,235,.08),rgba(167,139,250,.06));border:1px solid #dbeafe}
+  .topic-badge{width:36px;height:36px;border-radius:11px;background:#fff;border:1px solid #dbeafe;
+    display:grid;place-items:center;color:var(--primary);flex:none}
+  .topic h4{font-size:13px;font-weight:700;line-height:1.45}
+  .topic p{font-size:11.5px;color:var(--ink-3);margin-top:2px}
   .topic .meta{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none}
 
-  .tabs{display:flex;align-items:center;gap:4px;margin:22px 0 14px;flex-wrap:wrap}
-  .tab{padding:7px 14px;border-radius:999px;font-size:13.5px;color:var(--ink-2);font-weight:500;transition:.18s}
-  .tab:hover{background:rgba(0,0,0,.04)}
+  .tabs{display:flex;align-items:center;gap:3px;margin:16px 0 10px;overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{padding:6px 12px;border-radius:999px;font-size:13px;color:var(--ink-2);font-weight:500;transition:.18s;white-space:nowrap}
+  .tab:hover{background:var(--surface-2)}
   .tab.on{background:var(--ink);color:#fff;font-weight:600}
-  .tabs .filter{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-3)}
 
-  .story{padding:18px;margin-bottom:14px;transition:.2s}
-  .story:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);border-color:#ded5c8}
-  .s-head{display:flex;align-items:center;gap:10px;margin-bottom:11px}
-  .ava{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff;
-    font-family:'LXGW WenKai TC',serif;font-size:17px;font-weight:700;flex:none}
-  .s-who b{font-size:13.5px;font-weight:600}
-  .s-who span{font-size:12px;color:var(--ink-3);margin-left:6px}
-  .badge-live{font-size:11px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--accent),#f0865a);
-    padding:2px 8px;border-radius:999px;letter-spacing:.04em;margin-left:8px}
-  .badge-done{font-size:11px;font-weight:700;color:#3f7d5c;background:#e6f3ea;padding:2px 8px;border-radius:999px;margin-left:8px}
-  .s-title{font-family:'LXGW WenKai TC',serif;font-size:20px;font-weight:700;line-height:1.35;letter-spacing:.01em;display:inline-block}
-  .s-title:hover{color:var(--accent-deep)}
-  .s-excerpt{font-size:13.5px;color:var(--ink-2);margin-top:6px;line-height:1.7}
-  .s-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-  .s-tags .tag{font-size:11.5px}
-
-  .prog{margin-top:12px;padding:11px 13px;background:var(--surface-2);border:1px solid var(--line-soft);border-radius:12px}
-  .prog-top{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-2);margin-bottom:7px;gap:10px}
+  /* ---------- 作品卡 ---------- */
+  .story{padding:14px;margin-bottom:12px;transition:.2s}
+  .story:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);border-color:#d1d5db}
+  .s-head{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+  .ava{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:#fff;
+    font-family:'LXGW WenKai TC',serif;font-size:16px;font-weight:700;flex:none}
+  .s-who b{font-size:13px;font-weight:600}
+  .s-who span{font-size:11.5px;color:var(--ink-4);margin-left:5px}
+  .badge-live{font-size:10.5px;font-weight:700;color:#fff;background:linear-gradient(135deg,#2563eb,#a78bfa);
+    padding:2px 7px;border-radius:999px;margin-left:7px}
+  .badge-done{font-size:10.5px;font-weight:700;color:#047857;background:#d1fae5;padding:2px 7px;border-radius:999px;margin-left:7px}
+  .s-title{font-family:'LXGW WenKai TC',serif;font-size:18.5px;font-weight:700;line-height:1.35;display:inline-block}
+  .s-title:hover{color:var(--primary-deep)}
+  .s-excerpt{font-size:13px;color:var(--ink-3);margin-top:5px;line-height:1.7}
+  .s-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+  .prog{margin-top:10px;padding:10px 11px;background:var(--surface-2);border:1px solid var(--line-soft);border-radius:11px}
+  .prog-top{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-3);margin-bottom:6px;gap:8px}
   .prog-top b{font-family:'Outfit',sans-serif;color:var(--ink)}
-  .bar{height:7px;border-radius:99px;background:#ece5da;overflow:hidden}
-  .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),#f2915a)}
-  .next-up{margin-top:9px;font-size:12.5px;color:var(--ink-2);display:flex;align-items:center;gap:6px}
+  .bar{height:6px;border-radius:99px;background:#e5e7eb;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2563eb,#a78bfa)}
+  .next-up{margin-top:7px;font-size:12px;color:var(--ink-3);display:flex;align-items:center;gap:5px}
   .next-up b{color:var(--ink);font-weight:600}
-
-  .s-foot{display:flex;align-items:center;gap:6px;margin-top:13px;padding-top:11px;border-top:1px solid var(--line-soft)}
-  .act{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-3);padding:6px 10px;
-    border-radius:9px;transition:.18s;font-family:'Outfit','Noto Sans SC',sans-serif}
+  .s-foot{display:flex;align-items:center;gap:4px;margin-top:11px;padding-top:9px;border-top:1px solid var(--line-soft)}
+  .act{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--ink-4);padding:5px 8px;border-radius:8px;
+    transition:.18s;font-family:'Outfit','Noto Sans SC',sans-serif}
   .act:hover{background:var(--surface-2);color:var(--ink)}
-  .act.on{color:var(--accent-deep);font-weight:600}
+  .act.on{color:var(--primary-deep);font-weight:600}
   .act.on svg{fill:currentColor}
-  .act.follow.on{background:var(--accent-soft)}
-  .s-foot .right{margin-left:auto;display:flex;gap:2px}
-  .words{font-size:12px;color:var(--ink-3);font-family:'Outfit',sans-serif}
+  .act.follow.on{background:var(--primary-soft)}
+  .s-foot .right{margin-left:auto;display:none;gap:2px}
+  .words{font-size:11.5px;color:var(--ink-4);font-family:'Outfit',sans-serif}
 
-  .rank-item{display:flex;gap:10px;align-items:center;padding:9px 0}
+  /* ---------- 右栏 ---------- */
+  .rank-item{display:flex;gap:9px;align-items:center;padding:8px 0}
   .rank-item + .rank-item{border-top:1px dashed var(--line-soft)}
-  .rk{font-family:'Outfit',sans-serif;font-weight:700;font-size:15px;width:18px;flex:none;color:var(--ink-3)}
-  .rank-item:nth-child(1) .rk,.rank-item:nth-child(2) .rk,.rank-item:nth-child(3) .rk{color:var(--accent)}
+  .rk{font-family:'Outfit',sans-serif;font-weight:700;font-size:14px;width:17px;flex:none;color:var(--ink-4)}
+  .rank-item:nth-child(-n+3) .rk{color:var(--primary)}
   .rk-info{min-width:0;flex:1}
-  .rk-info b{font-size:13px;font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .rk-info .mini{height:5px;border-radius:99px;background:#ece5da;margin-top:5px;overflow:hidden}
-  .rk-info .mini i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#f2915a);border-radius:99px}
-  .rk-num{font-family:'Outfit',sans-serif;font-size:12.5px;color:var(--ink-3);flex:none}
-
-  .quote{padding:11px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line-soft);margin-bottom:9px}
-  .quote p{font-size:13px;color:var(--ink-2);line-height:1.65}
-  .quote .who{font-size:11.5px;color:var(--ink-3);margin-top:6px}
-
-  .coven{display:flex;align-items:center;gap:11px}
+  .rk-info b{font-size:12.5px;font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rk-info .mini{height:4px;border-radius:99px;background:#e5e7eb;margin-top:4px;overflow:hidden}
+  .rk-info .mini i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#a78bfa);border-radius:99px}
+  .rk-num{font-family:'Outfit',sans-serif;font-size:12px;color:var(--ink-4);flex:none}
+  .quote{padding:10px 11px;border-radius:11px;background:var(--surface-2);border:1px solid var(--line-soft);margin-bottom:8px}
+  .quote p{font-size:12.5px;color:var(--ink-2);line-height:1.65}
+  .quote .who{font-size:11px;color:var(--ink-4);margin-top:5px}
+  .coven{display:flex;align-items:center;gap:10px}
   .coven .txt{flex:1}
-  .coven h5{font-size:13.5px;font-weight:700}
-  .coven p{font-size:12px;color:var(--ink-3)}
-  .coven .price{font-family:'Outfit',sans-serif;font-weight:700;color:var(--amber);font-size:14px}
+  .coven h5{font-size:13px;font-weight:700}
+  .coven p{font-size:11.5px;color:var(--ink-4)}
+  .coven .price{font-family:'Outfit',sans-serif;font-weight:700;color:#d97706;font-size:13.5px}
 
-  .mask{position:fixed;inset:0;background:rgba(34,32,28,.42);backdrop-filter:blur(3px);opacity:0;
-    pointer-events:none;transition:.25s;z-index:60}
+  /* ---------- 抽屉 ---------- */
+  .mask{position:fixed;inset:0;background:rgba(17,24,39,.45);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:.25s;z-index:60}
   .mask.show{opacity:1;pointer-events:auto}
-  .drawer{position:fixed;top:0;right:0;height:100dvh;width:min(520px,94vw);background:var(--bg);z-index:61;
-    transform:translateX(102%);transition:transform .3s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;
+  .drawer{position:fixed;top:0;right:0;height:100dvh;width:min(520px,96vw);background:var(--bg);z-index:61;
+    transform:translateX(102%);transition:transform .28s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;
     border-left:1px solid var(--line);box-shadow:-20px 0 50px -30px rgba(0,0,0,.6)}
   .drawer.show{transform:none}
-  .d-head{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;background:var(--surface)}
-  .d-head h3{font-family:'LXGW WenKai TC',serif;font-size:19px;font-weight:700;flex:1}
-  .d-body{padding:20px 22px;overflow-y:auto;flex:1}
-  .chap{display:flex;gap:11px;align-items:center;padding:11px 12px;border-radius:12px;border:1px solid var(--line-soft);
-    background:var(--surface);margin-bottom:8px;transition:.18s}
-  .chap:hover{border-color:var(--accent);transform:translateX(2px)}
-  .chap .no{font-family:'Outfit',sans-serif;font-size:12px;font-weight:700;color:#fff;background:var(--ink-2);
-    width:26px;height:26px;border-radius:8px;display:grid;place-items:center;flex:none}
-  .chap.latest .no{background:var(--accent)}
-  .chap .ti{font-size:13.5px;font-weight:600;flex:1}
-  .chap .mt{font-size:11.5px;color:var(--ink-3);font-family:'Outfit',sans-serif}
-  .cmt{display:flex;gap:10px;padding:12px 0;border-bottom:1px dashed var(--line-soft)}
-  .cmt .ava{width:32px;height:32px;border-radius:10px;font-size:14px}
-  .cmt .c-name{font-size:12.5px;font-weight:600}
-  .cmt .c-name span{font-weight:400;color:var(--ink-3);margin-left:6px;font-size:11.5px}
-  .cmt p{font-size:13px;color:var(--ink-2);margin-top:2px}
-  .cmt .like{margin-left:auto;font-size:11.5px;color:var(--ink-3);display:flex;align-items:center;gap:4px;flex:none}
-  .cmt .like.on{color:var(--accent)}
-  .reply{display:flex;gap:10px;margin-top:16px}
-  .reply input{flex:1;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--surface);padding:0 12px;
-    font-family:inherit;font-size:13px;outline:none}
-  .reply input:focus{border-color:var(--accent)}
-  .d-foot{padding:14px 22px;border-top:1px solid var(--line);background:var(--surface);display:flex;gap:10px;align-items:center}
+  .d-head{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:11px;background:var(--surface)}
+  .d-head h3{font-family:'LXGW WenKai TC',serif;font-size:18px;font-weight:700;flex:1}
+  .d-body{padding:16px 18px;overflow-y:auto;flex:1}
+  .chap{display:flex;gap:10px;align-items:center;padding:10px 11px;border-radius:11px;border:1px solid var(--line-soft);
+    background:var(--surface);margin-bottom:7px;transition:.18s}
+  .chap:hover{border-color:var(--primary);transform:translateX(2px)}
+  .chap .no{font-family:'Outfit',sans-serif;font-size:11.5px;font-weight:700;color:#fff;background:var(--ink-3);
+    width:24px;height:24px;border-radius:7px;display:grid;place-items:center;flex:none}
+  .chap.latest .no{background:var(--primary)}
+  .chap .ti{font-size:13px;font-weight:600;flex:1}
+  .chap .mt{font-size:11px;color:var(--ink-4);font-family:'Outfit',sans-serif}
+  .cmt{display:flex;gap:9px;padding:10px 0;border-bottom:1px dashed var(--line-soft)}
+  .cmt .ava{width:30px;height:30px;border-radius:9px;font-size:13px}
+  .cmt .c-name{font-size:12px;font-weight:600}
+  .cmt .c-name span{font-weight:400;color:var(--ink-4);margin-left:5px;font-size:11px}
+  .cmt p{font-size:12.5px;color:var(--ink-2);margin-top:2px}
+  .cmt .like{margin-left:auto;font-size:11px;color:var(--ink-4);display:flex;align-items:center;gap:3px;flex:none}
+  .cmt .like.on{color:var(--primary)}
+  .reply{display:flex;gap:8px;margin-top:14px}
+  .reply input{flex:1;height:36px;border-radius:9px;border:1px solid var(--line);background:var(--surface);padding:0 11px;
+    font-size:12.5px;outline:none}
+  .reply input:focus{border-color:var(--primary)}
+  .d-foot{padding:12px 18px;border-top:1px solid var(--line);background:var(--surface);display:flex;gap:8px;align-items:center}
 
-  /* login modal */
-  .modal{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;padding:20px}
+  /* ---------- 私信 ---------- */
+  .page-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .page-head h2{font-family:'LXGW WenKai TC',serif;font-size:19px;font-weight:700}
+  .page-head p{font-size:12px;color:var(--ink-4)}
+  .empty{text-align:center;padding:38px 18px;color:var(--ink-3)}
+  .empty .ico{width:52px;height:52px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line);
+    display:grid;place-items:center;margin:0 auto 12px;color:var(--ink-4)}
+  .empty h4{font-size:14px;color:var(--ink);font-weight:600;margin-bottom:4px}
+  .empty p{font-size:12.5px;margin-bottom:14px}
+  .conv{display:flex;gap:11px;align-items:center;padding:12px 13px;border-bottom:1px solid var(--line-soft);transition:.18s}
+  .conv:last-child{border-bottom:none}
+  .conv:hover{background:var(--surface-2)}
+  .conv .ava{width:40px;height:40px;border-radius:13px;font-size:17px}
+  .conv .mid{flex:1;min-width:0}
+  .conv .mid b{font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:6px}
+  .conv .mid b i{font-style:normal;font-size:10.5px;color:var(--primary-deep);background:var(--primary-soft);
+    border-radius:999px;padding:1px 6px;font-family:'Outfit',sans-serif}
+  .conv .mid p{font-size:12.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+  .conv .rt{font-size:11px;color:var(--ink-4);font-family:'Outfit',sans-serif;flex:none}
+  .chat-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--surface);position:sticky;top:0;z-index:2}
+  .chat-head b{font-size:14px;font-weight:600;flex:1}
+  .chat-body{padding:14px;display:flex;flex-direction:column;gap:10px;min-height:180px}
+  .bubble{max-width:78%;padding:9px 12px;border-radius:14px;font-size:13px;line-height:1.6;word-break:break-word}
+  .bubble.me{align-self:flex-end;background:var(--primary);color:#fff;border-bottom-right-radius:5px}
+  .bubble.you{align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:5px}
+  .bubble .t{font-size:10px;opacity:.6;margin-top:3px;font-family:'Outfit',sans-serif}
+  .chat-input{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line);background:var(--surface);
+    position:sticky;bottom:0}
+  .chat-input input{flex:1;height:36px;border-radius:9px;border:1px solid var(--line);background:var(--surface-2);
+    padding:0 11px;font-size:13px;outline:none}
+  .chat-input input:focus{border-color:var(--primary);background:#fff}
+
+  /* ---------- 我的 ---------- */
+  .idcard{padding:16px;display:flex;gap:13px;align-items:center;
+    background:linear-gradient(120deg,rgba(37,99,235,.08),rgba(167,139,250,.07));border-color:#dbeafe}
+  .idcard .avatar{width:54px;height:54px;border-radius:17px;margin:0;font-size:21px}
+  .idcard .who b{font-size:16px;font-weight:700;display:block}
+  .idcard .who p{font-size:12px;color:var(--ink-3)}
+  .kv{display:grid;grid-template-columns:88px 1fr;gap:0 10px;font-size:12.5px}
+  .kv dt{color:var(--ink-4);padding:9px 0;border-bottom:1px solid var(--line-soft)}
+  .kv dd{padding:9px 0;border-bottom:1px solid var(--line-soft);color:var(--ink-2);font-family:'Outfit','Noto Sans SC',sans-serif;
+    word-break:break-all}
+  .kv dt:last-of-type,.kv dd:last-of-type{border-bottom:none}
+  .pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:var(--primary-soft);
+    color:var(--primary-deep);border:1px solid #dbeafe;font-weight:600}
+  .pill.green{background:#d1fae5;color:#047857;border-color:#a7f3d0}
+  .pill.red{background:#fee2e2;color:#b91c1c;border-color:#fecaca}
+  .pill.gray{background:var(--surface-2);color:var(--ink-3);border-color:var(--line)}
+  .link-row{display:flex;align-items:center;gap:10px;padding:12px 13px;border-bottom:1px solid var(--line-soft);font-size:13px;color:var(--ink-2)}
+  .link-row:last-child{border-bottom:none}
+  .link-row:hover{background:var(--surface-2)}
+  .link-row .go{margin-left:auto;color:var(--ink-4)}
+
+  /* ---------- 底部导航 ---------- */
+  .nav-bottom{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);
+    border-top:1px solid var(--line);display:flex;justify-content:center;gap:4px;
+    padding:5px 10px calc(5px + env(safe-area-inset-bottom))}
+  .nav-bottom button{flex:1;max-width:130px;display:flex;flex-direction:column;align-items:center;gap:2px;
+    padding:7px 0;border-radius:11px;color:var(--ink-4);font-size:10.5px;font-weight:500;transition:.18s;position:relative}
+  .nav-bottom button.on{color:var(--primary);font-weight:600}
+  .nav-bottom button .nb-dot{position:absolute;top:4px;right:calc(50% - 20px);width:7px;height:7px;border-radius:50%;
+    background:var(--red);border:2px solid #fff}
+
+  /* ---------- 弹窗 ---------- */
+  .modal{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;padding:18px}
   .modal.show{display:flex}
-  .modal-box{width:min(420px,100%);background:var(--surface);border-radius:20px;border:1px solid var(--line);
-    box-shadow:0 30px 70px -30px rgba(40,30,25,.6);padding:26px;position:relative;animation:pop .22s ease-out}
+  .modal-box{width:min(420px,100%);max-height:92dvh;overflow:auto;background:var(--surface);border-radius:18px;
+    border:1px solid var(--line);box-shadow:0 30px 70px -30px rgba(16,24,40,.6);padding:22px;position:relative;animation:pop .2s ease-out}
   @keyframes pop{from{transform:translateY(10px) scale(.98);opacity:0}to{transform:none;opacity:1}}
-  .modal-box h3{font-family:'LXGW WenKai TC',serif;font-size:21px;font-weight:700}
-  .modal-box .sub{font-size:12.5px;color:var(--ink-3);margin-top:4px;line-height:1.6}
-  .hq-logo{display:flex;align-items:center;gap:10px;margin-bottom:16px}
-  .hq-mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(140deg,#3b6fd4,#5aa9e6);
-    display:grid;place-items:center;color:#fff;font-family:'LXGW WenKai TC',serif;font-size:18px;font-weight:700}
-  .field{margin-top:14px}
-  .field label{display:block;font-size:12.5px;color:var(--ink-2);margin-bottom:6px;font-weight:500}
-  .field input{width:100%;height:40px;border-radius:11px;border:1px solid var(--line);background:var(--surface-2);
-    padding:0 12px;font-family:inherit;font-size:13.5px;outline:none;transition:.18s}
-  .field input:focus{border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px var(--accent-soft)}
-  .modal-err{margin-top:12px;font-size:12.5px;color:var(--accent-deep);background:var(--accent-soft);
-    border:1px solid rgba(224,86,111,.2);padding:8px 11px;border-radius:10px;display:none}
+  .modal-box h3{font-family:'LXGW WenKai TC',serif;font-size:19px;font-weight:700}
+  .modal-box .sub{font-size:12px;color:var(--ink-3);margin-top:3px;line-height:1.6}
+  .hq-logo{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .hq-mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(140deg,#2563eb,#a78bfa);
+    display:grid;place-items:center;color:#fff;font-family:'LXGW WenKai TC',serif;font-size:17px;font-weight:700}
+  .field{margin-top:12px}
+  .field label{display:block;font-size:12px;color:var(--ink-2);margin-bottom:5px;font-weight:500}
+  .field input{width:100%;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);
+    padding:0 11px;font-size:13px;outline:none;transition:.18s}
+  .field input:focus{border-color:var(--primary);background:#fff;box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+  .modal-err{margin-top:10px;font-size:12px;color:#b91c1c;background:#fef2f2;border:1px solid #fecaca;
+    padding:7px 10px;border-radius:9px;display:none}
   .modal-err.show{display:block}
-  .modal-links{margin-top:16px;display:flex;justify-content:space-between;gap:10px;font-size:12px;flex-wrap:wrap}
-  .modal-links a{color:var(--ink-3);text-decoration:underline;text-underline-offset:3px}
-  .modal-links a:hover{color:var(--accent-deep)}
-  .divider{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:center}
-  .divider span{font-size:12px;color:var(--ink-3)}
-  .idcard{margin-top:16px;padding:13px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line-soft);display:none}
-  .idcard.show{display:flex;align-items:center;gap:12px}
-  .idcard .rows{font-size:12.5px;color:var(--ink-2);line-height:1.8}
-  .idcard .rows b{color:var(--ink)}
-
-  .cfg{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11.5px;background:#22201c;color:#e8e2d8;
-    border-radius:12px;padding:14px 16px;overflow-x:auto;line-height:1.7;white-space:pre}
-  .cfg .k{color:#f2a0b0}.cfg .s{color:#9fd0a8}.cfg .c{color:#8e887d}
-
-  .toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);background:var(--ink);color:#fff;
-    padding:10px 18px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:80;
-    box-shadow:0 10px 26px -12px rgba(0,0,0,.7)}
+  .modal-links{margin-top:14px;display:flex;justify-content:space-between;gap:10px;font-size:11.5px;flex-wrap:wrap}
+  .modal-links a{color:var(--ink-4);text-decoration:underline;text-underline-offset:3px}
+  .modal-links a:hover{color:var(--primary-deep)}
+  .cfg{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;background:#111827;color:#e5e7eb;
+    border-radius:11px;padding:12px 13px;overflow-x:auto;line-height:1.7;white-space:pre}
+  .cfg .k{color:#93c5fd}.cfg .s{color:#6ee7b7}.cfg .c{color:#6b7280}
+  .toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,16px);background:var(--ink);color:#fff;
+    padding:9px 16px;border-radius:10px;font-size:12.5px;opacity:0;pointer-events:none;transition:.25s;z-index:80;
+    box-shadow:0 10px 26px -12px rgba(0,0,0,.7);max-width:88vw;text-align:center}
   .toast.show{opacity:1;transform:translate(-50%,0)}
-
-  footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;
-    align-items:center;flex-wrap:wrap;gap:10px;font-size:12.5px;color:var(--ink-3)}
+  footer{margin-top:24px;padding:16px 0 4px;border-top:1px solid var(--line);display:flex;justify-content:space-between;
+    align-items:center;flex-wrap:wrap;gap:8px;font-size:11.5px;color:var(--ink-4)}
   footer a{text-decoration:underline;text-underline-offset:3px}
-  footer a:hover{color:var(--accent-deep)}
+  footer a:hover{color:var(--primary-deep)}
 
-  @media (max-width:1100px){ .grid{grid-template-columns:minmax(0,1fr) 288px} .rail-left{display:none} }
-  @media (max-width:840px){ .grid{grid-template-columns:minmax(0,1fr)} .rail-right{display:none}
-    .nav a:not(.on){display:none} .search{display:none} .wrap{padding:0 16px} }
+  @media(min-width:640px){
+    .nav{display:flex}
+    .me{display:flex}
+    .btn-login{display:none}
+    .search{display:block;max-width:320px}
+    .s-foot .right{display:flex}
+    .toast{bottom:28px}
+  }
+  @media(min-width:900px){
+    .grid{grid-template-columns:232px minmax(0,1fr) 292px;gap:20px;padding-top:20px}
+    .rail{display:flex}
+    .rail-left{position:sticky;top:76px}
+    .rail-right{position:sticky;top:76px}
+    .nav-bottom{left:50%;right:auto;transform:translateX(-50%);bottom:18px;border:1px solid var(--line);
+      border-radius:999px;padding:5px;box-shadow:0 12px 34px -18px rgba(16,24,40,.45);width:auto}
+    .nav-bottom button{flex:none;min-width:92px;flex-direction:row;gap:6px;padding:8px 14px;font-size:12.5px}
+    .nav-bottom button .nb-dot{top:6px;right:14px}
+    body{padding-bottom:108px}
+  }
 </style>
 </head>
 <body>
 
 <script id="qzw-config">
 /* ============================================================
-   后端配置区：改这里，然后刷新页面即可生效
-   - supabase.url / key ：沿用恒擎云同一个 Supabase 项目
-   - hengqing.promoUrl   ：恒擎云官方介绍页（登录弹窗里会跳转）
-   - demo: true          ：强制演示数据，不连后端
+   后端配置区：改这里，刷新页面即生效
+   - supabase.url / key ：恒擎云同一个 Supabase 项目
+   - hengqing.promoUrl   ：恒擎云官方介绍（私信页「了解恒擎云」入口）
+   - hengqing.loginUrl   ：恒擎云登录页
+   - hengqing.dmSnapshot ：恒擎云私信历史快照（拉不到实时表时的兜底）
+   - demo: true          ：强制演示数据
    ============================================================ */
 window.QZW_CONFIG = {
   supabase: {
@@ -276,20 +348,20 @@ window.QZW_CONFIG = {
   hengqing: {
     name: '恒擎云',
     promoUrl: 'https://zy00820.github.io/zhanxu-gongfang/promo.html',
-    loginUrl: 'https://zy00820.github.io/zhanxu-gongfang/admin.html'
+    loginUrl: 'https://zy00820.github.io/zhanxu-gongfang/admin.html',
+    dmSnapshot: 'https://zy00820.github.io/zhanxu-gongfang/dm-records.json'
   },
   demo: false
 };
 </script>
 
-
 <header class="top">
   <div class="top-in">
     <div class="logo">
       <span class="logo-mark">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
       </span>
-      趣作文
+      轻阅社区
     </div>
     <nav class="nav">
       <a href="#" class="on">首页</a>
@@ -300,11 +372,11 @@ window.QZW_CONFIG = {
     </nav>
     <div class="search">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-      <input placeholder="搜作文、搜作者、搜题目" />
+      <input placeholder="搜作品、搜作者、搜标题" />
     </div>
-    <button class="icon-btn" title="消息">
+    <button class="icon-btn" title="消息" onclick="setView('dm')">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
-      <span class="dot"></span>
+      <span class="dot" id="msg-dot" style="display:none"></span>
     </button>
     <div id="auth-slot">
       <button class="btn-login" onclick="openLogin()">登录 / 授权</button>
@@ -315,17 +387,18 @@ window.QZW_CONFIG = {
 <div class="wrap">
   <div class="grid">
 
+    <!-- ===== 左栏 ===== -->
     <aside class="rail rail-left">
       <div class="card prof" id="prof-card">
-        <div class="avatar" style="background:linear-gradient(140deg,#5b8def,#7d6bf0)">禾</div>
-        <h3>禾小禾</h3>
-        <p>初三 · 写作社社长 · 已追更 12 篇</p>
+        <div class="avatar" style="background:linear-gradient(140deg,#2563eb,#a78bfa)">轻</div>
+        <h3>未登录</h3>
+        <p>用恒擎云账号授权后同步资料</p>
         <div class="prof-stats">
-          <div><b>36</b><small>作品</small></div>
-          <div><b>1.2k</b><small>追更</small></div>
-          <div><b>8</b><small>圈友</small></div>
+          <div><b>0</b><small>作品</small></div>
+          <div><b>0</b><small>追更</small></div>
+          <div><b>0</b><small>留言</small></div>
         </div>
-        <button class="btn-follow" onclick="toast('已提交入驻申请，作者通过后就能开连载啦～')">投稿入驻</button>
+        <button class="btn-primary" style="width:100%;margin-top:12px;justify-content:center" onclick="openLogin()">恒擎云授权登录</button>
       </div>
 
       <div class="card status-card">
@@ -338,21 +411,17 @@ window.QZW_CONFIG = {
 
       <div class="card pad snav">
         <div class="side-title">我的</div>
-        <a href="#" class="on">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-          推荐 <span class="cnt" id="cnt-rec">12</span>
+        <a href="#" onclick="filterTab('推荐');setView('home');return false;" class="on">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          推荐 <span class="cnt" id="cnt-rec">0</span>
         </a>
-        <a href="#" onclick="filterTab('追更中')">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
-          我的追更 <span class="cnt" id="cnt-fol">0</span>
+        <a href="#" onclick="setView('dm');return false;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+          私信 <span class="cnt" id="cnt-dm">0</span>
         </a>
-        <a href="#">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
-          我的书架 <span class="cnt">21</span>
-        </a>
-        <a href="#">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          找同好
+        <a href="#" onclick="setView('me');return false;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
+          我的
         </a>
       </div>
 
@@ -366,56 +435,65 @@ window.QZW_CONFIG = {
       </div>
     </aside>
 
+    <!-- ===== 主区 ===== -->
     <main>
-      <div class="card composer">
-        <div class="ava" id="c-ava" style="width:40px;height:40px;background:linear-gradient(140deg,#5b8def,#7d6bf0)">禾</div>
-        <div style="flex:1">
-          <textarea id="box" placeholder="今天想写点什么？一句话开个头，读者会帮你追更…"></textarea>
-          <div class="composer-foot">
-            <button class="chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>配图</button>
-            <button class="chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>写连载</button>
-            <button class="chip hot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>今日题目</button>
-            <button class="btn-primary" style="margin-left:auto" onclick="publish()">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
-              发布
-            </button>
+      <section class="view on" id="view-home">
+        <div class="card composer">
+          <div class="ava" id="c-ava" style="width:38px;height:38px;background:linear-gradient(140deg,#2563eb,#a78bfa)">轻</div>
+          <div style="flex:1">
+            <textarea id="box" placeholder="今天写点什么？一句话开个头，读者会帮你追更…"></textarea>
+            <div class="composer-foot">
+              <button class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>配图</button>
+              <button class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>写连载</button>
+              <button class="chip hot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>今日题目</button>
+              <button class="btn-primary" style="margin-left:auto" onclick="publish()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                发布
+              </button>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="card topic">
-        <span class="topic-badge">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
-        </span>
-        <div>
-          <h4>今日命题 · 《那个从没赢过的对手》</h4>
-          <p>3.2 万人已参赛 · 写完记得回来追更区蹲守</p>
+        <div class="card topic">
+          <span class="topic-badge">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+          </span>
+          <div>
+            <h4>今日命题 · 《那个从没赢过的对手》</h4>
+            <p>写完记得回来蹲守，等你的读者催更</p>
+          </div>
+          <div class="meta">
+            <span class="chip">还剩 6 小时</span>
+            <button class="btn-primary" onclick="toast('已开始写作，30 分钟后提醒你回来续写～')">去写</button>
+          </div>
         </div>
-        <div class="meta">
-          <span class="chip">还剩 6 小时</span>
-          <button class="btn-primary" onclick="toast('已开始写作，30 分钟后提醒你回来续写～')">去写</button>
+
+        <div class="tabs">
+          <button class="tab on" data-tab="推荐">推荐</button>
+          <button class="tab" data-tab="最新">最新</button>
+          <button class="tab" data-tab="追更中">追更中</button>
+          <button class="tab" data-tab="完结">已完结</button>
         </div>
-      </div>
 
-      <div class="tabs">
-        <button class="tab on" data-tab="推荐">推荐</button>
-        <button class="tab" data-tab="最新">最新</button>
-        <button class="tab" data-tab="追更中">追更中</button>
-        <button class="tab" data-tab="完结">已完结</button>
-        <span class="filter">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
-          按热度排序
-        </span>
-      </div>
+        <div id="feed"></div>
+      </section>
 
-      <div id="feed"></div>
+      <!-- ===== 私信 ===== -->
+      <section class="view" id="view-dm">
+        <div id="dm-root"></div>
+      </section>
+
+      <!-- ===== 我的 ===== -->
+      <section class="view" id="view-me">
+        <div id="me-root"></div>
+      </section>
     </main>
 
+    <!-- ===== 右栏 ===== -->
     <aside class="rail rail-right">
       <div class="card pad">
         <div class="side-title">本周追更榜</div>
         <div id="rank"></div>
-        <button class="chip" style="margin-top:10px;width:100%;justify-content:center" onclick="toast('已切换到完整榜单')">查看完整榜单</button>
       </div>
 
       <div class="card pad">
@@ -434,7 +512,7 @@ window.QZW_CONFIG = {
         <div class="side-title">同人计划</div>
         <div class="coven">
           <span class="topic-badge" style="background:var(--surface-2)">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.3a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
           </span>
           <div class="txt">
             <h5>写给《我的同桌是外星人》的第 8 章</h5>
@@ -442,68 +520,74 @@ window.QZW_CONFIG = {
           </div>
           <span class="price">奖</span>
         </div>
-        <button class="chip" style="margin-top:12px;width:100%;justify-content:center" onclick="toast('报名成功，接稿大厅见')">报名接稿</button>
+        <button class="chip" style="margin-top:10px;width:100%;justify-content:center" onclick="toast('报名成功，接稿大厅见')">报名接稿</button>
       </div>
 
       <div class="card pad">
         <div class="side-title">后端配置 CONFIG</div>
         <div class="cfg" id="cfg-box"></div>
-        <button class="chip" style="margin-top:10px;width:100%;justify-content:center" onclick="openCfg()">查看 / 修改配置</button>
+        <button class="chip" style="margin-top:9px;width:100%;justify-content:center" onclick="openCfg()">查看 / 修改配置</button>
       </div>
     </aside>
   </div>
 
   <footer>
-    <span>趣作文社区 · 恒擎云授权登录 + Supabase 后端</span>
+    <span>轻阅社区 · 恒擎云授权登录 + Supabase 后端</span>
     <span><a href="https://zy00820.github.io/zhanxu-gongfang/promo.html" target="_blank" rel="noopener">恒擎云官方介绍</a> · 让每一篇都有人等下一章</span>
   </footer>
 </div>
 
+<!-- ===== 底部导航 ===== -->
+<nav class="nav-bottom" id="nav-bottom">
+  <button class="on" data-view="home" onclick="setView('home')">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    首页
+  </button>
+  <button data-view="dm" onclick="setView('dm')">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+    私信
+    <span class="nb-dot" id="nb-dm-dot" style="display:none"></span>
+  </button>
+  <button data-view="me" onclick="setView('me')">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
+    我的
+  </button>
+</nav>
+
+<!-- ===== 抽屉：作品详情 ===== -->
 <div class="mask" id="mask" onclick="closeDrawer()"></div>
 <aside class="drawer" id="drawer">
   <div class="d-head">
-    <span class="ava" id="d-ava" style="background:linear-gradient(140deg,#e0566f,#f2915a)">星</span>
+    <span class="ava" id="d-ava" style="background:linear-gradient(140deg,#2563eb,#a78bfa)">作</span>
     <div style="flex:1;min-width:0">
-      <h3 id="d-title">我的同桌是外星人</h3>
-      <div style="font-size:12px;color:var(--ink-3)" id="d-meta">林小星 · 连载中 · 每周三更</div>
+      <h3 id="d-title">作品</h3>
+      <div style="font-size:11.5px;color:var(--ink-4)" id="d-meta"></div>
     </div>
     <button class="icon-btn" onclick="closeDrawer()">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
     </button>
   </div>
   <div class="d-body">
-    <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px">
-      <button class="btn-primary" id="d-follow" onclick="toggleFollowDrawer()">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-        追更
-      </button>
-      <span id="d-follow-count" style="font-size:13px;color:var(--ink-2)">已有 862 人追更</span>
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
+      <button class="btn-primary" id="d-follow" onclick="toggleFollowDrawer()">追更</button>
+      <span id="d-follow-count" style="font-size:12.5px;color:var(--ink-3)"></span>
     </div>
-
     <div class="side-title">章节目录</div>
     <div id="chaps"></div>
-
-    <div class="side-title" style="margin-top:26px">读者留言</div>
+    <div class="side-title" style="margin-top:22px">读者留言</div>
     <div id="cmts"></div>
-
     <div class="reply">
       <input id="reply-input" placeholder="催更、吐槽、给作者写留言…" onkeydown="if(event.key==='Enter')sendReply()" />
       <button class="btn-primary" onclick="sendReply()">发送</button>
     </div>
   </div>
   <div class="d-foot">
-    <button class="chip" style="flex:1;justify-content:center" onclick="toast('已加入书架')">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-      加入书架
-    </button>
-    <button class="chip" style="flex:1;justify-content:center" onclick="toast('分享链接已复制')">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
-      分享给同学
-    </button>
+    <button class="chip" style="flex:1;justify-content:center" onclick="toast('已加入书架')">加入书架</button>
+    <button class="chip" style="flex:1;justify-content:center" onclick="toast('分享链接已复制')">分享给同学</button>
   </div>
 </aside>
 
-<!-- 登录 / 授权弹窗 -->
+<!-- ===== 登录 / 授权 ===== -->
 <div class="mask" id="login-mask" onclick="closeLogin()"></div>
 <div class="modal" id="login-modal">
   <div class="modal-box">
@@ -514,7 +598,7 @@ window.QZW_CONFIG = {
       <span class="hq-mark">恒</span>
       <div>
         <h3>恒擎云授权登录</h3>
-        <div class="sub">用你的恒擎云账号登录趣作文，昵称、UID、等级自动同步</div>
+        <div class="sub">用恒擎云账号登录轻阅社区，昵称、UID、等级与私信自动同步</div>
       </div>
     </div>
     <div class="field">
@@ -526,50 +610,36 @@ window.QZW_CONFIG = {
       <input id="li-pass" type="password" autocomplete="current-password" placeholder="恒擎云登录密码" onkeydown="if(event.key==='Enter')doLogin()" />
     </div>
     <div class="modal-err" id="li-err"></div>
-    <div style="display:flex;gap:10px;margin-top:16px">
-      <button class="btn-primary" style="flex:1;justify-content:center" onclick="doLogin()">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 7h3a5 5 0 0 1 0 10h-3m-6-6h12"/><path d="m10 15-3-3 3-3"/></svg>
-        授权登录
-      </button>
-      <button class="btn-ghost" onclick="doRegister()">注册趣作文账号</button>
+    <div style="display:flex;gap:9px;margin-top:14px">
+      <button class="btn-primary" style="flex:1;justify-content:center" onclick="doLogin()">授权登录</button>
+      <button class="btn-ghost" onclick="doRegister()">注册轻阅账号</button>
     </div>
     <div class="modal-links">
       <a href="https://zy00820.github.io/zhanxu-gongfang/promo.html" target="_blank" rel="noopener">了解恒擎云</a>
       <a href="https://zy00820.github.io/zhanxu-gongfang/admin.html" target="_blank" rel="noopener">去恒擎云登录页</a>
     </div>
-    <div class="idcard" id="idcard">
-      <span class="ava" id="id-ava" style="width:42px;height:42px;background:linear-gradient(140deg,#3b6fd4,#5aa9e6)">恒</span>
-      <div class="rows" id="id-rows"></div>
-    </div>
   </div>
 </div>
 
-<!-- CONFIG 弹窗 -->
+<!-- ===== CONFIG ===== -->
 <div class="mask" id="cfg-mask" onclick="closeCfg()"></div>
 <div class="modal" id="cfg-modal">
-  <div class="modal-box" style="width:min(560px,100%)">
+  <div class="modal-box" style="width:min(520px,100%)">
     <button class="icon-btn" style="position:absolute;right:12px;top:12px" onclick="closeCfg()">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
     </button>
     <h3>后端配置</h3>
-    <div class="sub">改完保存后刷新页面即可生效。Supabase publishable key 可直接写在前端；service_role 切勿写在这里。</div>
-    <div class="field">
-      <label>Supabase URL</label>
-      <input id="cfg-url" />
-    </div>
-    <div class="field">
-      <label>Supabase publishable key</label>
-      <input id="cfg-key" />
-    </div>
+    <div class="sub">改完保存即刷新生效。publishable key 可写在前端，service_role 切勿写入。</div>
+    <div class="field"><label>Supabase URL</label><input id="cfg-url" /></div>
+    <div class="field"><label>Supabase publishable key</label><input id="cfg-key" /></div>
     <div class="field" style="display:flex;align-items:center;gap:9px">
       <input id="cfg-demo" type="checkbox" style="width:16px;height:16px;flex:none" />
-      <label style="margin:0">强制演示模式（不连后端）</label>
+      <label style="margin:0">强制演示模式</label>
     </div>
-    <div style="display:flex;gap:10px;margin-top:18px">
+    <div style="display:flex;gap:9px;margin-top:16px">
       <button class="btn-primary" style="flex:1;justify-content:center" onclick="saveCfg()">保存</button>
       <button class="btn-ghost" onclick="closeCfg()">取消</button>
     </div>
-    <div class="divider"><span>建表脚本</span><span style="font-family:Outfit,sans-serif">supabase/schema.sql</span></div>
   </div>
 </div>
 
@@ -588,7 +658,9 @@ var supabase=(function(e){function t(e,t){var n={};for(var r in e)Object.prototy
 Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/auth-js: Invalid SIWE message field "resources". Every resource must be a valid string. Provided value: ${t}`);e+=`\n- ${t}`}m+=e}return`${p}\n${m}`}var Q=class extends Error{constructor({message:e,code:t,cause:n,name:r}){super(e,{cause:n}),this.__isWebAuthnError=!0,this.name=r??(n instanceof Error?n.name:void 0)??`Unknown Error`,this.code=t}toJSON(){return{name:this.name,message:this.message,code:this.code}}},Pi=class extends Q{constructor(e,t){super({code:`ERROR_PASSTHROUGH_SEE_CAUSE_PROPERTY`,cause:t,message:e}),this.name=`WebAuthnUnknownError`,this.originalError=t}};function Fi({error:e,options:t}){let{publicKey:n}=t;if(!n)throw Error(`options was missing required publicKey property`);if(e.name===`AbortError`){if(t.signal instanceof AbortSignal)return new Q({message:`Registration ceremony was sent an abort signal`,code:`ERROR_CEREMONY_ABORTED`,cause:e})}else if(e.name===`ConstraintError`){if(n.authenticatorSelection?.requireResidentKey===!0)return new Q({message:`Discoverable credentials were required but no available authenticator supported it`,code:`ERROR_AUTHENTICATOR_MISSING_DISCOVERABLE_CREDENTIAL_SUPPORT`,cause:e});if(t.mediation===`conditional`&&n.authenticatorSelection?.userVerification===`required`)return new Q({message:`User verification was required during automatic registration but it could not be performed`,code:`ERROR_AUTO_REGISTER_USER_VERIFICATION_FAILURE`,cause:e});if(n.authenticatorSelection?.userVerification===`required`)return new Q({message:`User verification was required but no available authenticator supported it`,code:`ERROR_AUTHENTICATOR_MISSING_USER_VERIFICATION_SUPPORT`,cause:e})}else if(e.name===`InvalidStateError`)return new Q({message:`The authenticator was previously registered`,code:`ERROR_AUTHENTICATOR_PREVIOUSLY_REGISTERED`,cause:e});else if(e.name===`NotAllowedError`)return new Q({message:e.message,code:`ERROR_PASSTHROUGH_SEE_CAUSE_PROPERTY`,cause:e});else if(e.name===`NotSupportedError`)return n.pubKeyCredParams.filter(e=>e.type===`public-key`).length===0?new Q({message:`No entry in pubKeyCredParams was of type "public-key"`,code:`ERROR_MALFORMED_PUBKEYCREDPARAMS`,cause:e}):new Q({message:`No available authenticator supported any of the specified pubKeyCredParams algorithms`,code:`ERROR_AUTHENTICATOR_NO_SUPPORTED_PUBKEYCREDPARAMS_ALG`,cause:e});else if(e.name===`SecurityError`){let t=window.location.hostname;if(Hi(t)){if(n.rp.id!==t)return new Q({message:`The RP ID "${n.rp.id}" is invalid for this domain`,code:`ERROR_INVALID_RP_ID`,cause:e})}else return new Q({message:`${window.location.hostname} is an invalid domain`,code:`ERROR_INVALID_DOMAIN`,cause:e})}else if(e.name===`TypeError`){if(n.user.id.byteLength<1||n.user.id.byteLength>64)return new Q({message:`User ID was not between 1 and 64 characters`,code:`ERROR_INVALID_USER_ID_LENGTH`,cause:e})}else if(e.name===`UnknownError`)return new Q({message:`The authenticator was unable to process the specified options, or could not create a new credential`,code:`ERROR_AUTHENTICATOR_GENERAL_ERROR`,cause:e});return new Q({message:`a Non-Webauthn related error has occurred`,code:`ERROR_PASSTHROUGH_SEE_CAUSE_PROPERTY`,cause:e})}function Ii({error:e,options:t}){let{publicKey:n}=t;if(!n)throw Error(`options was missing required publicKey property`);if(e.name===`AbortError`){if(t.signal instanceof AbortSignal)return new Q({message:`Authentication ceremony was sent an abort signal`,code:`ERROR_CEREMONY_ABORTED`,cause:e})}else if(e.name===`NotAllowedError`)return new Q({message:e.message,code:`ERROR_PASSTHROUGH_SEE_CAUSE_PROPERTY`,cause:e});else if(e.name===`SecurityError`){let t=window.location.hostname;if(Hi(t)){if(n.rpId!==t)return new Q({message:`The RP ID "${n.rpId}" is invalid for this domain`,code:`ERROR_INVALID_RP_ID`,cause:e})}else return new Q({message:`${window.location.hostname} is an invalid domain`,code:`ERROR_INVALID_DOMAIN`,cause:e})}else if(e.name===`UnknownError`)return new Q({message:`The authenticator was unable to process the specified options, or could not create a new assertion signature`,code:`ERROR_AUTHENTICATOR_GENERAL_ERROR`,cause:e});return new Q({message:`a Non-Webauthn related error has occurred`,code:`ERROR_PASSTHROUGH_SEE_CAUSE_PROPERTY`,cause:e})}let Li=new class{createNewAbortSignal(){if(this.controller){let e=Error(`Cancelling existing WebAuthn API call for new one`);e.name=`AbortError`,this.controller.abort(e)}let e=new AbortController;return this.controller=e,e.signal}cancelCeremony(){if(this.controller){let e=Error(`Manually cancelling existing WebAuthn API call`);e.name=`AbortError`,this.controller.abort(e),this.controller=void 0}}};function Ri(e){if(!e)throw Error(`Credential creation options are required`);if(typeof PublicKeyCredential<`u`&&`parseCreationOptionsFromJSON`in PublicKeyCredential&&typeof PublicKeyCredential.parseCreationOptionsFromJSON==`function`)return PublicKeyCredential.parseCreationOptionsFromJSON(e);let{challenge:n,user:r,excludeCredentials:i}=e,a=t(e,[`challenge`,`user`,`excludeCredentials`]),o=kr(n).buffer,s=Object.assign(Object.assign({},r),{id:kr(r.id).buffer}),c=Object.assign(Object.assign({},a),{challenge:o,user:s});if(i&&i.length>0){c.excludeCredentials=Array(i.length);for(let e=0;e<i.length;e++){let t=i[e];c.excludeCredentials[e]=Object.assign(Object.assign({},t),{id:kr(t.id).buffer,type:t.type||`public-key`,transports:t.transports})}}return c}function zi(e){if(!e)throw Error(`Credential request options are required`);if(typeof PublicKeyCredential<`u`&&`parseRequestOptionsFromJSON`in PublicKeyCredential&&typeof PublicKeyCredential.parseRequestOptionsFromJSON==`function`)return PublicKeyCredential.parseRequestOptionsFromJSON(e);let{challenge:n,allowCredentials:r}=e,i=t(e,[`challenge`,`allowCredentials`]),a=kr(n).buffer,o=Object.assign(Object.assign({},i),{challenge:a});if(r&&r.length>0){o.allowCredentials=Array(r.length);for(let e=0;e<r.length;e++){let t=r[e];o.allowCredentials[e]=Object.assign(Object.assign({},t),{id:kr(t.id).buffer,type:t.type||`public-key`,transports:t.transports})}}return o}function Bi(e){if(`toJSON`in e&&typeof e.toJSON==`function`)return e.toJSON();let t=e;return{id:e.id,rawId:e.id,response:{attestationObject:z(new Uint8Array(e.response.attestationObject)),clientDataJSON:z(new Uint8Array(e.response.clientDataJSON))},type:`public-key`,clientExtensionResults:e.getClientExtensionResults(),authenticatorAttachment:t.authenticatorAttachment??void 0}}function Vi(e){if(`toJSON`in e&&typeof e.toJSON==`function`)return e.toJSON();let t=e,n=e.getClientExtensionResults(),r=e.response;return{id:e.id,rawId:e.id,response:{authenticatorData:z(new Uint8Array(r.authenticatorData)),clientDataJSON:z(new Uint8Array(r.clientDataJSON)),signature:z(new Uint8Array(r.signature)),userHandle:r.userHandle?z(new Uint8Array(r.userHandle)):void 0},type:`public-key`,clientExtensionResults:n,authenticatorAttachment:t.authenticatorAttachment??void 0}}function Hi(e){return e===`localhost`||/^([a-z0-9]+(-[a-z0-9]+)*\.)+[a-z]{2,}$/i.test(e)}function Ui(){return!!(B()&&`PublicKeyCredential`in window&&window.PublicKeyCredential&&`credentials`in navigator&&typeof(navigator==null?void 0:navigator.credentials)?.create==`function`&&typeof(navigator==null?void 0:navigator.credentials)?.get==`function`)}async function Wi(e){try{let t=await navigator.credentials.create(e);return t?t instanceof PublicKeyCredential?{data:t,error:null}:{data:null,error:new Pi(`Browser returned unexpected credential type`,t)}:{data:null,error:new Pi(`Empty credential response`,t)}}catch(t){return{data:null,error:Fi({error:t,options:e})}}}async function Gi(e){try{let t=await navigator.credentials.get(e);return t?t instanceof PublicKeyCredential?{data:t,error:null}:{data:null,error:new Pi(`Browser returned unexpected credential type`,t)}:{data:null,error:new Pi(`Empty credential response`,t)}}catch(t){return{data:null,error:Ii({error:t,options:e})}}}let Ki={hints:[`security-key`],authenticatorSelection:{authenticatorAttachment:`cross-platform`,requireResidentKey:!1,userVerification:`preferred`,residentKey:`discouraged`},attestation:`direct`},qi={userVerification:`preferred`,hints:[`security-key`],attestation:`direct`};function Ji(...e){let t=e=>typeof e==`object`&&!!e&&!Array.isArray(e),n=e=>e instanceof ArrayBuffer||ArrayBuffer.isView(e),r={};for(let i of e)if(i)for(let e in i){let a=i[e];if(a!==void 0)if(Array.isArray(a))r[e]=a;else if(n(a))r[e]=a;else if(t(a)){let n=r[e];t(n)?r[e]=Ji(n,a):r[e]=Ji(a)}else r[e]=a}return r}function Yi(e,t){return Ji(Ki,e,t||{})}function Xi(e,t){return Ji(qi,e,t||{})}var Zi=class{constructor(e){this.client=e,this.enroll=this._enroll.bind(this),this.challenge=this._challenge.bind(this),this.verify=this._verify.bind(this),this.authenticate=this._authenticate.bind(this),this.register=this._register.bind(this)}async _enroll(e){return this.client.mfa.enroll(Object.assign(Object.assign({},e),{factorType:`webauthn`}))}async _challenge({factorId:e,webauthn:t,friendlyName:n,signal:r},i){try{let{data:a,error:o}=await this.client.mfa.challenge({factorId:e,webauthn:t});if(!a)return{data:null,error:o};let s=r??Li.createNewAbortSignal();if(a.webauthn.type===`create`){let{user:e}=a.webauthn.credential_options.publicKey;if(!e.name){let t=n;if(t)e.name=`${e.id}:${t}`;else{let t=(await this.client.getUser()).data.user,n=t?.user_metadata?.name||t?.email||t?.id||`User`;e.name=`${e.id}:${n}`}}e.displayName||=e.name}switch(a.webauthn.type){case`create`:{let{data:t,error:n}=await Wi({publicKey:Yi(a.webauthn.credential_options.publicKey,i?.create),signal:s});return t?{data:{factorId:e,challengeId:a.id,webauthn:{type:a.webauthn.type,credential_response:t}},error:null}:{data:null,error:n}}case`request`:{let t=Xi(a.webauthn.credential_options.publicKey,i?.request),{data:n,error:r}=await Gi(Object.assign(Object.assign({},a.webauthn.credential_options),{publicKey:t,signal:s}));return n?{data:{factorId:e,challengeId:a.id,webauthn:{type:a.webauthn.type,credential_response:n}},error:null}:{data:null,error:r}}}}catch(e){return P(e)?{data:null,error:e}:{data:null,error:new F(`Unexpected error in challenge`,e)}}}async _verify({challengeId:e,factorId:t,webauthn:n}){return this.client.mfa.verify({factorId:t,challengeId:e,webauthn:n})}async _authenticate({factorId:e,webauthn:{rpId:t=typeof window<`u`?window.location.hostname:void 0,rpOrigins:n=typeof window<`u`?[window.location.origin]:void 0,signal:r}={}},i){if(!t)return{data:null,error:new rr(`rpId is required for WebAuthn authentication`)};try{if(!Ui())return{data:null,error:new F(`Browser does not support WebAuthn`,null)};let{data:a,error:o}=await this.challenge({factorId:e,webauthn:{rpId:t,rpOrigins:n},signal:r},{request:i});if(!a)return{data:null,error:o};let{webauthn:s}=a;return this._verify({factorId:e,challengeId:a.challengeId,webauthn:{type:s.type,rpId:t,rpOrigins:n,credential_response:s.credential_response}})}catch(e){return P(e)?{data:null,error:e}:{data:null,error:new F(`Unexpected error in authenticate`,e)}}}async _register({friendlyName:e,webauthn:{rpId:t=typeof window<`u`?window.location.hostname:void 0,rpOrigins:n=typeof window<`u`?[window.location.origin]:void 0,signal:r}={}},i){if(!t)return{data:null,error:new rr(`rpId is required for WebAuthn registration`)};try{if(!Ui())return{data:null,error:new F(`Browser does not support WebAuthn`,null)};let{data:a,error:o}=await this._enroll({friendlyName:e});if(!a)return await this.client.mfa.listFactors().then(t=>t.data?.all.find(t=>t.factor_type===`webauthn`&&t.friendly_name===e&&t.status===`unverified`)).then(e=>e?this.client.mfa.unenroll({factorId:e?.id}):void 0),{data:null,error:o};let{data:s,error:c}=await this._challenge({factorId:a.id,friendlyName:a.friendly_name,webauthn:{rpId:t,rpOrigins:n},signal:r},{create:i});return s?this._verify({factorId:a.id,challengeId:s.challengeId,webauthn:{rpId:t,rpOrigins:n,type:s.webauthn.type,credential_response:s.webauthn.credential_response}}):{data:null,error:c}}catch(e){return P(e)?{data:null,error:e}:{data:null,error:new F(`Unexpected error in register`,e)}}}};ki();let Qi={url:`http://localhost:9999`,storageKey:`supabase.auth.token`,autoRefreshToken:!0,persistSession:!0,detectSessionInUrl:!0,headers:$n,flowType:`implicit`,debug:!1,hasCustomAuthorizationHeader:!1,throwOnError:!1,lockAcquireTimeout:5e3,skipAutoInitialize:!1,experimental:{}},$={},$i=!1;var ea=class e{get jwks(){return $[this.storageKey]?.jwks??{keys:[]}}set jwks(e){$[this.storageKey]=Object.assign(Object.assign({},$[this.storageKey]),{jwks:e})}get jwks_cached_at(){return $[this.storageKey]?.cachedAt??-(2**53-1)}set jwks_cached_at(e){$[this.storageKey]=Object.assign(Object.assign({},$[this.storageKey]),{cachedAt:e})}constructor(t){var n;this.userStorage=null,this.memoryStorage=null,this.stateChangeEmitters=new Map,this.autoRefreshTicker=null,this.autoRefreshTickTimeout=null,this.visibilityChangedCallback=null,this.refreshingDeferred=null,this.lastRefreshFailure=null,this._sessionRemovalEpoch=0,this.initializePromise=null,this._pendingInitNotifications=null,this.detectSessionInUrl=!0,this.hasCustomAuthorizationHeader=!1,this.suppressGetSessionWarning=!1,this.lock=null,this.lockAcquired=!1,this.pendingInLock=[],this.broadcastChannel=null,this.logger=console.log;let r=Object.assign(Object.assign({},Qi),t);if(this.storageKey=r.storageKey,this.instanceID=e.nextInstanceID[this.storageKey]??0,e.nextInstanceID[this.storageKey]=this.instanceID+1,this.logDebugMessages=!!r.debug,typeof r.debug==`function`&&(this.logger=r.debug),this.instanceID>0&&B()){let e=`${this._logPrefix()} Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.`;console.warn(e),this.logDebugMessages&&console.trace(e)}if(this.persistSession=r.persistSession,this.autoRefreshToken=r.autoRefreshToken,this.experimental=r.experimental??{},this.admin=new xi({url:r.url,headers:r.headers,fetch:r.fetch,experimental:this.experimental}),this.url=r.url,this.headers=r.headers,this.fetch=Fr(r.fetch),this.detectSessionInUrl=r.detectSessionInUrl,this.flowType=r.flowType,this.hasCustomAuthorizationHeader=r.hasCustomAuthorizationHeader,this.throwOnError=r.throwOnError,this.lockAcquireTimeout=r.lockAcquireTimeout,r.lock!=null&&(this.lock=r.lock,$i||($i=!0,console.warn(`${this._logPrefix()} The "lock" option is deprecated and will be removed in v3. The client now coordinates session refreshes without a lock, so most apps can drop the option. See https://github.com/supabase/supabase-js/blob/master/packages/core/auth-js/migrations/lockless-coordination.md`))),this.jwks||(this.jwks={keys:[]},this.jwks_cached_at=-(2**53-1)),this.mfa={verify:this._verify.bind(this),enroll:this._enroll.bind(this),unenroll:this._unenroll.bind(this),challenge:this._challenge.bind(this),listFactors:this._listFactors.bind(this),challengeAndVerify:this._challengeAndVerify.bind(this),getAuthenticatorAssuranceLevel:this._getAuthenticatorAssuranceLevel.bind(this),webauthn:new Zi(this),recoveryCodes:{getStatus:this._getRecoveryCodesStatus.bind(this),generate:this._generateRecoveryCodes.bind(this),verify:this._verifyRecoveryCode.bind(this),regenerate:this._regenerateRecoveryCodes.bind(this),unenroll:this._unenrollRecoveryCodes.bind(this)}},this.oauth={getAuthorizationDetails:this._getAuthorizationDetails.bind(this),approveAuthorization:this._approveAuthorization.bind(this),denyAuthorization:this._denyAuthorization.bind(this),listGrants:this._listOAuthGrants.bind(this),revokeGrant:this._revokeOAuthGrant.bind(this)},this.passkey={startRegistration:this._startPasskeyRegistration.bind(this),verifyRegistration:this._verifyPasskeyRegistration.bind(this),startAuthentication:this._startPasskeyAuthentication.bind(this),verifyAuthentication:this._verifyPasskeyAuthentication.bind(this),list:this._listPasskeys.bind(this),update:this._updatePasskey.bind(this),delete:this._deletePasskey.bind(this)},this.persistSession?(r.storage?this.storage=r.storage:Nr()?this.storage=globalThis.localStorage:(this.memoryStorage={},this.storage=Si(this.memoryStorage)),r.userStorage&&(this.userStorage=r.userStorage)):(this.memoryStorage={},this.storage=Si(this.memoryStorage)),B()&&globalThis.BroadcastChannel&&this.persistSession&&this.storageKey){try{this.broadcastChannel=new globalThis.BroadcastChannel(this.storageKey)}catch(e){console.error(`Failed to create a new BroadcastChannel, multi-tab state changes will not be available`,e)}(n=this.broadcastChannel)==null||n.addEventListener(`message`,async e=>{this._debug(`received broadcast notification from other tab or client`,e),(e.data.event===`TOKEN_REFRESHED`||e.data.event===`SIGNED_IN`)&&(this.lastRefreshFailure=null);try{await this._notifyAllSubscribers(e.data.event,e.data.session,!1)}catch(e){this._debug(`#broadcastChannel`,`error`,e)}})}r.skipAutoInitialize||this.initialize().catch(e=>{this._debug(`#initialize()`,`error`,e)})}isThrowOnErrorEnabled(){return this.throwOnError}_returnResult(e){if(this.throwOnError&&e&&e.error)throw e.error;return e}_logPrefix(){return`GoTrueClient@${this.storageKey}:${this.instanceID} (${Zn}) ${new Date().toISOString()}`}_debug(...e){return this.logDebugMessages&&this.logger(this._logPrefix(),...e),this}async initialize(){if(this.initializePromise)return await this.initializePromise;this._pendingInitNotifications=[],this.initializePromise=(async()=>this.lock==null?await this._initialize():await this._acquireLock(this.lockAcquireTimeout,async()=>await this._initialize()))();let e=await this.initializePromise,t=this._pendingInitNotifications??[];this._pendingInitNotifications=null;for(let e of t)await this._notifyAllSubscribers(e.event,e.session,e.broadcast);return e}async _initialize(){try{let e={},t=`none`;if(B()&&(e=Pr(window.location.href),this._isImplicitGrantCallback(e)?t=`implicit`:await this._isPKCECallback(e)&&(t=`pkce`)),B()&&this.detectSessionInUrl&&t!==`none`){let{data:n,error:r}=await this._getSessionFromURL(e,t);if(r){if(this._debug(`#_initialize()`,`error detecting session from URL`,r),lr(r)){let e=r.details?.code;if(e===`identity_already_exists`||e===`identity_not_found`||e===`single_identity_not_deletable`)return{error:r}}return{error:r}}let{session:i,redirectType:a}=n;return this._debug(`#_initialize()`,`detected session in URL`,i,`redirect type`,a),await this._saveSession(i),setTimeout(async()=>{a===`recovery`?await this._notifyAllSubscribers(`PASSWORD_RECOVERY`,i):await this._notifyAllSubscribers(`SIGNED_IN`,i)},0),{error:null}}return await this._recoverAndRefresh(),{error:null}}catch(e){return P(e)?this._returnResult({error:e}):this._returnResult({error:new F(`Unexpected error during initialization`,e)})}finally{await this._handleVisibilityChange(),this._debug(`#_initialize()`,`end`)}}async signInAnonymously(e){try{let{data:t,error:n}=await J(this.fetch,`POST`,`${this.url}/signup`,{headers:this.headers,body:{data:e?.options?.data??{},gotrue_meta_security:{captcha_token:e?.options?.captchaToken}},xform:Y});if(n||!t)return this._returnResult({data:{user:null,session:null},error:n});let r=t.session,i=t.user;return t.session&&(await this._saveSession(t.session),await this._notifyAllSubscribers(`SIGNED_IN`,r)),this._returnResult({data:{user:i,session:r},error:null})}catch(e){if(P(e))return this._returnResult({data:{user:null,session:null},error:e});throw e}}async signUp(e){let t=null;try{let n;if(`email`in e){let{email:r,password:i,options:a}=e,o=null,s=null;this.flowType===`pkce`&&([o,s,t]=await this._getCodeChallengeAndMethod()),n=await J(this.fetch,`POST`,`${this.url}/signup`,{headers:this.headers,redirectTo:this._maybeAppendFlowIdToRedirect(a?.emailRedirectTo,t),body:{email:r,password:i,data:a?.data??{},gotrue_meta_security:{captcha_token:a?.captchaToken},code_challenge:o,code_challenge_method:s},xform:Y})}else if(`phone`in e){let{phone:t,password:r,options:i}=e;n=await J(this.fetch,`POST`,`${this.url}/signup`,{headers:this.headers,body:{phone:t,password:r,data:i?.data??{},channel:i?.channel??`sms`,gotrue_meta_security:{captcha_token:i?.captchaToken}},xform:Y})}else throw new sr(`You must provide either an email or phone number and a password`);let{data:r,error:i}=n;if(i||!r)return await G(this.storage,this.storageKey,t),this._returnResult({data:{user:null,session:null},error:i});let a=r.session,o=r.user;return r.session&&(await this._saveSession(r.session),await this._notifyAllSubscribers(`SIGNED_IN`,a)),this._returnResult({data:{user:o,session:a},error:null})}catch(e){if(await G(this.storage,this.storageKey,t),P(e))return this._returnResult({data:{user:null,session:null},error:e});throw e}}async signInWithPassword(e){try{let t;if(`email`in e){let{email:n,password:r,options:i}=e;t=await J(this.fetch,`POST`,`${this.url}/token?grant_type=password`,{headers:this.headers,body:{email:n,password:r,gotrue_meta_security:{captcha_token:i?.captchaToken}},xform:hi})}else if(`phone`in e){let{phone:n,password:r,options:i}=e;t=await J(this.fetch,`POST`,`${this.url}/token?grant_type=password`,{headers:this.headers,body:{phone:n,password:r,gotrue_meta_security:{captcha_token:i?.captchaToken}},xform:hi})}else throw new sr(`You must provide either an email or phone number and a password`);let{data:n,error:r}=t;if(r)return this._returnResult({data:{user:null,session:null},error:r});if(!n||!n.session||!n.user){let e=new R;return this._returnResult({data:{user:null,session:null},error:e})}return n.session&&(await this._saveSession(n.session),await this._notifyAllSubscribers(`SIGNED_IN`,n.session)),this._returnResult({data:Object.assign({user:n.user,session:n.session},n.weak_password?{weakPassword:n.weak_password}:null),error:r})}catch(e){if(P(e))return this._returnResult({data:{user:null,session:null},error:e});throw e}}async signInWithOAuth(e){return await this._handleProviderSignIn(e.provider,{redirectTo:e.options?.redirectTo,scopes:e.options?.scopes,queryParams:e.options?.queryParams,skipBrowserRedirect:e.options?.skipBrowserRedirect})}async exchangeCodeForSession(e,t){return await this.initializePromise,this.lock==null?this._exchangeCodeForSession(e,t):this._acquireLock(this.lockAcquireTimeout,async()=>this._exchangeCodeForSession(e,t))}async signInWithWeb3(e){let{chain:t}=e;switch(t){case`ethereum`:return await this.signInWithEthereum(e);case`solana`:return await this.signInWithSolana(e);default:throw Error(`@supabase/auth-js: Unsupported chain "${t}"`)}}async signInWithEthereum(e){let t,n;if(`message`in e)t=e.message,n=e.signature;else{let{chain:r,wallet:i,statement:a,options:o}=e,s;if(B())if(typeof i==`object`)s=i;else{let e=window;if(`ethereum`in e&&typeof e.ethereum==`object`&&`request`in e.ethereum&&typeof e.ethereum.request==`function`)s=e.ethereum;else throw Error(`@supabase/auth-js: No compatible Ethereum wallet interface on the window object (window.ethereum) detected. Make sure the user already has a wallet installed and connected for this app. Prefer passing the wallet interface object directly to signInWithWeb3({ chain: 'ethereum', wallet: resolvedUserWallet }) instead.`)}else{if(typeof i!=`object`||!o?.url)throw Error(`@supabase/auth-js: Both wallet and url must be specified in non-browser environments.`);s=i}let c=new URL(o?.url??window.location.href),l=await s.request({method:`eth_requestAccounts`}).then(e=>e).catch(()=>{throw Error(`@supabase/auth-js: Wallet method eth_requestAccounts is missing or invalid`)});if(!l||l.length===0)throw Error(`@supabase/auth-js: No accounts available. Please ensure the wallet is connected.`);let u=Ai(l[0]),d=o?.signInWithEthereum?.chainId;d||=ji(await s.request({method:`eth_chainId`})),t=Ni({domain:c.host,address:u,statement:a,uri:c.href,version:`1`,chainId:d,nonce:o?.signInWithEthereum?.nonce,issuedAt:o?.signInWithEthereum?.issuedAt??new Date,expirationTime:o?.signInWithEthereum?.expirationTime,notBefore:o?.signInWithEthereum?.notBefore,requestId:o?.signInWithEthereum?.requestId,resources:o?.signInWithEthereum?.resources}),n=await s.request({method:`personal_sign`,params:[Mi(t),u]})}try{let{data:r,error:i}=await J(this.fetch,`POST`,`${this.url}/token?grant_type=web3`,{headers:this.headers,body:Object.assign({chain:`ethereum`,message:t,signature:n},e.options?.captchaToken?{gotrue_meta_security:{captcha_token:e.options?.captchaToken}}:null),xform:Y});if(i)throw i;if(!r||!r.session||!r.user){let e=new R;return this._returnResult({data:{user:null,session:null},error:e})}return r.session&&(await this._saveSession(r.session),await this._notifyAllSubscribers(`SIGNED_IN`,r.session)),this._returnResult({data:Object.assign({},r),error:i})}catch(e){if(P(e))return this._returnResult({data:{user:null,session:null},error:e});throw e}}async signInWithSolana(e){let t,n;if(`message`in e)t=e.message,n=e.signature;else{let{chain:r,wallet:i,statement:a,options:o}=e,s;if(B())if(typeof i==`object`)s=i;else{let e=window;if(`solana`in e&&typeof e.solana==`object`&&(`signIn`in e.solana&&typeof e.solana.signIn==`function`||`signMessage`in e.solana&&typeof e.solana.signMessage==`function`))s=e.solana;else throw Error(`@supabase/auth-js: No compatible Solana wallet interface on the window object (window.solana) detected. Make sure the user already has a wallet installed and connected for this app. Prefer passing the wallet interface object directly to signInWithWeb3({ chain: 'solana', wallet: resolvedUserWallet }) instead.`)}else{if(typeof i!=`object`||!o?.url)throw Error(`@supabase/auth-js: Both wallet and url must be specified in non-browser environments.`);s=i}let c=new URL(o?.url??window.location.href);if(`signIn`in s&&s.signIn){let e=await s.signIn(Object.assign(Object.assign(Object.assign({issuedAt:new Date().toISOString()},o?.signInWithSolana),{version:`1`,domain:c.host,uri:c.href}),a?{statement:a}:null)),r;if(Array.isArray(e)&&e[0]&&typeof e[0]==`object`)r=e[0];else if(e&&typeof e==`object`&&`signedMessage`in e&&`signature`in e)r=e;else throw Error(`@supabase/auth-js: Wallet method signIn() returned unrecognized value`);if(`signedMessage`in r&&`signature`in r&&(typeof r.signedMessage==`string`||r.signedMessage instanceof Uint8Array)&&r.signature instanceof Uint8Array)t=typeof r.signedMessage==`string`?r.signedMessage:new TextDecoder().decode(r.signedMessage),n=r.signature;else throw Error(`@supabase/auth-js: Wallet method signIn() API returned object without signedMessage and signature fields`)}else{if(!(`signMessage`in s)||typeof s.signMessage!=`function`||!(`publicKey`in s)||typeof s!=`object`||!s.publicKey||!(`toBase58`in s.publicKey)||typeof s.publicKey.toBase58!=`function`)throw Error(`@supabase/auth-js: Wallet does not have a compatible signMessage() and publicKey.toBase58() API`);t=[`${c.host} wants you to sign in with your Solana account:`,s.publicKey.toBase58(),...a?[``,a,``]:[``],`Version: 1`,`URI: ${c.href}`,`Issued At: ${o?.signInWithSolana?.issuedAt??new Date().toISOString()}`,...o?.signInWithSolana?.notBefore?[`Not Before: ${o.signInWithSolana.notBefore}`]:[],...o?.signInWithSolana?.expirationTime?[`Expiration Time: ${o.signInWithSolana.expirationTime}`]:[],...o?.signInWithSolana?.chainId?[`Chain ID: ${o.signInWithSolana.chainId}`]:[],...o?.signInWithSolana?.nonce?[`Nonce: ${o.signInWithSolana.nonce}`]:[],...o?.signInWithSolana?.requestId?[`Request ID: ${o.signInWithSolana.requestId}`]:[],...o?.signInWithSolana?.resources?.length?[`Resources`,...o.signInWithSolana.resources.map(e=>`- ${e}`)]:[]].join(`
 `);let e=await s.signMessage(new TextEncoder().encode(t),`utf8`);if(!e||!(e instanceof Uint8Array))throw Error(`@supabase/auth-js: Wallet signMessage() API returned an recognized value`);n=e}}try{let{data:r,error:i}=await J(this.fetch,`POST`,`${this.url}/token?grant_type=web3`,{headers:this.headers,body:Object.assign({chain:`solana`,message:t,signature:z(n)},e.options?.captchaToken?{gotrue_meta_security:{captcha_token:e.options?.captchaToken}}:null),xform:Y});if(i)throw i;if(!r||!r.session||!r.user){let e=new R;return this._returnResult({data:{user:null,session:null},error:e})}return r.session&&(await this._saveSession(r.session),await this._notifyAllSubscribers(`SIGNED_IN`,r.session)),this._returnResult({data:Object.assign({},r),error:i})}catch(e){if(P(e))return this._returnResult({data:{user:null,session:null},error:e});throw e}}async _exchangeCodeForSession(e,t){let n=t?.flowId!=null,r=n?Kr(t?.flowId):B()?Kr(Pr(window.location.href)[N]):null;n&&!r&&this._debug(`#_exchangeCodeForSession()`,`provided flowId is not a valid flow id`,t?.flowId);let{verifier:i,flowId:a}=n&&!r?{verifier:null,flowId:null}:await Qr(this.storage,this.storageKey,r),[o,s]=(i??``).split(`/`);try{if(!o&&this.flowType===`pkce`)throw new dr;let{data:t,error:n}=await J(this.fetch,`POST`,`${this.url}/token?grant_type=pkce`,{headers:this.headers,body:{auth_code:e,code_verifier:o},xform:Y});if(await G(this.storage,this.storageKey,a),n)throw n;if(!t||!t.session||!t.user){let e=new R;return this._returnResult({data:{user:null,session:null,redirectType:null},error:e})}return t.session&&(await this._saveSession(t.session),await this._notifyAllSubscribers(s===`recovery`?`PASSWORD_RECOVERY`:`SIGNED_IN`,t.session)),this._returnResult({data:Object.assign(Object.assign({},t),{redirectType:s??null}),error:n})}catch(e){if(await G(this.storage,this.storageKey,a),P(e))return this._returnResult({data:{user:null,session:null,redirectType:null},error:e});throw e}}async signInWithIdToken(e){try{let{options:t,provider:n,token:r,access_token:i,nonce:a}=e,{data:o,error:s}=await J(this.fetch,`POST`,`${this.url}/token?grant_type=id_token`,{headers:this.headers,body:{provider:n,id_token:r,access_token:i,nonce:a,gotrue_meta_security:{captcha_token:t?.captchaToken}},xform:Y});if(s)return this._returnResult({data:{user:null,session:null},error:s});if(!o||!o.session||!o.user){let e=new R;return this._returnResult({data:{user:null,session:null},error:e})}return o.session&&(await this._saveSession(o.session),await this._notifyAllSubscribers(`SIGNED_IN`,o.session)),this._returnResult({data:o,error:s})}catch(e){if(P(e))return this._returnResult({data:{user:null,session:null},error:e});throw e}}async signInWithOtp(e){let t=null;try{if(`email`in e){let{email:n,options:r}=e,i=null,a=null;this.flowType===`pkce`&&([i,a,t]=await this._getCodeChallengeAndMethod());let{error:o}=await J(this.fetch,`POST`,`${this.url}/otp`,{headers:this.headers,body:{email:n,data:r?.data??{},create_user:r?.shouldCreateUser??!0,gotrue_meta_security:{captcha_token:r?.captchaToken},code_challenge:i,code_challenge_method:a},redirectTo:this._maybeAppendFlowIdToRedirect(r?.emailRedirectTo,t)});return this._returnResult({data:{user:null,session:null},error:o})}if(`phone`in e){let{phone:t,options:n}=e,{data:r,error:i}=await J(this.fetch,`POST`,`${this.url}/otp`,{headers:this.headers,body:{phone:t,data:n?.data??{},create_user:n?.shouldCreateUser??!0,gotrue_meta_security:{captcha_token:n?.captchaToken},channel:n?.channel??`sms`}});return this._returnResult({data:{user:null,session:null,messageId:r?.message_id},error:i})}throw new sr(`You must provide either an email or phone number.`)}catch(e){if(await G(this.storage,this.storageKey,t),P(e))return this._returnResult({data:{user:null,session:null},error:e});throw e}}async verifyOtp(e){try{let t,n;`options`in e&&(t=e.options?.redirectTo,n=e.options?.captchaToken);let{data:r,error:i}=await J(this.fetch,`POST`,`${this.url}/verify`,{headers:this.headers,body:Object.assign(Object.assign({},e),{gotrue_meta_security:{captcha_token:n}}),redirectTo:t,xform:Y});if(i)throw i;if(!r)throw Error(`An error occurred on token verification.`);let a=r.session,o=r.user;return a?.access_token&&(await this._saveSession(a),await this._notifyAllSubscribers(e.type==`recovery`?`PASSWORD_RECOVERY`:`SIGNED_IN`,a)),this._returnResult({data:{user:o,session:a},error:null})}catch(e){if(P(e))return this._returnResult({data:{user:null,session:null},error:e});throw e}}async signInWithSSO(e){let t=null;try{let n=null,r=null;this.flowType===`pkce`&&([n,r,t]=await this._getCodeChallengeAndMethod());let i=await J(this.fetch,`POST`,`${this.url}/sso`,{body:Object.assign(Object.assign(Object.assign(Object.assign(Object.assign({},`providerId`in e?{provider_id:e.providerId}:null),`domain`in e?{domain:e.domain}:null),{redirect_to:this._maybeAppendFlowIdToRedirect(e.options?.redirectTo,t)}),e?.options?.captchaToken?{gotrue_meta_security:{captcha_token:e.options.captchaToken}}:null),{skip_http_redirect:!0,code_challenge:n,code_challenge_method:r}),headers:this.headers,xform:gi});return i.data?.url&&B()&&!e.options?.skipBrowserRedirect&&window.location.assign(i.data.url),this._returnResult(i)}catch(e){if(await G(this.storage,this.storageKey,t),P(e))return this._returnResult({data:null,error:e});throw e}}async reauthenticate(){return await this.initializePromise,this.lock==null?await this._reauthenticate():await this._acquireLock(this.lockAcquireTimeout,async()=>await this._reauthenticate())}async _reauthenticate(){try{return await this._useSession(async e=>{let{data:{session:t},error:n}=e;if(n)throw n;if(!t)throw new L;let{error:r}=await J(this.fetch,`GET`,`${this.url}/reauthenticate`,{headers:this.headers,jwt:t.access_token});return this._returnResult({data:{user:null,session:null},error:r})})}catch(e){if(P(e))return this._returnResult({data:{user:null,session:null},error:e});throw e}}async resend(e){let t=null;try{let n=`${this.url}/resend`;if(`email`in e){let{email:r,type:i,options:a}=e,o=null,s=null;this.flowType===`pkce`&&([o,s,t]=await this._getCodeChallengeAndMethod());let{error:c}=await J(this.fetch,`POST`,n,{headers:this.headers,body:{email:r,type:i,gotrue_meta_security:{captcha_token:a?.captchaToken},code_challenge:o,code_challenge_method:s},redirectTo:this._maybeAppendFlowIdToRedirect(a?.emailRedirectTo,t)});return c&&await G(this.storage,this.storageKey,t),this._returnResult({data:{user:null,session:null},error:c})}else if(`phone`in e){let{phone:t,type:r,options:i}=e,{data:a,error:o}=await J(this.fetch,`POST`,n,{headers:this.headers,body:{phone:t,type:r,gotrue_meta_security:{captcha_token:i?.captchaToken}}});return this._returnResult({data:{user:null,session:null,messageId:a?.message_id},error:o})}throw new sr(`You must provide either an email or phone number and a type`)}catch(e){if(await G(this.storage,this.storageKey,t),P(e))return this._returnResult({data:{user:null,session:null},error:e});throw e}}async getSession(){return await this.initializePromise,this.lock==null?await this._useSession(async e=>e):await this._acquireLock(this.lockAcquireTimeout,async()=>this._useSession(async e=>e))}async _acquireLock(e,t){this._debug(`#_acquireLock`,`begin`,e);try{if(this.lockAcquired){let e=this.pendingInLock.length?this.pendingInLock[this.pendingInLock.length-1]:Promise.resolve(),n=(async()=>(await e,await t()))();return this.pendingInLock.push((async()=>{try{await n}catch{}})()),n}return await this.lock(`lock:${this.storageKey}`,e,async()=>{this._debug(`#_acquireLock`,`lock acquired for storage key`,this.storageKey);try{this.lockAcquired=!0;let e=t();for(this.pendingInLock.push((async()=>{try{await e}catch{}})()),await e;this.pendingInLock.length;){let e=[...this.pendingInLock];await Promise.all(e),this.pendingInLock.splice(0,e.length)}return await e}finally{this._debug(`#_acquireLock`,`lock released for storage key`,this.storageKey),this.lockAcquired=!1}})}finally{this._debug(`#_acquireLock`,`end`)}}async _useSession(e){this._debug(`#_useSession`,`begin`);try{return await e(await this.__loadSession())}finally{this._debug(`#_useSession`,`end`)}}async __loadSession(){this._debug(`#__loadSession()`,`begin`),this.lock!=null&&!this.lockAcquired&&this._debug(`#__loadSession()`,`used outside of an acquired lock!`,Error().stack);try{let e=null,t=await U(this.storage,this.storageKey);if(this._debug(`#getSession()`,`session from storage`,t),t!==null&&(this._isValidSession(t)?e=t:(this._debug(`#getSession()`,`session from storage is not valid`),await this._removeSession())),!e)return{data:{session:null},error:null};let n=e.expires_at?e.expires_at*1e3-Date.now()<Qn:!1;if(this._debug(`#__loadSession()`,`session has${n?``:` not`} expired`,`expires_at`,e.expires_at),!n)return{data:{session:await this._hydrateSessionUser(e)},error:null};let{data:r,error:i}=await this._callRefreshToken(e.refresh_token);if(i){let e=await U(this.storage,this.storageKey);return e&&this._isValidSession(e)&&e.expires_at&&e.expires_at*1e3>Date.now()?this._returnResult({data:{session:await this._hydrateSessionUser(e)},error:null}):this._returnResult({data:{session:null},error:i})}return this._returnResult({data:{session:r},error:null})}finally{this._debug(`#__loadSession()`,`end`)}}async _hydrateSessionUser(e){if(this.userStorage){let t=await U(this.userStorage,this.storageKey+`-user`);e.user=t?.user?t.user:ci()}if(this.storage.isServer&&e.user&&!e.user.__isUserNotAvailableProxy){let t={value:this.suppressGetSessionWarning};e.user=li(e.user,t),t.value&&(this.suppressGetSessionWarning=!0)}return e}async getUser(e){if(e)return await this._getUser(e);await this.initializePromise;let t;return t=this.lock==null?await this._getUser():await this._acquireLock(this.lockAcquireTimeout,async()=>await this._getUser()),t.data.user&&(this.suppressGetSessionWarning=!0),t}async _getUser(e){try{return e?await J(this.fetch,`GET`,`${this.url}/user`,{headers:this.headers,jwt:e,xform:X}):await this._useSession(async e=>{let{data:t,error:n}=e;if(n)throw n;return!t.session?.access_token&&!this.hasCustomAuthorizationHeader?{data:{user:null},error:new L}:await J(this.fetch,`GET`,`${this.url}/user`,{headers:this.headers,jwt:t.session?.access_token??void 0,xform:X})})}catch(e){if(P(e))return or(e)&&await this._removeSession(),this._returnResult({data:{user:null},error:e});throw e}}async updateUser(e,t={}){return await this.initializePromise,this.lock==null?await this._updateUser(e,t):await this._acquireLock(this.lockAcquireTimeout,async()=>await this._updateUser(e,t))}async _updateUser(e,t={}){let n=null;try{return await this._useSession(async r=>{let{data:i,error:a}=r;if(a)throw a;if(!i.session)throw new L;let o=i.session,s=null,c=null;this.flowType===`pkce`&&e.email!=null&&([s,c,n]=await this._getCodeChallengeAndMethod());let{data:l,error:u}=await J(this.fetch,`PUT`,`${this.url}/user`,{headers:this.headers,redirectTo:this._maybeAppendFlowIdToRedirect(t?.emailRedirectTo,n),body:Object.assign(Object.assign({},e),{code_challenge:s,code_challenge_method:c}),jwt:o.access_token,xform:X});if(u)throw u;return o.user=l.user,await this._saveSession(o),await this._notifyAllSubscribers(`USER_UPDATED`,o),this._returnResult({data:{user:o.user},error:null})})}catch(e){if(await G(this.storage,this.storageKey,n),P(e))return this._returnResult({data:{user:null},error:e});throw e}}async setSession(e){return await this.initializePromise,this.lock==null?await this._setSession(e):await this._acquireLock(this.lockAcquireTimeout,async()=>await this._setSession(e))}async _setSession(e){try{if(!e.access_token||!e.refresh_token)throw new L;let t=Date.now()/1e3,n=t,r=!0,i=null,{payload:a}=Rr(e.access_token);if(a.exp&&(n=a.exp,r=n<=t),r){let{data:t,error:n}=await this._callRefreshToken(e.refresh_token);if(n)return this._returnResult({data:{user:null,session:null},error:n});if(!t)return{data:{user:null,session:null},error:null};i=t}else{let{data:r,error:a}=await this._getUser(e.access_token);if(a)return this._returnResult({data:{user:null,session:null},error:a});i={access_token:e.access_token,refresh_token:e.refresh_token,user:r.user,token_type:`bearer`,expires_in:n-t,expires_at:n},await this._saveSession(i),await this._notifyAllSubscribers(`SIGNED_IN`,i)}return this._returnResult({data:{user:i.user,session:i},error:null})}catch(e){if(P(e))return this._returnResult({data:{session:null,user:null},error:e});throw e}}async refreshSession(e){return await this.initializePromise,this.lock==null?await this._refreshSession(e):await this._acquireLock(this.lockAcquireTimeout,async()=>await this._refreshSession(e))}async _refreshSession(e){try{return await this._useSession(async t=>{if(!e){let{data:n,error:r}=t;if(r)throw r;e=n.session??void 0}if(!e?.refresh_token)throw new L;let{data:n,error:r}=await this._callRefreshToken(e.refresh_token);return r?this._returnResult({data:{user:null,session:null},error:r}):n?this._returnResult({data:{user:n.user,session:n},error:null}):this._returnResult({data:{user:null,session:null},error:null})})}catch(e){if(P(e))return this._returnResult({data:{user:null,session:null},error:e});throw e}}async _getSessionFromURL(e,t){try{if(!B())throw new cr(`No browser detected.`);if(e.error||e.error_description||e.error_code)throw new cr(e.error_description||`Error in URL with unspecified error_description`,{error:e.error||`unspecified_error`,code:e.error_code||`unspecified_code`});switch(t){case`implicit`:if(this.flowType===`pkce`)throw new ur(`Not a valid PKCE flow url.`);break;case`pkce`:if(this.flowType===`implicit`)throw new cr(`Not a valid implicit grant flow url.`);break;default:}if(t===`pkce`){if(this._debug(`#_initialize()`,`begin`,`is PKCE flow`,!0),!e.code)throw new ur(`No code detected.`);let{data:t,error:n}=await this._exchangeCodeForSession(e.code,{flowId:e[N]});if(n)throw n;let r=new URL(window.location.href);return r.searchParams.delete(`code`),r.searchParams.delete(N),window.history.replaceState(window.history.state,``,r.toString()),{data:{session:t.session,redirectType:t.redirectType??null},error:null}}let{provider_token:n,provider_refresh_token:r,access_token:i,refresh_token:a,expires_in:o,expires_at:s,token_type:c}=e;if(!i||!o||!a||!c)throw new cr(`No session defined in URL`);let l=Math.round(Date.now()/1e3),u=parseInt(o),d=l+u;s&&(d=parseInt(s));let f=d-l;f*1e3<=M&&console.warn(`@supabase/gotrue-js: Session as retrieved from URL expires in ${f}s, should have been closer to ${u}s`);let p=d-u;l-p>=120?console.warn(`@supabase/gotrue-js: Session as retrieved from URL was issued over 120s ago, URL could be stale`,p,d,l):l-p<0&&console.warn(`@supabase/gotrue-js: Session as retrieved from URL was issued in the future? Check the device clock for skew`,p,d,l);let{data:m,error:h}=await this._getUser(i);if(h)throw h;let g={provider_token:n,provider_refresh_token:r,access_token:i,expires_in:u,expires_at:d,refresh_token:a,token_type:c,user:m.user};return window.location.hash=``,this._debug(`#_getSessionFromURL()`,`clearing window.location.hash`),this._returnResult({data:{session:g,redirectType:e.type},error:null})}catch(e){if(P(e))return this._returnResult({data:{session:null,redirectType:null},error:e});throw e}}_isImplicitGrantCallback(e){return typeof this.detectSessionInUrl==`function`?this.detectSessionInUrl(new URL(window.location.href),e):!!(e.access_token||e.error||e.error_description||e.error_code)}async _isPKCECallback(e){if(!e.code)return!1;let t=Kr(e[N]);return t&&await U(this.storage,Jr(this.storageKey,t))?!0:!!await U(this.storage,`${this.storageKey}-code-verifier`)}async signOut(e={scope:`global`}){return await this.initializePromise,this.lock==null?await this._signOut(e):await this._acquireLock(this.lockAcquireTimeout,async()=>await this._signOut(e))}async _signOut({scope:e=`global`}={}){return await this._useSession(async t=>{let n=async()=>{await this._removeSession()},{data:r,error:i}=t;if(i&&!or(i))return e===`local`&&mr(i)&&await n(),this._returnResult({error:i});let a=r.session?.access_token,o=null,s=e=>{if(o)throw o.thrown;return e};if(e===`local`)try{await n()}catch(e){o={thrown:e}}if(a){let{error:t}=await this.admin.signOut(a,e);if(t&&!(ar(t)&&(t.status===404||t.status===401||t.status===403)||or(t)))return s(this._returnResult({error:t}))}return e===`global`&&await n(),s(this._returnResult({error:null}))})}onAuthStateChange(e){let t=Mr(),n={id:t,callback:e,unsubscribe:()=>{this._debug(`#unsubscribe()`,`state change callback with id removed`,t),this.stateChangeEmitters.delete(t)}};return this._debug(`#onAuthStateChange()`,`registered callback with id`,t),this.stateChangeEmitters.set(t,n),(async()=>{await this.initializePromise,this.lock==null?await this._emitInitialSession(t):await this._acquireLock(this.lockAcquireTimeout,async()=>{this._emitInitialSession(t)})})(),{data:{subscription:n}}}async _emitInitialSession(e){return await this._useSession(async t=>{try{let{data:{session:n},error:r}=t;if(r)throw r;await this.stateChangeEmitters.get(e)?.callback(`INITIAL_SESSION`,n),this._debug(`INITIAL_SESSION`,`callback id`,e,`session`,n)}catch(t){if(await this.stateChangeEmitters.get(e)?.callback(`INITIAL_SESSION`,null),this._debug(`INITIAL_SESSION`,`callback id`,e,`error`,t),gr(t))return;or(t)||mr(t)||ar(t)&&(t.code===`refresh_token_not_found`||t.code===`refresh_token_already_used`||t.code===`session_expired`)?console.warn(t):console.error(t)}})}async resetPasswordForEmail(e,t={}){let n=null,r=null,i=null;this.flowType===`pkce`&&([n,r,i]=await this._getCodeChallengeAndMethod(!0));try{return await J(this.fetch,`POST`,`${this.url}/recover`,{body:{email:e,code_challenge:n,code_challenge_method:r,gotrue_meta_security:{captcha_token:t.captchaToken}},headers:this.headers,redirectTo:this._maybeAppendFlowIdToRedirect(t.redirectTo,i)})}catch(e){if(await G(this.storage,this.storageKey,i),P(e))return this._returnResult({data:null,error:e});throw e}}async getUserIdentities(){try{let{data:e,error:t}=await this.getUser();if(t)throw t;return this._returnResult({data:{identities:e.user.identities??[]},error:null})}catch(e){if(P(e))return this._returnResult({data:null,error:e});throw e}}async linkIdentity(e){return`token`in e?this.linkIdentityIdToken(e):this.linkIdentityOAuth(e)}async linkIdentityOAuth(e){let t=null;try{let{data:n,error:r}=await this._useSession(async n=>{let{data:r,error:i}=n;if(i)throw i;let{url:a,flowId:o}=await this._getUrlForProvider(`${this.url}/user/identities/authorize`,e.provider,{redirectTo:e.options?.redirectTo,scopes:e.options?.scopes,queryParams:e.options?.queryParams,skipBrowserRedirect:!0});return t=o,await J(this.fetch,`GET`,a,{headers:this.headers,jwt:r.session?.access_token??void 0})});if(r)throw r;return B()&&!e.options?.skipBrowserRedirect&&window.location.assign(n?.url),this._returnResult({data:{provider:e.provider,url:n?.url,flowId:t},error:null})}catch(n){if(P(n))return this._returnResult({data:{provider:e.provider,url:null,flowId:t},error:n});throw n}}async linkIdentityIdToken(e){return await this._useSession(async t=>{try{let{error:n,data:{session:r}}=t;if(n)throw n;let{options:i,provider:a,token:o,access_token:s,nonce:c}=e,{data:l,error:u}=await J(this.fetch,`POST`,`${this.url}/token?grant_type=id_token`,{headers:this.headers,jwt:r?.access_token??void 0,body:{provider:a,id_token:o,access_token:s,nonce:c,link_identity:!0,gotrue_meta_security:{captcha_token:i?.captchaToken}},xform:Y});return u?this._returnResult({data:{user:null,session:null},error:u}):!l||!l.session||!l.user?this._returnResult({data:{user:null,session:null},error:new R}):(l.session&&(await this._saveSession(l.session),await this._notifyAllSubscribers(`USER_UPDATED`,l.session)),this._returnResult({data:l,error:u}))}catch(e){if(await G(this.storage,this.storageKey,null),P(e))return this._returnResult({data:{user:null,session:null},error:e});throw e}})}async unlinkIdentity(e){try{return await this._useSession(async t=>{let{data:n,error:r}=t;if(r)throw r;return await J(this.fetch,`DELETE`,`${this.url}/user/identities/${e.identity_id}`,{headers:this.headers,jwt:n.session?.access_token??void 0})})}catch(e){if(P(e))return this._returnResult({data:null,error:e});throw e}}async _refreshAccessToken(e){let t=`#_refreshAccessToken()`;this._debug(t,`begin`);try{let n=Date.now();return await Br(async n=>(n>0&&await zr(200*2**(n-1)),this._debug(t,`refreshing attempt`,n),await J(this.fetch,`POST`,`${this.url}/token?grant_type=refresh_token`,{body:{refresh_token:e},headers:this.headers,xform:Y})),(e,t)=>{let r=200*2**e;return t&&mr(t)&&Date.now()+r-n<M})}catch(e){if(this._debug(t,`error`,e),P(e))return this._returnResult({data:{session:null,user:null},error:e});throw e}finally{this._debug(t,`end`)}}_isValidSession(e){return typeof e==`object`&&!!e&&`access_token`in e&&`refresh_token`in e&&`expires_at`in e}async _handleProviderSignIn(e,t){let{url:n,flowId:r}=await this._getUrlForProvider(`${this.url}/authorize`,e,{redirectTo:t.redirectTo,scopes:t.scopes,queryParams:t.queryParams});return this._debug(`#_handleProviderSignIn()`,`provider`,e,`options`,t,`url`,n),B()&&!t.skipBrowserRedirect&&window.location.assign(n),{data:{provider:e,url:n,flowId:r},error:null}}async _recoverAndRefresh(){let e=`#_recoverAndRefresh()`;this._debug(e,`begin`);try{let t=await U(this.storage,this.storageKey);if(t&&this.userStorage){let e=await U(this.userStorage,this.storageKey+`-user`);!this.storage.isServer&&Object.is(this.storage,this.userStorage)&&!e&&(e={user:t.user},await H(this.userStorage,this.storageKey+`-user`,e)),t.user=e?.user??ci()}else if(t&&!t.user&&!t.user){let e=await U(this.storage,this.storageKey+`-user`);e&&e?.user?(t.user=e.user,await W(this.storage,this.storageKey+`-user`),await H(this.storage,this.storageKey,t)):t.user=ci()}if(this._debug(e,`session from storage`,t),!this._isValidSession(t)){this._debug(e,`session is not valid`),t!==null&&await this._removeSession();return}let n=(t.expires_at??1/0)*1e3-Date.now()<Qn;if(this._debug(e,`session has${n?``:` not`} expired with margin of ${Qn}s`),n){if(this.autoRefreshToken&&t.refresh_token){let{error:n}=await this._callRefreshToken(t.refresh_token);n&&(gr(n)?this._debug(e,`refresh discarded by commit guard`,n):this._debug(e,`refresh failed`,n))}}else if(t.user&&t.user.__isUserNotAvailableProxy===!0)try{let{data:n,error:r}=await this._getUser(t.access_token);!r&&n?.user?(t.user=n.user,await this._saveSession(t),await this._notifyAllSubscribers(`SIGNED_IN`,t)):this._debug(e,`could not get user data, skipping SIGNED_IN notification`)}catch(t){console.error(`Error getting user data:`,t),this._debug(e,`error getting user data, skipping SIGNED_IN notification`,t)}else await this._notifyAllSubscribers(`SIGNED_IN`,t)}catch(t){this._debug(e,`error`,t),mr(t)?console.warn(t):console.error(t);return}finally{this._debug(e,`end`)}}async _callRefreshToken(e){var t,n;if(!e)throw new L;if(this.refreshingDeferred)return this.refreshingDeferred.promise;if(this.lastRefreshFailure&&this.lastRefreshFailure.refreshToken===e&&Date.now()<this.lastRefreshFailure.expiresAt)return this._debug(`#_callRefreshToken()`,`returning cached failure (cooldown active)`),this.lastRefreshFailure.result;let r=`#_callRefreshToken()`;this._debug(r,`begin`);try{this.refreshingDeferred=new Lr,this.refreshingDeferred.promise.then(void 0,()=>{});let t=await U(this.storage,this.storageKey),{data:n,error:i}=await this._refreshAccessToken(e);if(i)throw i;if(!n.session)throw new L;let a=await U(this.storage,this.storageKey);if(t!==null&&(a===null||a.refresh_token!==t.refresh_token)){this._debug(r,`commit guard: storage changed since refresh started, discarding rotated tokens`,{startedWith:`present`,nowHolds:a?`replaced`:`cleared`});let e={data:null,error:new hr};return this.refreshingDeferred.resolve(e),e}let o=this._sessionRemovalEpoch;if(await this._saveSession(n.session),this._sessionRemovalEpoch!==o){this._debug(r,`commit guard (post-save): _removeSession ran during _saveSession, undoing write`),await W(this.storage,this.storageKey),this.userStorage&&await W(this.userStorage,this.storageKey+`-user`);let e={data:null,error:new hr};return this.refreshingDeferred.resolve(e),e}await this._notifyAllSubscribers(`TOKEN_REFRESHED`,n.session);let s={data:n.session,error:null};return this.lastRefreshFailure=null,this.refreshingDeferred.resolve(s),s}catch(i){if(this._debug(r,`error`,i),P(i)){let n={data:null,error:i};if(!mr(i)){let e=await U(this.storage,this.storageKey);e?.expires_at&&e.expires_at*1e3>Date.now()?this._debug(r,`proactive refresh failed, access token still valid — preserving session`):await this._removeSession()}return this.lastRefreshFailure={refreshToken:e,result:n,expiresAt:Date.now()+6e4},(t=this.refreshingDeferred)==null||t.resolve(n),n}throw(n=this.refreshingDeferred)==null||n.reject(i),i}finally{this.refreshingDeferred=null,this._debug(r,`end`)}}async _notifyAllSubscribers(e,t,n=!0){if(this._pendingInitNotifications!==null&&n){this._pendingInitNotifications.push({event:e,session:t,broadcast:n});return}let r=`#_notifyAllSubscribers(${e})`;this._debug(r,`begin`,t,`broadcast = ${n}`);try{this.broadcastChannel&&n&&this.broadcastChannel.postMessage({event:e,session:t});let r=[],i=Array.from(this.stateChangeEmitters.values()).map(async n=>{try{await n.callback(e,t)}catch(e){r.push(e)}});if(await Promise.all(i),r.length>0){for(let e=0;e<r.length;e+=1)console.error(r[e]);throw r[0]}}finally{this._debug(r,`end`)}}async _saveSession(e){this._debug(`#_saveSession()`,e),this.suppressGetSessionWarning=!0;let t=Object.assign({},e),n=t.user&&t.user.__isUserNotAvailableProxy===!0;if(this.userStorage){!n&&t.user&&await H(this.userStorage,this.storageKey+`-user`,{user:t.user});let e=Object.assign({},t);delete e.user;let r=ui(e);await H(this.storage,this.storageKey,r)}else{let e=ui(t);await H(this.storage,this.storageKey,e)}}async _removeSession(){this._sessionRemovalEpoch+=1,this._debug(`#_removeSession()`),this.lastRefreshFailure=null,this.suppressGetSessionWarning=!1,await W(this.storage,this.storageKey),await $r(this.storage,this.storageKey),await W(this.storage,this.storageKey+`-user`),this.userStorage&&await W(this.userStorage,this.storageKey+`-user`),await this._notifyAllSubscribers(`SIGNED_OUT`,null)}_removeVisibilityChangedCallback(){this._debug(`#_removeVisibilityChangedCallback()`);let e=this.visibilityChangedCallback;this.visibilityChangedCallback=null;try{e&&B()&&window!=null&&window.removeEventListener&&window.removeEventListener(`visibilitychange`,e)}catch(e){console.error(`removing visibilitychange callback failed`,e)}}async _startAutoRefresh(){await this._stopAutoRefresh(),this._debug(`#_startAutoRefresh()`);let e=setInterval(()=>this._autoRefreshTokenTick(),M);this.autoRefreshTicker=e,e&&typeof e==`object`&&typeof e.unref==`function`?e.unref():typeof Deno<`u`&&typeof Deno.unrefTimer==`function`&&Deno.unrefTimer(e);let t=setTimeout(async()=>{await this.initializePromise,await this._autoRefreshTokenTick()},0);this.autoRefreshTickTimeout=t,t&&typeof t==`object`&&typeof t.unref==`function`?t.unref():typeof Deno<`u`&&typeof Deno.unrefTimer==`function`&&Deno.unrefTimer(t)}async _stopAutoRefresh(){this._debug(`#_stopAutoRefresh()`);let e=this.autoRefreshTicker;this.autoRefreshTicker=null,e&&clearInterval(e);let t=this.autoRefreshTickTimeout;this.autoRefreshTickTimeout=null,t&&clearTimeout(t)}async startAutoRefresh(){this._removeVisibilityChangedCallback(),await this._startAutoRefresh()}async stopAutoRefresh(){this._removeVisibilityChangedCallback(),await this._stopAutoRefresh()}async dispose(){var e;this._removeVisibilityChangedCallback(),await this._stopAutoRefresh(),(e=this.broadcastChannel)==null||e.close(),this.broadcastChannel=null,this.stateChangeEmitters.clear()}async _autoRefreshTokenTick(){if(this._debug(`#_autoRefreshTokenTick()`,`begin`),this.lock!=null){try{await this._acquireLock(0,async()=>{try{let e=Date.now();try{return await this._useSession(async t=>{let{data:{session:n}}=t;if(!n||!n.refresh_token||!n.expires_at){this._debug(`#_autoRefreshTokenTick()`,`no session`);return}let r=Math.floor((n.expires_at*1e3-e)/M);this._debug(`#_autoRefreshTokenTick()`,`access token expires in ${r} ticks, a tick lasts ${M}ms, refresh threshold is 3 ticks`),r<=3&&await this._callRefreshToken(n.refresh_token)})}catch(e){console.error(`Auto refresh tick failed with error. This is likely a transient error.`,e)}}finally{this._debug(`#_autoRefreshTokenTick()`,`end`)}})}catch(e){if(e instanceof Ci)this._debug(`auto refresh token tick lock not available`);else throw e}return}if(this.refreshingDeferred!==null){this._debug(`#_autoRefreshTokenTick()`,`refresh already in flight, skipping`);return}try{let e=Date.now();try{await this._useSession(async t=>{let{data:{session:n}}=t;if(!n||!n.refresh_token||!n.expires_at){this._debug(`#_autoRefreshTokenTick()`,`no session`);return}let r=Math.floor((n.expires_at*1e3-e)/M);this._debug(`#_autoRefreshTokenTick()`,`access token expires in ${r} ticks, a tick lasts ${M}ms, refresh threshold is 3 ticks`),r<=3&&await this._callRefreshToken(n.refresh_token)})}catch(e){console.error(`Auto refresh tick failed with error. This is likely a transient error.`,e)}}finally{this._debug(`#_autoRefreshTokenTick()`,`end`)}}async _handleVisibilityChange(){if(this._debug(`#_handleVisibilityChange()`),!B()||!(window!=null&&window.addEventListener))return this.autoRefreshToken&&this.startAutoRefresh(),!1;try{this.visibilityChangedCallback=async()=>{try{await this._onVisibilityChanged(!1)}catch(e){this._debug(`#visibilityChangedCallback`,`error`,e)}},window==null||window.addEventListener(`visibilitychange`,this.visibilityChangedCallback),await this._onVisibilityChanged(!0)}catch(e){console.error(`_handleVisibilityChange`,e)}}async _onVisibilityChanged(e){let t=`#_onVisibilityChanged(${e})`;if(this._debug(t,`visibilityState`,document.visibilityState),document.visibilityState===`visible`){if(this.autoRefreshToken&&this._startAutoRefresh(),!e)if(await this.initializePromise,this.lock!=null)await this._acquireLock(this.lockAcquireTimeout,async()=>{if(document.visibilityState!==`visible`){this._debug(t,`acquired the lock to recover the session, but the browser visibilityState is no longer visible, aborting`);return}await this._recoverAndRefresh()});else{if(document.visibilityState!==`visible`){this._debug(t,`visibilityState is no longer visible, skipping recovery`);return}await this._recoverAndRefresh()}}else document.visibilityState===`hidden`&&this.autoRefreshToken&&this._stopAutoRefresh()}async _getUrlForProvider(e,t,n){let r=n?.redirectTo,i=null,a=null,o=null;this.flowType===`pkce`&&([i,a,o]=await this._getCodeChallengeAndMethod(),r=this._maybeAppendFlowIdToRedirect(r,o));let s=[`provider=${encodeURIComponent(t)}`];if(r&&s.push(`redirect_to=${encodeURIComponent(r)}`),n?.scopes&&s.push(`scopes=${encodeURIComponent(n.scopes)}`),i!=null&&a!=null){let e=new URLSearchParams({code_challenge:`${encodeURIComponent(i)}`,code_challenge_method:`${encodeURIComponent(a)}`});s.push(e.toString())}if(n?.queryParams){let e=new URLSearchParams(n.queryParams);s.push(e.toString())}return n?.skipBrowserRedirect&&s.push(`skip_http_redirect=${n.skipBrowserRedirect}`),{url:`${e}?${s.join(`&`)}`,flowId:o}}_maybeAppendFlowIdToRedirect(e,t){return!e||!t||!this.experimental.appendPkceFlowIdToRedirects?e??void 0:ei(e,t)}async _getCodeChallengeAndMethod(e=!1){return ti(this.storage,this.storageKey,e,e=>this._debug(`#_getCodeChallengeAndMethod()`,`evicted oldest pending PKCE verifier slot`,e))}async _unenroll(e){try{return await this._useSession(async t=>{let{data:n,error:r}=t;return r?this._returnResult({data:null,error:r}):await J(this.fetch,`DELETE`,`${this.url}/factors/${e.factorId}`,{headers:this.headers,jwt:n?.session?.access_token})})}catch(e){if(P(e))return this._returnResult({data:null,error:e});throw e}}async _enroll(e){try{return await this._useSession(async t=>{let{data:n,error:r}=t;if(r)return this._returnResult({data:null,error:r});let i=Object.assign({friendly_name:e.friendlyName,factor_type:e.factorType},e.factorType===`phone`?{phone:e.phone}:e.factorType===`totp`?{issuer:e.issuer}:{}),{data:a,error:o}=await J(this.fetch,`POST`,`${this.url}/factors`,{body:i,headers:this.headers,jwt:n?.session?.access_token});return o?this._returnResult({data:null,error:o}):(e.factorType===`totp`&&a.type===`totp`&&a?.totp?.qr_code&&(a.totp.qr_code=`data:image/svg+xml;utf-8,${a.totp.qr_code}`),this._returnResult({data:a,error:null}))})}catch(e){if(P(e))return this._returnResult({data:null,error:e});throw e}}async _verify(e){let t=async()=>{try{return await this._useSession(async t=>{let{data:n,error:r}=t;if(r)return this._returnResult({data:null,error:r});let i=Object.assign({challenge_id:e.challengeId},`webauthn`in e?{webauthn:Object.assign(Object.assign({},e.webauthn),{credential_response:e.webauthn.type===`create`?Bi(e.webauthn.credential_response):Vi(e.webauthn.credential_response)})}:{code:e.code}),{data:a,error:o}=await J(this.fetch,`POST`,`${this.url}/factors/${e.factorId}/verify`,{body:i,headers:this.headers,jwt:n?.session?.access_token});return o?this._returnResult({data:null,error:o}):(await this._saveSession(Object.assign({expires_at:Math.round(Date.now()/1e3)+a.expires_in},a)),await this._notifyAllSubscribers(`MFA_CHALLENGE_VERIFIED`,a),this._returnResult({data:a,error:o}))})}catch(e){if(P(e))return this._returnResult({data:null,error:e});throw e}};return this.lock==null?t():this._acquireLock(this.lockAcquireTimeout,t)}async _challenge(e){let t=async()=>{try{return await this._useSession(async t=>{let{data:n,error:r}=t;if(r)return this._returnResult({data:null,error:r});let i=await J(this.fetch,`POST`,`${this.url}/factors/${e.factorId}/challenge`,{body:e,headers:this.headers,jwt:n?.session?.access_token});if(i.error)return i;let{data:a}=i;if(a.type!==`webauthn`)return{data:a,error:null};switch(a.webauthn.type){case`create`:return{data:Object.assign(Object.assign({},a),{webauthn:Object.assign(Object.assign({},a.webauthn),{credential_options:Object.assign(Object.assign({},a.webauthn.credential_options),{publicKey:Ri(a.webauthn.credential_options.publicKey)})})}),error:null};case`request`:return{data:Object.assign(Object.assign({},a),{webauthn:Object.assign(Object.assign({},a.webauthn),{credential_options:Object.assign(Object.assign({},a.webauthn.credential_options),{publicKey:zi(a.webauthn.credential_options.publicKey)})})}),error:null}}})}catch(e){if(P(e))return this._returnResult({data:null,error:e});throw e}};return this.lock==null?t():this._acquireLock(this.lockAcquireTimeout,t)}async _challengeAndVerify(e){let{data:t,error:n}=await this._challenge({factorId:e.factorId});return n?this._returnResult({data:null,error:n}):await this._verify({factorId:e.factorId,challengeId:t.id,code:e.code})}async _listFactors(){let{data:{user:e},error:t}=await this.getUser();if(t)return{data:null,error:t};let n={all:[],phone:[],totp:[],webauthn:[],recovery_code:[]};for(let t of e?.factors??[])n.all.push(t),t.status===`verified`&&t.factor_type in n&&Array.isArray(n[t.factor_type])&&n[t.factor_type].push(t);return{data:n,error:null}}async _getAuthenticatorAssuranceLevel(e){if(e)try{let{payload:t}=Rr(e),n=null;t.aal&&(n=t.aal);let r=n,{data:{user:i},error:a}=await this.getUser(e);if(a)return this._returnResult({data:null,error:a});((i?.factors)?.filter(e=>e.status===`verified`)??[]).length>0&&(r=`aal2`);let o=t.amr||[];return{data:{currentLevel:n,nextLevel:r,currentAuthenticationMethods:o},error:null}}catch(e){if(P(e))return this._returnResult({data:null,error:e});throw e}let{data:{session:t},error:n}=await this.getSession();if(n)return this._returnResult({data:null,error:n});if(!t)return{data:{currentLevel:null,nextLevel:null,currentAuthenticationMethods:[]},error:null};let{payload:r}=Rr(t.access_token),i=null;r.aal&&(i=r.aal);let a=i;(t.user.factors?.filter(e=>e.status===`verified`)??[]).length>0&&(a=`aal2`);let o=r.amr||[];return{data:{currentLevel:i,nextLevel:a,currentAuthenticationMethods:o},error:null}}async _getRecoveryCodesStatus(){si(this.experimental);try{return await this._useSession(async e=>{let{data:t,error:n}=e;if(n)return this._returnResult({data:null,error:n});let{data:r,error:i}=await J(this.fetch,`GET`,`${this.url}/factors/recovery-codes`,{headers:this.headers,jwt:t?.session?.access_token});return i?this._returnResult({data:null,error:i}):this._returnResult({data:r,error:null})})}catch(e){if(P(e))return this._returnResult({data:null,error:e});throw e}}async _generateRecoveryCodes(e){si(this.experimental);try{return await this._useSession(async t=>{let{data:n,error:r}=t;if(r)return this._returnResult({data:null,error:r});let{data:i,error:a}=await J(this.fetch,`POST`,`${this.url}/factors/recovery-codes`,{body:e?.friendlyName?{friendly_name:e.friendlyName}:void 0,headers:this.headers,jwt:n?.session?.access_token});return a?this._returnResult({data:null,error:a}):this._returnResult({data:i,error:null})})}catch(e){if(P(e))return this._returnResult({data:null,error:e});throw e}}async _verifyRecoveryCode(e){si(this.experimental);let t=async()=>{try{return await this._useSession(async t=>{let{data:n,error:r}=t;if(r)return this._returnResult({data:null,error:r});let{data:i,error:a}=await J(this.fetch,`POST`,`${this.url}/factors/recovery-codes/verify`,{body:{code:e.code},headers:this.headers,jwt:n?.session?.access_token});if(a)return this._returnResult({data:null,error:a});let o=Object.assign({expires_at:jr(i.expires_in)},i);return await this._saveSession(o),await this._notifyAllSubscribers(`MFA_CHALLENGE_VERIFIED`,o),this._returnResult({data:i,error:null})})}catch(e){if(P(e))return this._returnResult({data:null,error:e});throw e}};return this.lock==null?t():this._acquireLock(this.lockAcquireTimeout,t)}async _regenerateRecoveryCodes(){si(this.experimental);try{return await this._useSession(async e=>{let{data:t,error:n}=e;if(n)return this._returnResult({data:null,error:n});let{data:r,error:i}=await J(this.fetch,`POST`,`${this.url}/factors/recovery-codes/regenerate`,{headers:this.headers,jwt:t?.session?.access_token});return i?this._returnResult({data:null,error:i}):this._returnResult({data:r,error:null})})}catch(e){if(P(e))return this._returnResult({data:null,error:e});throw e}}async _unenrollRecoveryCodes(){si(this.experimental);try{return await this._useSession(async e=>{let{data:t,error:n}=e;if(n)return this._returnResult({data:null,error:n});let{data:r,error:i}=await J(this.fetch,`DELETE`,`${this.url}/factors/recovery-codes`,{headers:this.headers,jwt:t?.session?.access_token});return i?this._returnResult({data:null,error:i}):this._returnResult({data:r,error:null})})}catch(e){if(P(e))return this._returnResult({data:null,error:e});throw e}}async _getAuthorizationDetails(e){try{return await this._useSession(async t=>{let{data:{session:n},error:r}=t;return r?this._returnResult({data:null,error:r}):n?await J(this.fetch,`GET`,`${this.url}/oauth/authorizations/${e}`,{headers:this.headers,jwt:n.access_token,xform:e=>({data:e,error:null})}):this._returnResult({data:null,error:new L})})}catch(e){if(P(e))return this._returnResult({data:null,error:e});throw e}}async _approveAuthorization(e,t){try{return await this._useSession(async n=>{let{data:{session:r},error:i}=n;if(i)return this._returnResult({data:null,error:i});if(!r)return this._returnResult({data:null,error:new L});let a=await J(this.fetch,`POST`,`${this.url}/oauth/authorizations/${e}/consent`,{headers:this.headers,jwt:r.access_token,body:{action:`approve`},xform:e=>({data:e,error:null})});return a.data&&a.data.redirect_url&&B()&&!t?.skipBrowserRedirect&&window.location.assign(a.data.redirect_url),a})}catch(e){if(P(e))return this._returnResult({data:null,error:e});throw e}}async _denyAuthorization(e,t){try{return await this._useSession(async n=>{let{data:{session:r},error:i}=n;if(i)return this._returnResult({data:null,error:i});if(!r)return this._returnResult({data:null,error:new L});let a=await J(this.fetch,`POST`,`${this.url}/oauth/authorizations/${e}/consent`,{headers:this.headers,jwt:r.access_token,body:{action:`deny`},xform:e=>({data:e,error:null})});return a.data&&a.data.redirect_url&&B()&&!t?.skipBrowserRedirect&&window.location.assign(a.data.redirect_url),a})}catch(e){if(P(e))return this._returnResult({data:null,error:e});throw e}}async _listOAuthGrants(){try{return await this._useSession(async e=>{let{data:{session:t},error:n}=e;return n?this._returnResult({data:null,error:n}):t?await J(this.fetch,`GET`,`${this.url}/user/oauth/grants`,{headers:this.headers,jwt:t.access_token,xform:e=>({data:e,error:null})}):this._returnResult({data:null,error:new L})})}catch(e){if(P(e))return this._returnResult({data:null,error:e});throw e}}async _revokeOAuthGrant(e){try{return await this._useSession(async t=>{let{data:{session:n},error:r}=t;return r?this._returnResult({data:null,error:r}):n?(await J(this.fetch,`DELETE`,`${this.url}/user/oauth/grants`,{headers:this.headers,jwt:n.access_token,query:{client_id:e.clientId},noResolveJson:!0}),{data:{},error:null}):this._returnResult({data:null,error:new L})})}catch(e){if(P(e))return this._returnResult({data:null,error:e});throw e}}async fetchJwk(e,t={keys:[]}){let n=t.keys.find(t=>t.kid===e);if(n)return n;let r=Date.now();if(n=this.jwks.keys.find(t=>t.kid===e),n&&this.jwks_cached_at+6e5>r)return n;let{data:i,error:a}=await J(this.fetch,`GET`,`${this.url}/.well-known/jwks.json`,{headers:this.headers});if(a)throw a;return!i.keys||i.keys.length===0||(this.jwks=i,this.jwks_cached_at=r,n=i.keys.find(t=>t.kid===e),!n)?null:n}async getClaims(e,t={}){try{let n=e;if(!n){let{data:e,error:t}=await this.getSession();if(t||!e.session)return this._returnResult({data:null,error:t});n=e.session.access_token}let{header:r,payload:i,signature:a,raw:{header:o,payload:s}}=Rr(n);if(!t?.allowExpired)try{ii(i.exp)}catch(e){throw new yr(e instanceof Error?e.message:`JWT validation failed`)}let c=!r.alg||r.alg.startsWith(`HS`)||!r.kid||!(`crypto`in globalThis&&`subtle`in globalThis.crypto)?null:await this.fetchJwk(r.kid,t?.keys?{keys:t.keys}:t?.jwks);if(!c){let{error:e}=await this.getUser(n);if(e)throw e;return{data:{claims:i,header:r,signature:a},error:null}}let l=ai(r.alg),u=await crypto.subtle.importKey(`jwk`,c,l,!0,[`verify`]);if(!await crypto.subtle.verify(l,u,a,Ar(`${o}.${s}`)))throw new yr(`Invalid JWT signature`);return{data:{claims:i,header:r,signature:a},error:null}}catch(e){if(P(e))return this._returnResult({data:null,error:e});throw e}}async signInWithPasskey(e){try{if(!Ui())return this._returnResult({data:null,error:new F(`Browser does not support WebAuthn`,null)});let{data:t,error:n}=await this._startPasskeyAuthentication({options:{captchaToken:e?.options?.captchaToken}});if(n||!t)return this._returnResult({data:null,error:n});let{data:r,error:i}=await Gi({publicKey:zi(t.options),signal:e?.options?.signal??Li.createNewAbortSignal(),mediation:e?.options?.mediation});if(i||!r)return this._returnResult({data:null,error:i??new F(`WebAuthn ceremony failed`,null)});let a=Vi(r);return this._verifyPasskeyAuthentication({challengeId:t.challenge_id,credential:a})}catch(e){if(P(e))return this._returnResult({data:null,error:e});throw e}}async registerPasskey(e){try{if(!Ui())return this._returnResult({data:null,error:new F(`Browser does not support WebAuthn`,null)});let{data:t,error:n}=await this._startPasskeyRegistration();if(n||!t)return this._returnResult({data:null,error:n});let{data:r,error:i}=await Wi({publicKey:Ri(t.options),signal:e?.options?.signal??Li.createNewAbortSignal()});if(i||!r)return this._returnResult({data:null,error:i??new F(`WebAuthn ceremony failed`,null)});let a=Bi(r);return this._verifyPasskeyRegistration({challengeId:t.challenge_id,credential:a})}catch(e){if(P(e))return this._returnResult({data:null,error:e});throw e}}async _startPasskeyRegistration(){try{return await this._useSession(async e=>{let{data:{session:t},error:n}=e;if(n)return this._returnResult({data:null,error:n});if(!t)return this._returnResult({data:null,error:new L});let{data:r,error:i}=await J(this.fetch,`POST`,`${this.url}/passkeys/registration/options`,{headers:this.headers,jwt:t.access_token,body:{}});return i?this._returnResult({data:null,error:i}):this._returnResult({data:r,error:null})})}catch(e){if(P(e))return this._returnResult({data:null,error:e});throw e}}async _verifyPasskeyRegistration(e){try{return await this._useSession(async t=>{let{data:{session:n},error:r}=t;if(r)return this._returnResult({data:null,error:r});if(!n)return this._returnResult({data:null,error:new L});let{data:i,error:a}=await J(this.fetch,`POST`,`${this.url}/passkeys/registration/verify`,{headers:this.headers,jwt:n.access_token,body:{challenge_id:e.challengeId,credential:e.credential}});return a?this._returnResult({data:null,error:a}):this._returnResult({data:i,error:null})})}catch(e){if(P(e))return this._returnResult({data:null,error:e});throw e}}async _startPasskeyAuthentication(e){try{let{data:t,error:n}=await J(this.fetch,`POST`,`${this.url}/passkeys/authentication/options`,{headers:this.headers,body:{gotrue_meta_security:{captcha_token:e?.options?.captchaToken}}});return n?this._returnResult({data:null,error:n}):this._returnResult({data:t,error:null})}catch(e){if(P(e))return this._returnResult({data:null,error:e});throw e}}async _verifyPasskeyAuthentication(e){try{let{data:t,error:n}=await J(this.fetch,`POST`,`${this.url}/passkeys/authentication/verify`,{headers:this.headers,body:{challenge_id:e.challengeId,credential:e.credential},xform:Y});return n?this._returnResult({data:null,error:n}):(t.session&&(await this._saveSession(t.session),await this._notifyAllSubscribers(`SIGNED_IN`,t.session)),this._returnResult({data:t,error:null}))}catch(e){if(P(e))return this._returnResult({data:null,error:e});throw e}}async _listPasskeys(){try{return await this._useSession(async e=>{let{data:{session:t},error:n}=e;if(n)return this._returnResult({data:null,error:n});if(!t)return this._returnResult({data:null,error:new L});let{data:r,error:i}=await J(this.fetch,`GET`,`${this.url}/passkeys`,{headers:this.headers,jwt:t.access_token,xform:e=>({data:e,error:null})});return i?this._returnResult({data:null,error:i}):this._returnResult({data:r,error:null})})}catch(e){if(P(e))return this._returnResult({data:null,error:e});throw e}}async _updatePasskey(e){try{return await this._useSession(async t=>{let{data:{session:n},error:r}=t;if(r)return this._returnResult({data:null,error:r});if(!n)return this._returnResult({data:null,error:new L});let{data:i,error:a}=await J(this.fetch,`PATCH`,`${this.url}/passkeys/${e.passkeyId}`,{headers:this.headers,jwt:n.access_token,body:{friendly_name:e.friendlyName}});return a?this._returnResult({data:null,error:a}):this._returnResult({data:i,error:null})})}catch(e){if(P(e))return this._returnResult({data:null,error:e});throw e}}async _deletePasskey(e){try{return await this._useSession(async t=>{let{data:{session:n},error:r}=t;if(r)return this._returnResult({data:null,error:r});if(!n)return this._returnResult({data:null,error:new L});let{error:i}=await J(this.fetch,`DELETE`,`${this.url}/passkeys/${e.passkeyId}`,{headers:this.headers,jwt:n.access_token,noResolveJson:!0});return i?this._returnResult({data:null,error:i}):this._returnResult({data:null,error:null})})}catch(e){if(P(e))return this._returnResult({data:null,error:e});throw e}}};ea.nextInstanceID={};var ta=ea,na=xi,ra=ta,ia=class extends ra{constructor(e){super(e)}},aa=class{constructor(e,t,n){this.supabaseUrl=e,this.supabaseKey=t;let r=Xn(e);if(!t)throw Error(`supabaseKey is required.`);Bn(t),Jn(n),this.realtimeUrl=new URL(`realtime/v1`,r),this.realtimeUrl.protocol=this.realtimeUrl.protocol.replace(`http`,`ws`),this.authUrl=new URL(`auth/v1`,r),this.storageUrl=new URL(`storage/v1`,r),this.functionsUrl=new URL(`functions/v1`,r);let i=`sb-${r.hostname.split(`.`)[0]}-auth-token`,a={db:En,realtime:On,auth:{...Dn,storageKey:i},global:Tn,tracePropagation:kn},o=Yn(n??{},a);this.settings=o,this.storageKey=o.auth.storageKey??``,this.headers=o.global.headers??{},o.accessToken?(this.accessToken=o.accessToken,this.auth=new Proxy({},{get:(e,t)=>{throw Error(`@supabase/supabase-js: Supabase Client is configured with the accessToken option, accessing supabase.auth.${String(t)} is not possible`)}})):this.auth=this._initSupabaseAuthClient(o.auth??{},this.headers,o.global.fetch),this.fetch=Vn(t,e,this._getSessionToken.bind(this),o.global.fetch,o.tracePropagation),this.functionsFetch=Vn(t,e,this._getSessionToken.bind(this),o.global.fetch,o.tracePropagation,{omitApiKeyAsBearer:!0}),this.realtime=this._initRealtimeClient({headers:this.headers,accessToken:this._getAccessToken.bind(this),fetch:this.fetch,...o.realtime}),this.accessToken&&Promise.resolve(this.accessToken()).then(e=>this.realtime.setAuth(e)).catch(e=>console.warn(`Failed to set initial Realtime auth token:`,e)),this.rest=new pe(new URL(`rest/v1`,r).href,{headers:this.headers,schema:o.db.schema,fetch:In(o.global.fetch),wrapFetch:n=>Vn(t,e,this._getSessionToken.bind(this),n,o.tracePropagation),timeout:o.db.timeout,urlLengthLimit:o.db.urlLengthLimit,retry:o.db.retry}),this.storage=new yn(this.storageUrl.href,this.headers,this.fetch,n?.storage),o.accessToken||this._listenForAuthEvents()}get functions(){return new l(this.functionsUrl.href,{headers:this.headers,customFetch:this.functionsFetch})}from(e,t){return this.rest.from(e,t)}schema(e){return this.rest.schema(e)}getOpenApiSpec(){return this.rest.getOpenApiSpec()}rpc(e,t={},n={head:!1,get:!1,count:void 0}){return this.rest.rpc(e,t,n)}channel(e,t={config:{}}){return this.realtime.channel(e,t)}getChannels(){return this.realtime.getChannels()}removeChannel(e){return this.realtime.removeChannel(e)}removeAllChannels(){return this.realtime.removeAllChannels()}async _getSessionToken(){if(this.accessToken)return await this.accessToken();let{data:e}=await this.auth.getSession();return e.session?.access_token??null}async _getAccessToken(){return await this._getSessionToken()??this.supabaseKey}_initSupabaseAuthClient({autoRefreshToken:e,persistSession:t,detectSessionInUrl:n,storage:r,userStorage:i,storageKey:a,flowType:o,lock:s,debug:c,throwOnError:l,experimental:u,lockAcquireTimeout:d,skipAutoInitialize:f},p,m){let h={Authorization:`Bearer ${this.supabaseKey}`,apikey:`${this.supabaseKey}`};return new ia({url:this.authUrl.href,headers:{...h,...p},storageKey:a,autoRefreshToken:e,persistSession:t,detectSessionInUrl:n,storage:r,userStorage:i,flowType:o,lock:s,debug:c,throwOnError:l,experimental:u,fetch:m,lockAcquireTimeout:d,skipAutoInitialize:f,hasCustomAuthorizationHeader:Object.keys(this.headers).some(e=>e.toLowerCase()===`authorization`)})}_initRealtimeClient(e){return new bt(this.realtimeUrl.href,{...e,params:{apikey:this.supabaseKey,...e?.params}})}_listenForAuthEvents(){return this.auth.onAuthStateChange((e,t)=>{this._handleTokenChanged(e,`CLIENT`,t?.access_token)})}_handleTokenChanged(e,t,n){(e===`TOKEN_REFRESHED`||e===`SIGNED_IN`||e===`INITIAL_SESSION`)&&this.changedAccessToken!==n?(this.changedAccessToken=n,this.realtime.setAuth(n)):e===`SIGNED_OUT`&&(this.realtime.setAuth(),t==`STORAGE`&&this.auth.signOut(),this.changedAccessToken=void 0)}};let oa=(e,t,n)=>new aa(e,t,n);function sa(){if(typeof window<`u`||globalThis.Deno!==void 0)return!1;let e=globalThis.process;if(!e)return!1;let t=e.version;if(t==null)return!1;let n=t.match(/^v(\d+)\./);return n?parseInt(n[1],10)<=20:!1}return sa()&&console.warn(`⚠️  Node.js 20 and below are deprecated and will no longer be supported in future versions of @supabase/supabase-js. Please upgrade to Node.js 22 or later. For more information, visit: https://github.com/orgs/supabase/discussions/45715`),e.AuthAdminApi=na,e.AuthApiError=ir,e.AuthClient=ra,e.AuthError=rr,e.AuthImplicitGrantRedirectError=cr,e.AuthInvalidCredentialsError=sr,e.AuthInvalidJwtError=yr,e.AuthInvalidTokenResponseError=R,e.AuthPKCECodeVerifierMissingError=dr,e.AuthPKCEGrantCodeExchangeError=ur,e.AuthRefreshDiscardedError=hr,e.AuthRetryableFetchError=pr,e.AuthSessionMissingError=L,e.AuthUnknownError=F,e.AuthWeakPasswordError=_r,e.CustomAuthError=I,Object.defineProperty(e,`FunctionRegion`,{enumerable:!0,get:function(){return c}}),e.FunctionsError=i,e.FunctionsFetchError=a,e.FunctionsHttpError=s,e.FunctionsRelayError=o,e.GoTrueAdminApi=xi,e.GoTrueClient=ta,e.NavigatorLockAcquireTimeoutError=wi,e.PostgrestError=u,e.REALTIME_CHANNEL_STATES=pt,Object.defineProperty(e,`REALTIME_LISTEN_TYPES`,{enumerable:!0,get:function(){return T}}),Object.defineProperty(e,`REALTIME_POSTGRES_CHANGES_LISTEN_EVENT`,{enumerable:!0,get:function(){return ft}}),Object.defineProperty(e,`REALTIME_PRESENCE_LISTEN_EVENTS`,{enumerable:!0,get:function(){return $e}}),Object.defineProperty(e,`REALTIME_SUBSCRIBE_STATES`,{enumerable:!0,get:function(){return E}}),e.RealtimeChannel=mt,e.RealtimeClient=bt,e.RealtimePostgresFilterBuilder=ut,e.RealtimePresence=et,e.SIGN_OUT_SCOPES=bi,e.StorageApiError=Lt,e.SupabaseClient=aa,e.WebSocketFactory=me,e.createClient=oa,e.isAuthApiError=ar,e.isAuthError=P,e.isAuthImplicitGrantRedirectError=lr,e.isAuthPKCECodeVerifierMissingError=fr,e.isAuthRefreshDiscardedError=gr,e.isAuthRetryableFetchError=mr,e.isAuthSessionMissingError=or,e.isAuthWeakPasswordError=vr,e.lockInternals=Z,e.navigatorLock=Ei,e.postgresChangesFilter=dt,e.processLock=Oi,e})({});</script>
 <script>/* 趣作文应用逻辑 */
-/* 趣作文社区 · 应用逻辑（Supabase 数据层 + 恒擎云授权登录） */
+/* 轻阅社区 · 应用逻辑
+   Supabase 数据层 + 恒擎云授权登录 + 恒擎云私信拉取
+   恒擎云后端约定沿用：dm_messages(from_uid,to_uid,text,created_at)、profiles(uid,username,...) */
 (function () {
   'use strict';
 
@@ -597,36 +669,36 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   var state = {
     user: null, hq: null, profile: null,
     stories: [], follows: {}, likes: {}, comments: {}, chapters: {},
-    tab: '推荐'
+    tab: '推荐', view: 'home',
+    dm: { loading: false, msgs: [], convs: [], active: null, source: '', error: '', visited: false }
   };
   var sbClient = null;
   var toastTimer = null;
 
-  /* ---------------- 演示数据（后端未就绪时兜底） ---------------- */
   var DEMO = {
     stories: [
       { id:'d1', title:'我的同桌是外星人', author:'林小星', initial:'星', time:'12 分钟前',
-        grad:'linear-gradient(140deg,#e0566f,#f2915a)', status:'live',
+        grad:'linear-gradient(140deg,#2563eb,#a78bfa)', status:'live',
         excerpt:'她把橡皮借给我的时候说了一句「地球的引力系数其实是 0.7」。我以为她在背课文，直到她在月考数学卷上写下了三种解法……',
         tags:['科幻','校园','连载'], words:'12,480 字', likes:486, comments:97, follows:862,
-        cur:12, total:20, next:'第 13 章 · 教导主任的追责令', nextTime:'预计明天 18:00 更新' },
+        cur:12, total:20, next:'第 13 章 · 教导主任的追令我', nextTime:'预计明天 18:00 更新' },
       { id:'d2', title:'奶奶的腌菜坛子', author:'周听雨', initial:'雨', time:'1 小时前',
-        grad:'linear-gradient(140deg,#3f9d7a,#7bc9a6)', status:'done',
+        grad:'linear-gradient(140deg,#34d399,#6ee7b7)', status:'done',
         excerpt:'坛口有一圈洗不掉的黄渍，奶奶说那是时间腌出来的味道。我每年冬天都会回来掀开盖子闻一闻，那是我最熟悉的季节。',
         tags:['散文','亲情','完结'], words:'3,120 字', likes:902, comments:143, follows:0,
         cur:8, total:8, next:'', nextTime:'' },
       { id:'d3', title:'凌晨四点的煎饼摊', author:'陈默', initial:'默', time:'3 小时前',
-        grad:'linear-gradient(140deg,#3b6fd4,#5aa9e6)', status:'live',
+        grad:'linear-gradient(140deg,#f59e0b,#fbbf24)', status:'live',
         excerpt:'摊主阿姨的围裙上永远有一块洗不掉的油渍。她说那是因为三点半和四点的火候不一样，得用两只手护着。',
         tags:['写景','市井','连载'], words:'8,905 字', likes:377, comments:64, follows:531,
         cur:5, total:9, next:'第 6 章 · 夜班护士的加蛋', nextTime:'预计周六 21:00 更新' },
       { id:'d4', title:'我们班的数学课代表', author:'许一一', initial:'一', time:'昨天',
-        grad:'linear-gradient(140deg,#8b5cf6,#c084fc)', status:'done',
+        grad:'linear-gradient(140deg,#a78bfa,#c4b5fd)', status:'done',
         excerpt:'她每次发卷子都会把最后一行留给写错的同学。有人说你偏心，她说：错题才是这一堂课真正的答案。',
         tags:['校园','人物','完结'], words:'2,760 字', likes:648, comments:88, follows:0,
         cur:6, total:6, next:'', nextTime:'' },
       { id:'d5', title:'如果有一天我变成猫', author:'苏打', initial:'苏', time:'昨天',
-        grad:'linear-gradient(140deg,#d97706,#f4b942)', status:'live',
+        grad:'linear-gradient(140deg,#f87171,#fca5a5)', status:'live',
         excerpt:'变成猫的第一天我就明白了一件事：人类的很多烦恼，是因为站得太高。趴下来的那一刻，作业本变成了一片温暖的毯子。',
         tags:['脑洞','动物','连载'], words:'6,210 字', likes:521, comments:76, follows:744,
         cur:8, total:15, next:'第 9 章 · 楼下的橘猫大军', nextTime:'预计周日 20:00 更新' }
@@ -634,21 +706,26 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     chaps: [
       { n:11, t:'月考卷上的三种解法', m:'3.2 万字 · 昨天' },
       { n:12, t:'值日表上的第九行', m:'3.1 万字 · 昨天' },
-      { n:13, t:'教导主任的追责令', m:'预计明天 18:00' }
+      { n:13, t:'教导主任的追令我', m:'预计明天 18:00' }
     ],
     cmts: [
-      { n:'路过的秋叶', i:'叶', g:'linear-gradient(140deg,#3b6fd4,#5aa9e6)',
+      { n:'路过的秋叶', i:'叶', g:'linear-gradient(140deg,#2563eb,#60a5fa)',
         t:'第 12 章那句「她把地球当成一颗待勘测的行星」，我直接鸡皮疙瘩起来了，作者求速更！', l:64, time:'8 分钟前' },
-      { n:'顾晚', i:'晚', g:'linear-gradient(140deg,#d97706,#f4b942)',
+      { n:'顾晚', i:'晚', g:'linear-gradient(140deg,#f59e0b,#fbbf24)',
         t:'看到一半想起自己初二偷偷写的那本，被我妈当废品卖了，气。', l:21, time:'32 分钟前' },
-      { n:'一只柠檬精', i:'柠', g:'linear-gradient(140deg,#3f9d7a,#7bc9a6)',
+      { n:'一只柠檬精', i:'柠', g:'linear-gradient(140deg,#34d399,#6ee7b7)',
         t:'这周追更催了两遍，作者记得加更（小声但坚定地举牌）', l:48, time:'1 小时前' }
+    ],
+    dm: [
+      { from_uid:'100000013', from_name:'周天浩', to_uid:'100000000', to_name:'张岳', text:'张岳私信的方式，你自己研究。', created_at:'2026-11-08 18:37' },
+      { from_uid:'100000000', from_name:'张岳', to_uid:'100000013', to_name:'周天浩', text:'OK，明天我把开发者中心那版发你。', created_at:'2026-11-09 09:11' },
+      { from_uid:'100000013', from_name:'周天浩', to_uid:'100000000', to_name:'张岳', text:'收到。另外轻阅社区那边数据表建好了吗？', created_at:'2026-11-10 08:36' }
     ]
   };
 
-  var ICON_BOOK = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>';
-  var ICON_HEART = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>';
-  var ICON_CHAT = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>';
+  var ICON_BOOK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>';
+  var ICON_HEART = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>';
+  var ICON_CHAT = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>';
   var SAYS = ['已加入书架，随时回来继续读','分享链接已复制，发给同好吧'];
 
   function el(id) { return document.getElementById(id); }
@@ -658,7 +735,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   }
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
 
-  /* ---------------- Supabase 客户端 ---------------- */
+  /* ---------------- Supabase ---------------- */
   function sb() {
     if (sbClient) return sbClient;
     var url = (CONFIG.supabase && CONFIG.supabase.url) || '';
@@ -688,28 +765,35 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     el('status-sub').textContent = sub || '';
   }
 
+  function relTime(iso) {
+    if (!iso) return '';
+    var t = new Date(iso).getTime();
+    if (isNaN(t)) return String(iso).slice(5, 16);
+    var d = Math.floor((Date.now() - t) / 1000);
+    if (d < 60) return '刚刚';
+    if (d < 3600) return Math.floor(d / 60) + ' 分钟前';
+    if (d < 86400) return Math.floor(d / 3600) + ' 小时前';
+    if (d < 86400 * 3) return Math.floor(d / 86400) + ' 天前';
+    return new Date(iso).toLocaleDateString('zh-CN');
+  }
+
   /* ---------------- 启动 ---------------- */
   async function boot() {
     bindUI();
     state.stories = DEMO.stories.map(clone);
-    renderFeed(state.stories);
-    renderRank(DEMO.stories.map(clone));
-    renderCfgBox();
+    renderFeed();
+    renderRank();
+    renderDm();
+    renderMe();
 
     var cfg = effectiveConfig();
     if (cfg.demo) {
       DB.mode = 'demo';
-      DB.note = '已手动开启演示模式';
       setStatus('demo', '演示模式', 'CONFIG.demo = true');
       return;
     }
     var c = sb();
-    if (!c) {
-      DB.mode = 'demo';
-      DB.note = 'SDK 未加载或配置缺失';
-      setStatus('demo', '演示数据', 'SDK 未加载 / 配置缺失');
-      return;
-    }
+    if (!c) { DB.mode = 'demo'; setStatus('demo', '演示数据', 'SDK 未加载 / 配置缺失'); return; }
     try {
       var probe = await c.from('writing_profiles').select('auth_id').limit(1);
       if (probe.error) throw probe.error;
@@ -717,13 +801,11 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       setStatus('live', '已连接 Supabase', (cfg.supabase.url || '').replace('https://', ''));
     } catch (err) {
       DB.mode = 'demo';
-      var code = (err && err.code) || '';
-      DB.note = code === 'PGRST205'
-        ? '数据库表尚未创建：请先执行 supabase/schema.sql'
+      DB.note = ((err && err.code) === 'PGRST205')
+        ? '数据库表尚未创建：请执行 supabase/schema.sql'
         : ('后端未就绪：' + ((err && err.message) || err));
       setStatus('demo', '演示数据（后端未就绪）', DB.note);
     }
-
     try {
       var sess = await c.auth.getSession();
       if (sess.data && sess.data.session) {
@@ -731,15 +813,36 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         await afterAuth(false);
       }
     } catch (e) {}
-
     await loadStories();
-    renderFeed(state.stories);
-    renderRank(state.stories);
+    renderFeed();
+    renderRank();
+    renderCfgBox();
   }
 
-  /* ---------------- 数据加载 ---------------- */
+  async function loadStories() {
+    if (DB.mode !== 'live') { state.stories = DEMO.stories.map(clone); return; }
+    var res = await sb().from('stories').select('*').order('created_at', { ascending: false }).limit(60);
+    if (res.error) { toast('读取作品失败：' + res.error.message); return; }
+    state.stories = (res.data || []).map(mapStory);
+    if (state.user) {
+      var f = await sb().from('story_follows').select('story_id').eq('user_auth_id', state.user.id);
+      if (!f.error) {
+        state.follows = {};
+        (f.data || []).forEach(function (r) { state.follows[r.story_id] = true; });
+      }
+      var l = await sb().from('story_likes').select('story_id').eq('user_auth_id', state.user.id);
+      if (!l.error) {
+        state.likes = {};
+        (l.data || []).forEach(function (r) { state.likes[r.story_id] = true; });
+      }
+    }
+    state.stories.forEach(function (s) {
+      s.followed = !!state.follows[s.id];
+      s.liked = !!state.likes[s.id];
+    });
+  }
+
   function mapStory(row) {
-    var grad = row.author_grad || 'linear-gradient(140deg,#5b8def,#7d6bf0)';
     return {
       id: row.id,
       title: row.title,
@@ -747,7 +850,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       authorUid: row.author_uid || '',
       initial: (row.author_name || '文').slice(0, 1),
       time: relTime(row.created_at),
-      grad: grad,
+      grad: row.author_grad || 'linear-gradient(140deg,#2563eb,#a78bfa)',
       status: row.status === 'done' ? 'done' : 'live',
       excerpt: row.excerpt || '',
       tags: row.tags || [],
@@ -763,44 +866,24 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     };
   }
 
-  async function loadStories() {
-    if (DB.mode !== 'live') { state.stories = DEMO.stories.map(clone); return; }
-    var c = sb();
-    var res = await c.from('stories').select('*').order('created_at', { ascending: false }).limit(60);
-    if (res.error) { toast('读取作品失败：' + res.error.message); return; }
-    state.stories = (res.data || []).map(mapStory);
-
-    if (state.user) {
-      var f = await c.from('story_follows').select('story_id').eq('user_auth_id', state.user.id);
-      if (!f.error && f.data) {
-        state.follows = {};
-        f.data.forEach(function (r) { state.follows[r.story_id] = true; });
-      }
-      var l = await c.from('story_likes').select('story_id').eq('user_auth_id', state.user.id);
-      if (!l.error && l.data) {
-        state.likes = {};
-        l.data.forEach(function (r) { state.likes[r.story_id] = true; });
-      }
-    }
-    state.stories.forEach(function (s) {
-      s.followed = !!state.follows[s.id];
-      s.liked = !!state.likes[s.id];
+  /* ---------------- 视图切换 ---------------- */
+  function setView(v) {
+    state.view = v;
+    ['home', 'dm', 'me'].forEach(function (k) {
+      el('view-' + k).classList.toggle('on', k === v);
     });
+    Array.prototype.forEach.call(document.querySelectorAll('#nav-bottom button'), function (b) {
+      b.classList.toggle('on', b.dataset.view === v);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.snav a'), function (a, i) {
+      a.classList.toggle('on', i === (v === 'home' ? 0 : v === 'dm' ? 1 : 2));
+    });
+    if (v === 'dm') { state.dm.visited = true; el('nb-dm-dot').style.display = 'none'; loadDm(); }
+    if (v === 'me') renderMe();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  function relTime(iso) {
-    if (!iso) return '';
-    var t = new Date(iso).getTime();
-    if (isNaN(t)) return String(iso);
-    var d = Math.floor((Date.now() - t) / 1000);
-    if (d < 60) return '刚刚';
-    if (d < 3600) return Math.floor(d / 60) + ' 分钟前';
-    if (d < 86400) return Math.floor(d / 3600) + ' 小时前';
-    if (d < 86400 * 3) return Math.floor(d / 86400) + ' 天前';
-    return new Date(iso).toLocaleDateString('zh-CN');
-  }
-
-  /* ---------------- 渲染 ---------------- */
+  /* ---------------- 首页渲染 ---------------- */
   function storyCard(s) {
     var pct = Math.round((s.cur / (s.total || 1)) * 100);
     var prog;
@@ -808,19 +891,17 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       prog = '<div class="prog">' +
         '<div class="prog-top"><span>连载进度 <b>' + s.cur + ' / ' + s.total + ' 章</b></span><span>' + esc(s.nextTime || '') + '</span></div>' +
         '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
-        '<div class="next-up"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>下一章：<b>' + esc(s.next || '待更新') + '</b></div>' +
+        '<div class="next-up"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>下一章：<b>' + esc(s.next || '待更新') + '</b></div>' +
         '</div>';
     } else {
       prog = '<div class="prog">' +
         '<div class="prog-top"><span>全 ' + s.total + ' 章已完结</span><span>共 ' + esc(s.words) + '</span></div>' +
         '<div class="bar"><i style="width:100%"></i></div>' +
-        '<div class="next-up"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>完结撒花 · 感谢 ' + (s.likes + 120) + ' 位读者的陪伴</div>' +
+        '<div class="next-up"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>完结撒花 · 感谢 ' + (s.likes + 120) + ' 位读者的陪伴</div>' +
         '</div>';
     }
     var tags = (s.tags || []).map(function (t) { return '<span class="tag">#' + esc(t) + '</span>'; }).join('');
-    var followN = s.follows + (s.followed ? 1 : 0);
-    var likeN = s.likes + (s.liked ? 1 : 0);
-    return '<article class="card story" data-id="' + esc(s.id) + '">' +
+    return '<article class="card story">' +
       '<div class="s-head">' +
         '<span class="ava" style="background:' + esc(s.grad) + '">' + esc(s.initial) + '</span>' +
         '<div class="s-who" style="flex:1"><b>' + esc(s.author) + '</b><span>' + esc(s.time) + '</span>' +
@@ -832,30 +913,29 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       '<div class="s-tags">' + tags + '</div>' + prog +
       '<div class="s-foot">' +
         '<button class="act follow' + (s.followed ? ' on' : '') + '" onclick="toggleFollow(this,\'' + s.id + '\')">' + ICON_BOOK +
-          '<span class="lb">' + (s.followed ? '已追更' : '追更') + '</span><span class="num">' + followN + '</span></button>' +
+          '<span class="lb">' + (s.followed ? '已追更' : '追更') + '</span><span class="num">' + (s.follows + (s.followed ? 1 : 0)) + '</span></button>' +
         '<button class="act like' + (s.liked ? ' on' : '') + '" onclick="toggleLike(this,\'' + s.id + '\')">' + ICON_HEART +
-          '<span class="num">' + likeN + '</span></button>' +
+          '<span class="num">' + (s.likes + (s.liked ? 1 : 0)) + '</span></button>' +
         '<button class="act" onclick="openDrawer(\'' + s.id + '\')">' + ICON_CHAT + '<span class="num">' + s.comments + '</span></button>' +
         '<div class="right">' +
           '<button class="act" onclick="say(0)">' + ICON_BOOK + '收藏</button>' +
-          '<button class="act" onclick="say(1)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>分享</button>' +
+          '<button class="act" onclick="say(1)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>分享</button>' +
         '</div>' +
       '</div>' +
     '</article>';
   }
 
-  function renderFeed(list) {
-    var items = list || state.stories;
-    var tab = state.tab;
-    if (tab === '追更中') items = items.filter(function (s) { return s.status === 'live'; });
-    if (tab === '完结') items = items.filter(function (s) { return s.status === 'done'; });
-    if (tab === '最新') items = items.slice().reverse();
+  function renderFeed() {
+    var items = state.stories.slice();
+    if (state.tab === '追更中') items = items.filter(function (s) { return s.status === 'live'; });
+    if (state.tab === '完结') items = items.filter(function (s) { return s.status === 'done'; });
+    if (state.tab === '最新') items.reverse();
     el('feed').innerHTML = items.map(storyCard).join('');
-    el('cnt-fol').textContent = Object.keys(state.follows).length || (DB.mode === 'demo' ? '8' : '0');
+    el('cnt-rec').textContent = items.length;
   }
 
-  function renderRank(list) {
-    var items = (list || []).slice().sort(function (a, b) { return b.follows - a.follows; }).slice(0, 6);
+  function renderRank() {
+    var items = state.stories.slice().sort(function (a, b) { return b.follows - a.follows; }).slice(0, 6);
     var max = items.length ? Math.max.apply(null, items.map(function (s) { return s.follows || 0; })) : 1;
     el('rank').innerHTML = items.map(function (s, i) {
       return '<div class="rank-item"><span class="rk">' + (i + 1) + '</span>' +
@@ -866,20 +946,257 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 
   function renderCfgBox() {
     var cfg = effectiveConfig();
-    var url = cfg.supabase.url || '';
     el('cfg-box').innerHTML =
       '<span class="c">// 顶部 CONFIG 配置区</span>\n' +
       '<span class="k">supabase</span>: {\n' +
-      '  <span class="k">url</span>: <span class="s">' + esc(url) + '</span>,\n' +
-      '  <span class="k">key</span>: <span class="s">' + esc(maskKey(cfg.supabase.key)) + '</span>\n' +
+      '  <span class="k">url</span>: <span class="s">' + esc(cfg.supabase.url || '') + '</span>\n' +
       '},\n' +
       '<span class="k">hengqing</span>: { promoUrl, loginUrl },\n' +
       '<span class="k">mode</span>: <span class="s">' + (DB.mode === 'live' ? 'live' : 'demo') + '</span>';
   }
 
-  function maskKey(k) {
-    k = k || '';
-    return k.length > 14 ? k.slice(0, 10) + '…' + k.slice(-4) : k;
+  /* ---------------- 私信（恒擎云 dm_messages） ---------------- */
+  async function loadDm() {
+    var root = el('dm-root');
+    if (!state.user) { state.dm.error = ''; renderDm(); return; }
+    if (!state.hq || !state.hq.uid) {
+      state.dm.error = '当前账号没有恒擎云身份（未绑定 UID），无法拉取恒擎云私信。';
+      state.dm.msgs = []; state.dm.convs = [];
+      renderDm();
+      return;
+    }
+    state.dm.loading = true;
+    state.dm.error = '';
+    renderDm();
+    var uid = String(state.hq.uid);
+    var msgs = [];
+    var source = '';
+    try {
+      var res = await sb().from('dm_messages')
+        .select('id,from_uid,to_uid,text,packet_id,created_at')
+        .or('from_uid.eq.' + uid + ',to_uid.eq.' + uid)
+        .order('created_at', { ascending: true }).limit(500);
+      if (res.error) throw res.error;
+      msgs = res.data || [];
+      source = '恒擎云私信表 dm_messages';
+    } catch (err) {
+      state.dm.error = '实时私信拉取失败：' + ((err && err.message) || err);
+      msgs = [];
+      try {
+        var snap = await fetch((CONFIG.hengqing && CONFIG.hengqing.dmSnapshot) || '');
+        if (snap && snap.ok) {
+          var arr = JSON.parse(await snap.text());
+          msgs = (arr || []).filter(function (m) { return String(m.from) === uid || String(m.to) === uid; })
+            .map(function (m) {
+              return { id: 'snap-' + m.ts, from_uid: String(m.from), to_uid: String(m.to),
+                text: m.text, created_at: m.time, from_name: m.fromName, to_name: m.toName };
+            });
+          source = '恒擎云历史快照 dm-records.json';
+        }
+      } catch (e2) {}
+    }
+    state.dm.msgs = msgs;
+    state.dm.source = source;
+    state.dm.loading = false;
+    buildConvs();
+    renderDm();
+    if (!state.dm.visited && msgs.length) el('nb-dm-dot').style.display = 'block';
+    el('cnt-dm').textContent = state.dm.convs.length;
+  }
+
+  function buildConvs() {
+    var uid = String(state.hq && state.hq.uid || '');
+    var map = {};
+    state.dm.msgs.forEach(function (m) {
+      var from = String(m.from_uid), to = String(m.to_uid);
+      var peer = from === uid ? to : from;
+      var peerName = m.from_name || m.to_name || '';
+      if (!map[peer]) map[peer] = { peer: peer, name: peerName, last: '', time: '', count: 0 };
+      if (!peerName && from === uid) peerName = m.to_name;
+      if (m.text) map[peer].last = m.text;
+      map[peer].time = m.created_at;
+      map[peer].count++;
+      if (peerName) map[peer].name = peerName;
+    });
+    state.dm.convs = Object.keys(map).map(function (k) { return map[k]; })
+      .sort(function (a, b) { return String(b.time).localeCompare(String(a.time)); });
+    if (state.dm.active) {
+      var hit = state.dm.convs.filter(function (c) { return c.peer === state.dm.active; })[0];
+      if (hit) state.dm.active = hit;
+    }
+  }
+
+  function peerName(uid) {
+    var hit = state.dm.convs.filter(function (c) { return c.peer === String(uid); })[0];
+    if (hit && hit.name) return hit.name;
+    return 'UID ' + uid;
+  }
+
+  function renderDm() {
+    var root = el('dm-root');
+    if (state.dm.active) { renderDmThread(root); return; }
+    if (!state.user) {
+      root.innerHTML = emptyState('恒擎云授权登录',
+        '登录后即可直接拉取你在恒擎云的私信，与同学在同一处沟通。',
+        '用恒擎云账号授权登录', 'openLogin()', 'chat');
+      return;
+    }
+    if (state.dm.loading) {
+      root.innerHTML = '<div class="card empty"><h4>正在拉取恒擎云私信…</h4><p>来源：dm_messages</p></div>';
+      return;
+    }
+    if (state.dm.error && !state.dm.msgs.length) {
+      root.innerHTML = emptyState('暂时拉不到恒擎云私信', state.dm.error,
+        '去恒擎云查看', 'window.open(\'' + (CONFIG.hengqing && CONFIG.hengqing.loginUrl) + '\',\'_blank\')', 'chat');
+      return;
+    }
+    if (!state.dm.convs.length) {
+      root.innerHTML = emptyState('还没有私信',
+        '恒擎云账号登录后，这里会显示你在恒擎云收到的私信；给别人发消息也会同步过去。',
+        '去恒擎云发第一条', 'window.open(\'' + (CONFIG.hengqing && CONFIG.hengqing.loginUrl) + '\',\'_blank\')', 'chat');
+      return;
+    }
+    var head = '<div class="page-head"><div><h2>私信</h2><p>来自 ' + esc(state.dm.source || '恒擎云') + ' · ' + state.dm.convs.length + ' 个会话</p></div></div>';
+    var list = state.dm.convs.map(function (c) {
+      return '<div class="card conv" onclick="openDm(\'' + c.peer + '\')">' +
+        '<span class="ava" style="background:linear-gradient(140deg,#2563eb,#a78bfa)">' + esc((c.name || c.peer).slice(0, 1)) + '</span>' +
+        '<div class="mid"><b>' + esc(c.name || ('UID ' + c.peer)) + '<i>' + esc(c.peer) + '</i></b><p>' + esc(c.last) + '</p></div>' +
+        '<span class="rt">' + esc(relTime(c.time)) + '</span></div>';
+    }).join('');
+    root.innerHTML = head + list;
+  }
+
+  function renderDmThread(root) {
+    var uid = String(state.hq && state.hq.uid || '');
+    var peer = state.dm.active.peer;
+    var mine = state.dm.msgs.filter(function (m) { return String(m.from_uid) === uid && String(m.to_uid) === peer; });
+    var theirs = state.dm.msgs.filter(function (m) { return String(m.from_uid) === peer && String(m.to_uid) === uid; });
+    var bubbles = mine.concat(theirs).sort(function (a, b) { return String(a.created_at).localeCompare(String(b.created_at)); })
+      .map(function (m) {
+        var isMe = String(m.from_uid) === uid;
+        return '<div class="bubble ' + (isMe ? 'me' : 'you') + '">' + esc(m.text) +
+          '<div class="t">' + esc(relTime(m.created_at)) + '</div></div>';
+      }).join('');
+    root.innerHTML =
+      '<div class="card chat-head">' +
+        '<button class="icon-btn" onclick="closeDm()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>' +
+        '<b>' + esc(state.dm.active.name || ('UID ' + peer)) + '</b>' +
+        '<span class="pill gray">UID ' + esc(peer) + '</span>' +
+      '</div>' +
+      '<div class="card chat-body">' + (bubbles || '<div class="empty" style="padding:20px"><p>还没有消息，发一条开始吧</p></div>') + '</div>' +
+      '<div class="card chat-input">' +
+        '<input id="dm-input" placeholder="发消息给 ' + esc(state.dm.active.name || peer) + '…" onkeydown="if(event.key===\'Enter\')sendDm()" />' +
+        '<button class="btn-primary" onclick="sendDm()">发送</button>' +
+      '</div>';
+  }
+
+  function openDm(peer) {
+    var hit = state.dm.convs.filter(function (c) { return c.peer === String(peer); })[0];
+    state.dm.active = hit || { peer: String(peer), name: 'UID ' + peer };
+    renderDm();
+  }
+  function closeDm() { state.dm.active = null; renderDm(); }
+
+  async function sendDm() {
+    var inp = el('dm-input');
+    if (!inp) return;
+    var text = inp.value.trim();
+    if (!text) { inp.focus(); return; }
+    var uid = String(state.hq && state.hq.uid || '');
+    var peer = state.dm.active.peer;
+    var payload = { from_uid: uid, to_uid: peer, text: text };
+    if (DB.mode === 'live') {
+      var res = await sb().from('dm_messages').insert(payload);
+      if (res.error) { toast('发送失败：' + res.error.message); return; }
+      state.dm.msgs.push({ id: 'new-' + Date.now(), from_uid: uid, to_uid: peer, text: text, created_at: new Date().toISOString() });
+      buildConvs();
+    } else {
+      state.dm.msgs.push({ id: 'new-' + Date.now(), from_uid: uid, to_uid: peer, text: text, created_at: new Date().toISOString() });
+    }
+    inp.value = '';
+    renderDm();
+    toast('已发送到恒擎云私信');
+  }
+
+  /* ---------------- 我的（恒擎云资料） ---------------- */
+  function renderMe() {
+    var root = el('me-root');
+    if (!state.user) {
+      root.innerHTML =
+        '<div class="page-head"><div><h2>我的</h2><p>登录后显示你的恒擎云资料</p></div></div>' +
+        emptyState('还没有登录', '用恒擎云账号授权登录，轻阅社区会自动同步你的 UID、等级、金币与私信。',
+          '恒擎云授权登录', 'openLogin()', 'user');
+      return;
+    }
+    var hq = state.hq || {};
+    var p = state.profile || {};
+    var myStories = state.stories.filter(function (s) { return s.raw && s.raw.author_auth_id === state.user.id; }).length;
+    var myFollows = Object.keys(state.follows).length;
+    var myCmts = 0;
+    var grad = p.avatar_grad || 'linear-gradient(140deg,#2563eb,#a78bfa)';
+    var name = p.nickname || (state.user.email || '轻阅同学');
+    var banned = hq.banned === true;
+    root.innerHTML =
+      '<div class="page-head"><div><h2>我的</h2><p>' + (hq.uid ? ('恒擎云 UID ' + esc(hq.uid)) : '轻阅社区账号') + '</p></div></div>' +
+      '<div class="card idcard">' +
+        '<span class="avatar" style="background:' + esc(grad) + '">' + esc(name.slice(0, 1)) + '</span>' +
+        '<div class="who" style="flex:1">' +
+          '<b>' + esc(name) + '</b>' +
+          '<p>' + (hq.uid ? esc(hq.username || '') + ' · ' + esc(hq.level || '用户') : '尚未关联恒擎云身份') + '</p>' +
+          '<div style="margin-top:6px;display:flex;gap:5px;flex-wrap:wrap">' +
+            (hq.role ? '<span class="pill">' + esc(hq.role) + '</span>' : '') +
+            (banned ? '<span class="pill red">已封禁</span>' : '<span class="pill green">正常</span>') +
+            (hq.uid ? '<span class="pill gray">UID ' + esc(hq.uid) + '</span>' : '') +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="card pad" style="margin-top:12px">' +
+        '<div class="side-title">轻阅社区</div>' +
+        '<div class="prof-stats" style="border-top:none;padding-top:0;margin-top:0">' +
+          '<div><b>' + myStories + '</b><small>我的作品</small></div>' +
+          '<div><b>' + myFollows + '</b><small>我的追更</small></div>' +
+          '<div><b>' + myCmts + '</b><small>我的留言</small></div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="card pad" style="margin-top:12px">' +
+        '<div class="side-title">恒擎云资料</div>' +
+        (hq.uid
+          ? '<dl class="kv">' +
+              '<dt>昵称</dt><dd>' + esc(hq.username || '-') + '</dd>' +
+              '<dt>恒擎云 UID</dt><dd>' + esc(hq.uid) + '</dd>' +
+              '<dt>等级</dt><dd>' + esc(hq.level || '-') + '</dd>' +
+              '<dt>角色</dt><dd>' + esc(hq.role || '普通用户') + '</dd>' +
+              '<dt>金币</dt><dd>' + esc(hq.coin || 0) + '</dd>' +
+              '<dt>余额</dt><dd>¥' + esc(hq.balance || 0) + '</dd>' +
+              '<dt>手表 ID</dt><dd>' + esc(hq.watch_id || '-') + '</dd>' +
+              '<dt>注册邮箱</dt><dd>' + esc(hq.email || state.user.email || '-') + '</dd>' +
+              '<dt>注册时间</dt><dd>' + esc(String(hq.created_at || '').slice(0, 10) || '-') + '</dd>' +
+            '</dl>'
+          : '<p style="font-size:12.5px;color:var(--ink-3)">当前登录账号在恒擎云没有资料行，私信与等级信息不可用。</p>') +
+      '</div>' +
+
+      '<div class="card" style="margin-top:12px">' +
+        '<a class="link-row" href="' + esc((CONFIG.hengqing && CONFIG.hengqing.promoUrl) || '#') + '" target="_blank" rel="noopener">' +
+          '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>' +
+          '恒擎云官方介绍<span class="go"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></a>' +
+        '<a class="link-row" href="' + esc((CONFIG.hengqing && CONFIG.hengqing.loginUrl) || '#') + '" target="_blank" rel="noopener">' +
+          '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></svg>' +
+          '在恒擎云登录 / 管理账号<span class="go"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></a>' +
+        '<button class="link-row" style="width:100%;text-align:left" onclick="doLogout()">' +
+          '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>' +
+          '退出登录<span class="go"></span></button>' +
+      '</div>';
+  }
+
+  function emptyState(title, desc, btn, action, icon) {
+    var ic = icon === 'chat'
+      ? '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>'
+      : '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>';
+    return '<div class="card empty"><div class="ico">' + ic + '</div>' +
+      '<h4>' + esc(title) + '</h4><p>' + esc(desc) + '</p>' +
+      '<button class="btn-primary" onclick="' + action + '">' + esc(btn) + '</button></div>';
   }
 
   /* ---------------- 抽屉 ---------------- */
@@ -897,13 +1214,11 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     if (!s) { toast('未找到该作品'); return; }
     currentStory = s;
     el('d-title').textContent = s.title;
-    el('d-meta').textContent = s.author + ' · ' + (s.status === 'live' ? '连载中 · 每周三更' : '已完结') + ' · ' + s.words +
-      (s.authorUid ? ' · 恒擎云 UID ' + s.authorUid : '');
+    el('d-meta').textContent = s.author + ' · ' + (s.status === 'live' ? '连载中' : '已完结') + ' · ' + s.words +
+      (s.authorUid ? ' · UID ' + s.authorUid : '');
     el('d-ava').textContent = s.initial;
     el('d-ava').style.background = s.grad;
-    var fb = el('d-follow');
-    fb.className = 'btn-primary';
-    fb.innerHTML = ICON_BOOK + (s.followed ? '已追更' : '追更');
+    el('d-follow').innerHTML = ICON_BOOK + (s.followed ? '已追更' : '追更');
     el('d-follow-count').textContent = '已有 ' + (s.follows + (s.followed ? 1 : 0)) + ' 人追更';
     el('mask').classList.add('show');
     el('drawer').classList.add('show');
@@ -942,9 +1257,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   async function loadComments(s) {
     var box = el('cmts');
     if (DB.mode !== 'live') {
-      box.innerHTML = DEMO.cmts.map(function (c, i) {
-        return cmtHtml(c, i);
-      }).join('');
+      box.innerHTML = DEMO.cmts.map(function (c, i) { return cmtHtml(c, i); }).join('');
       return;
     }
     var res = await sb().from('story_comments').select('*').eq('story_id', s.id).order('created_at');
@@ -952,7 +1265,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     box.innerHTML = (res.data || []).map(function (c, i) {
       return cmtHtml({
         n: c.author_name, i: (c.author_name || '文').slice(0, 1),
-        g: c.author_grad || 'linear-gradient(140deg,#5b8def,#7d6bf0)',
+        g: c.author_grad || 'linear-gradient(140deg,#2563eb,#a78bfa)',
         t: c.content, l: c.like_count || 0, time: relTime(c.created_at)
       }, i);
     }).join('');
@@ -974,8 +1287,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       var res = await sb().from('story_comments').insert({
         story_id: currentStory.id,
         author_auth_id: state.user.id,
-        author_name: me.nickname || '趣作文同学',
-        author_grad: me.avatar_grad || 'linear-gradient(140deg,#5b8def,#7d6bf0)',
+        author_name: me.nickname || '轻阅同学',
+        author_grad: me.avatar_grad || 'linear-gradient(140deg,#2563eb,#a78bfa)',
         content: v
       });
       if (res.error) { toast('留言失败：' + res.error.message); return; }
@@ -986,9 +1299,9 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       var box = el('cmts');
       var node = document.createElement('div');
       node.innerHTML = cmtHtml({
-        n: (state.profile && state.profile.nickname) || '趣作文同学',
+        n: (state.profile && state.profile.nickname) || '轻阅同学',
         i: ((state.profile && state.profile.nickname) || '文').slice(0, 1),
-        g: (state.profile && state.profile.avatar_grad) || 'linear-gradient(140deg,#5b8def,#7d6bf0)',
+        g: (state.profile && state.profile.avatar_grad) || 'linear-gradient(140deg,#2563eb,#a78bfa)',
         t: v, l: 0, time: '刚刚'
       }, 0);
       box.insertBefore(node.firstChild, box.firstChild);
@@ -1015,21 +1328,18 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     btn.querySelector('.lb').textContent = next ? '已追更' : '追更';
     btn.querySelector('.num').textContent = s.follows;
     toast(next ? '追更成功！作者更新会第一时间提醒你' : '已取消追更');
-
     if (DB.mode === 'live') {
       var c = sb();
       if (next) {
         var ins = await c.from('story_follows').insert({ story_id: s.id, user_auth_id: state.user.id });
-        if (ins.error) { toast('追更写入失败：' + ins.error.message); await loadStories(); renderFeed(); }
+        if (ins.error) { toast('追更写入失败：' + ins.error.message); await loadStories(); renderFeed(); return; }
       } else {
-        var del = await c.from('story_follows').delete().eq('story_id', s.id).eq('user_auth_id', state.user.id);
-        if (del.error) toast('取消追更失败：' + del.error.message);
+        await c.from('story_follows').delete().eq('story_id', s.id).eq('user_auth_id', state.user.id);
       }
       await loadStories();
       renderFeed();
     } else {
       if (next) state.follows[id] = true; else delete state.follows[id];
-      el('cnt-fol').textContent = Object.keys(state.follows).length;
     }
     if (currentStory && String(currentStory.id) === String(id)) {
       el('d-follow-count').textContent = '已有 ' + s.follows + ' 人追更';
@@ -1039,8 +1349,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 
   function toggleFollowDrawer() {
     if (!currentStory) return;
-    var btn = document.createElement('button');
-    toggleFollow(btn, currentStory.id);
+    var probe = document.createElement('button');
+    toggleFollow(probe, currentStory.id);
   }
 
   async function toggleLike(btn, id) {
@@ -1052,7 +1362,6 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     s.likes = Math.max(0, (s.likes || 0) + (next ? 1 : -1));
     btn.classList.toggle('on', next);
     btn.querySelector('.num').textContent = s.likes;
-
     if (DB.mode === 'live') {
       var c = sb();
       if (next) {
@@ -1073,7 +1382,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   }
 
   async function publish() {
-    if (needLogin('发布作文需要先登录')) return;
+    if (needLogin('发布作品需要先登录')) return;
     var box = el('box');
     var t = box.value.trim();
     if (!t) { toast('写点什么再发布吧，一句话也行'); box.focus(); return; }
@@ -1082,37 +1391,30 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       var title = t.slice(0, 24) + (t.length > 24 ? '…' : '');
       var res = await sb().from('stories').insert({
         author_auth_id: state.user.id,
-        author_name: me.nickname || '趣作文同学',
+        author_name: me.nickname || '轻阅同学',
         author_uid: me.hengqing_uid || null,
-        author_grad: me.avatar_grad || 'linear-gradient(140deg,#5b8def,#7d6bf0)',
-        title: title,
-        excerpt: t,
-        body: t,
-        tags: [],
-        status: 'live',
-        total_chapters: 1,
-        cur_chapters: 1,
-        words: t.length,
+        author_grad: me.avatar_grad || 'linear-gradient(140deg,#2563eb,#a78bfa)',
+        title: title, excerpt: t, body: t, tags: [],
+        status: 'live', total_chapters: 8, cur_chapters: 1,
         next_chapter: '第 2 章 · 待续',
-        next_update_at: new Date(Date.now() + 3 * 86400000).toISOString()
+        next_update_at: new Date(Date.now() + 3 * 86400000).toISOString(),
+        words: t.length
       });
       if (res.error) { toast('发布失败：' + res.error.message); return; }
       await loadStories();
       renderFeed();
       renderRank();
     } else {
-      var list = state.stories;
-      var fake = {
+      state.stories.unshift({
         id: 'local-' + Date.now(), title: t.slice(0, 24) + (t.length > 24 ? '…' : ''),
-        author: (state.profile && state.profile.nickname) || '趣作文同学',
+        author: (state.profile && state.profile.nickname) || '轻阅同学',
         authorUid: (state.profile && state.profile.hengqing_uid) || '',
         initial: ((state.profile && state.profile.nickname) || '文').slice(0, 1),
-        time: '刚刚', grad: 'linear-gradient(140deg,#5b8def,#7d6bf0)', status: 'live',
+        time: '刚刚', grad: 'linear-gradient(140deg,#2563eb,#a78bfa)', status: 'live',
         excerpt: t, tags: ['新发布'], words: t.length + ' 字',
         likes: 0, comments: 0, follows: 0, cur: 1, total: 8,
         next: '第 2 章 · 待续', nextTime: '预计 3 天后更新'
-      };
-      list.unshift(fake);
+      });
       renderFeed();
     }
     box.value = '';
@@ -1124,21 +1426,18 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     el('login-mask').classList.add('show');
     el('login-modal').classList.add('show');
     el('li-err').classList.remove('show');
-    el('idcard').classList.remove('show');
-    if (reason) el('li-err').textContent = reason, el('li-err').classList.add('show');
+    if (reason) { el('li-err').textContent = reason; el('li-err').classList.add('show'); }
     setTimeout(function () { el('li-email').focus(); }, 60);
   }
   function closeLogin() {
     el('login-mask').classList.remove('show');
     el('login-modal').classList.remove('show');
   }
-
   function showErr(msg) {
     var e = el('li-err');
     e.textContent = msg;
     e.classList.add('show');
   }
-
   function authErrText(msg) {
     var m = String(msg || '');
     if (/Invalid login credentials/i.test(m)) return '恒擎云账号或密码不正确，请重试';
@@ -1153,7 +1452,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     var pass = el('li-pass').value;
     if (!email || !pass) { showErr('请填写恒擎云账号与密码'); return; }
     var c = sb();
-    if (!c) { showErr('Supabase SDK 未加载，请检查网络或改用本地 SDK 文件'); return; }
+    if (!c) { showErr('Supabase SDK 未加载，请检查网络'); return; }
     showErr('正在与恒擎云核对身份…');
     var r = await c.auth.signInWithPassword({ email: email, password: pass });
     if (r.error) { showErr(authErrText(r.error.message)); return; }
@@ -1181,18 +1480,19 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 
     var hq = null;
     try {
-      var p = await c.from('profiles').select('uid,username,email,level,role,coin,balance')
+      var p = await c.from('profiles')
+        .select('uid,username,email,level,role,coin,balance,watch_id,banned,created_at')
         .eq('auth_id', state.user.id).maybeSingle();
       if (!p.error && p.data) hq = p.data;
     } catch (e) {}
     state.hq = hq;
 
-    var nickname = (hq && hq.username) || (state.user.email || '趣作文同学').split('@')[0];
-    var grad = 'linear-gradient(140deg,#' + (hq ? '3b6fd4,#5aa9e6' : '5b8def,#7d6bf0') + ')';
+    var nickname = (hq && hq.username) || (state.user.email || '轻阅同学').split('@')[0];
+    var grad = hq ? 'linear-gradient(140deg,#2563eb,#a78bfa)' : 'linear-gradient(140deg,#6b7280,#9ca3af)';
     state.profile = {
       nickname: nickname,
       hengqing_uid: hq ? hq.uid : '',
-      level: hq ? (hq.level || '用户') : '趣作文同学',
+      level: hq ? (hq.level || '用户') : '轻阅同学',
       avatar_grad: grad
     };
 
@@ -1210,56 +1510,45 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     }
 
     renderAuth();
-    el('id-ava').textContent = nickname.slice(0, 1);
-    el('id-ava').style.background = grad;
-    el('id-rows').innerHTML = hq
-      ? '已通过<b>恒擎云授权</b><br />恒擎云 UID <b>' + esc(hq.uid) + '</b> · ' + esc(hq.username || '') + ' · ' + esc(hq.level || '用户')
-      : '已登录<b>趣作文账号</b><br />邮箱 ' + esc(state.user.email || '');
-    el('idcard').classList.add('show');
-
     await loadStories();
     renderFeed();
     renderRank();
-
+    renderMe();
     toast(msg || ('授权成功，欢迎回来 · ' + nickname));
-    setTimeout(closeLogin, 1100);
-    if (notify) {}
+    setTimeout(closeLogin, 800);
+    if (hq) { state.dm.msgs = []; state.dm.convs = []; state.dm.visited = false; loadDm(); }
   }
 
   function renderAuth() {
     var slot = el('auth-slot');
     if (!state.user) {
       slot.innerHTML = '<button class="btn-login" onclick="openLogin()">登录 / 授权</button>';
+      el('prof-card').innerHTML =
+        '<div class="avatar" style="background:linear-gradient(140deg,#2563eb,#a78bfa)">轻</div>' +
+        '<h3>未登录</h3><p>用恒擎云账号授权后同步资料</p>' +
+        '<div class="prof-stats"><div><b>0</b><small>作品</small></div><div><b>0</b><small>追更</small></div><div><b>0</b><small>留言</small></div></div>' +
+        '<button class="btn-primary" style="width:100%;margin-top:12px;justify-content:center" onclick="openLogin()">恒擎云授权登录</button>';
       return;
     }
     var p = state.profile || {};
+    var hq = state.hq || {};
     slot.innerHTML =
-      '<a class="me" href="#" title="恒擎云 UID ' + esc(p.hengqing_uid || '-') + '">' +
-        '<span class="ava" style="width:28px;height:28px;border-radius:9px;font-size:13px;background:' + esc(p.avatar_grad || 'linear-gradient(140deg,#5b8def,#7d6bf0)') + '">' + esc((p.nickname || '文').slice(0, 1)) + '</span>' +
-        '<span>' + esc(p.nickname || '趣作文同学') + '</span>' +
+      '<a class="me" href="#" onclick="setView(\'me\');return false;" title="恒擎云 UID ' + esc(p.hengqing_uid || '-') + '">' +
+        '<span class="ava" style="width:26px;height:26px;border-radius:8px;font-size:12px;background:' + esc(p.avatar_grad || 'linear-gradient(140deg,#2563eb,#a78bfa)') + '">' + esc((p.nickname || '文').slice(0, 1)) + '</span>' +
+        '<span>' + esc(p.nickname || '轻阅同学') + '</span>' +
         (p.hengqing_uid ? '<span class="hq-badge">恒擎云 ' + esc(p.hengqing_uid) + '</span>' : '') +
       '</a>';
-    var prof = el('prof-card');
-    var hq = state.hq;
-    prof.innerHTML =
-      '<div class="avatar" style="background:' + esc(p.avatar_grad || 'linear-gradient(140deg,#5b8def,#7d6bf0)') + '">' + esc((p.nickname || '文').slice(0, 1)) + '</div>' +
-      '<h3>' + esc(p.nickname || '趣作文同学') + '</h3>' +
-      '<p>' + (hq ? ('恒擎云 UID ' + esc(hq.uid) + ' · ' + esc(hq.level || '用户')) : '趣作文账号 · 已登录') + '</p>' +
+    var myStories = state.stories.filter(function (s) { return s.raw && s.raw.author_auth_id === state.user.id; }).length;
+    el('prof-card').innerHTML =
+      '<div class="avatar" style="background:' + esc(p.avatar_grad || 'linear-gradient(140deg,#2563eb,#a78bfa)') + '">' + esc((p.nickname || '文').slice(0, 1)) + '</div>' +
+      '<h3>' + esc(p.nickname || '轻阅同学') + '</h3>' +
+      '<p>' + (hq.uid ? ('恒擎云 UID ' + esc(hq.uid) + ' · ' + esc(hq.level || '用户')) : '轻阅社区账号') + '</p>' +
       '<div class="prof-stats">' +
-        '<div><b>' + myStoryCount() + '</b><small>作品</small></div>' +
-        '<div><b>' + (hq ? (hq.coin || 0) : 0) + '</b><small>恒擎云金币</small></div>' +
+        '<div><b>' + myStories + '</b><small>作品</small></div>' +
+        '<div><b>' + (hq.coin || 0) + '</b><small>恒擎云金币</small></div>' +
         '<div><b>' + Object.keys(state.follows).length + '</b><small>追更</small></div>' +
       '</div>' +
-      '<button class="btn-follow" onclick="doLogout()">退出登录</button>';
-  }
-
-  function myStoryCount() {
-    if (!state.user) return 0;
-    var n = 0;
-    state.stories.forEach(function (s) {
-      if (s.raw && s.raw.author_auth_id === state.user.id) n++;
-    });
-    return n;
+      '<button class="btn-primary" style="width:100%;margin-top:12px;justify-content:center" onclick="setView(\'me\')">查看我的</button>';
   }
 
   async function doLogout() {
@@ -1267,7 +1556,10 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     if (c) { try { await c.auth.signOut(); } catch (e) {} }
     state.user = null; state.hq = null; state.profile = null;
     state.follows = {}; state.likes = {};
+    state.dm = { loading: false, msgs: [], convs: [], active: null, source: '', error: '', visited: false };
     renderAuth();
+    renderMe();
+    renderDm();
     await loadStories();
     renderFeed();
     renderRank();
@@ -1288,12 +1580,11 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     el('cfg-modal').classList.remove('show');
   }
   function saveCfg() {
-    var data = {
+    localStorage.setItem('qzw_config', JSON.stringify({
       url: el('cfg-url').value.trim(),
       key: el('cfg-key').value.trim(),
       demo: el('cfg-demo').checked
-    };
-    localStorage.setItem('qzw_config', JSON.stringify(data));
+    }));
     closeCfg();
     toast('配置已保存，正在重新连接…');
     setTimeout(function () { location.reload(); }, 600);
@@ -1326,6 +1617,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     });
   }
 
+  window.setView = setView;
   window.openDrawer = openDrawer;
   window.closeDrawer = closeDrawer;
   window.openLogin = openLogin;
@@ -1345,6 +1637,10 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   window.openCfg = openCfg;
   window.closeCfg = closeCfg;
   window.saveCfg = saveCfg;
+  window.loadDm = loadDm;
+  window.openDm = openDm;
+  window.closeDm = closeDm;
+  window.sendDm = sendDm;
 
   boot();
 })();

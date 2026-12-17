@@ -1,18 +1,18 @@
 -- ============================================================
--- 趣作文社区 · 数据表结构
--- 执行位置：Supabase Dashboard → SQL Editor → New query → Run
--- 说明：与恒擎云共用同一个 Supabase 项目（dtqvmhknipzqbuflutob），
---       恒擎云账号即 Supabase auth 用户，故授权登录天然通用。
+-- 轻阅社区 · 数据表结构（与恒擎云共用同一 Supabase 项目）
+-- 执行：Supabase Dashboard → SQL Editor，或 python3 scripts/setup_supabase.py
+-- 恒擎云表格约定：snake_case 表名、无统一前缀；RPC 用动词短语。
+-- 本项目沿用同样约定，表名加 writing_ 前缀者除外（保持可读）。
 -- ============================================================
 
--- ---------- 1. 趣作文用户档案（与恒擎云 profiles 通过 auth_id 关联） ----------
+-- ---------- 1. 社区用户档案（与恒擎云 profiles 通过 auth_id 关联） ----------
 create table if not exists public.writing_profiles (
   id            uuid primary key default gen_random_uuid(),
   auth_id       uuid unique not null references auth.users(id) on delete cascade,
   hengqing_uid  text,
   nickname      text not null default '新同学',
-  level         text default '趣作文同学',
-  avatar_grad   text default 'linear-gradient(140deg,#5b8def,#7d6bf0)',
+  level         text default '轻阅同学',
+  avatar_grad   text default 'linear-gradient(140deg,#2563eb,#a78bfa)',
   bio           text,
   created_at    timestamptz default now(),
   updated_at    timestamptz default now()
@@ -24,7 +24,7 @@ create table if not exists public.stories (
   author_auth_id  uuid references auth.users(id) on delete set null,
   author_name     text not null,
   author_uid      text,
-  author_grad     text default 'linear-gradient(140deg,#5b8def,#7d6bf0)',
+  author_grad     text default 'linear-gradient(140deg,#2563eb,#a78bfa)',
   title           text not null,
   excerpt         text,
   body            text,
@@ -82,7 +82,7 @@ create table if not exists public.story_comments (
   chapter_id      uuid references public.story_chapters(id) on delete set null,
   author_auth_id  uuid references auth.users(id) on delete set null,
   author_name     text not null,
-  author_grad     text default 'linear-gradient(140deg,#5b8def,#7d6bf0)',
+  author_grad     text default 'linear-gradient(140deg,#2563eb,#a78bfa)',
   content         text not null,
   like_count      int default 0,
   created_at      timestamptz default now()
@@ -105,6 +105,8 @@ drop policy if exists "wp_write" on public.writing_profiles;
 create policy "wp_write" on public.writing_profiles for insert to authenticated with check (auth.uid() = auth_id);
 drop policy if exists "wp_update" on public.writing_profiles;
 create policy "wp_update" on public.writing_profiles for update to authenticated using (auth.uid() = auth_id);
+drop policy if exists "wp_delete" on public.writing_profiles;
+create policy "wp_delete" on public.writing_profiles for delete to authenticated using (auth.uid() = auth_id);
 
 drop policy if exists "st_read" on public.stories;
 create policy "st_read" on public.stories for select to anon, authenticated using (true);
@@ -148,11 +150,14 @@ create policy "cm_insert" on public.story_comments for insert to authenticated w
 drop policy if exists "cm_delete" on public.story_comments;
 create policy "cm_delete" on public.story_comments for delete to authenticated using (auth.uid() = author_auth_id);
 
+-- 只授权本项目的 6 张表，不影响恒擎云原有的 profiles / posts 等表
 grant usage on schema public to anon, authenticated;
-grant select, insert, update, delete on all tables in schema public to anon, authenticated;
+grant select, insert, update, delete on public.writing_profiles, public.stories,
+  public.story_chapters, public.story_follows, public.story_likes, public.story_comments
+  to anon, authenticated;
 
 -- ============================================================
--- 计数触发器：追更数 / 点赞数 / 评论数 / 连载进度自动维护
+-- 计数触发器：追更数 / 点赞数 / 评论数 / 已更章节数自动维护
 -- ============================================================
 create or replace function public.bump_story_stat(p_story_id uuid, p_col text, p_delta int)
 returns void language plpgsql security definer set search_path = public as $$
@@ -208,13 +213,13 @@ drop trigger if exists trg_comment_stat on public.story_comments;
 create trigger trg_comment_stat after insert or delete on public.story_comments
 for each row execute function public.on_comment_change();
 
+-- 章节变化只重算「已更章节数」，总章节数保留作者声明值（连载规划）
 create or replace function public.on_chapter_change() returns trigger
 language plpgsql security definer set search_path = public as $$
 declare v_story uuid := coalesce(new.story_id, old.story_id);
 begin
   update public.stories s
-     set cur_chapters = (select count(*) from public.story_chapters c where c.story_id = v_story and c.published),
-         total_chapters = (select count(*) from public.story_chapters c where c.story_id = v_story)
+     set cur_chapters = (select count(*) from public.story_chapters c where c.story_id = v_story and c.published)
    where s.id = v_story;
   return null;
 end $$;
